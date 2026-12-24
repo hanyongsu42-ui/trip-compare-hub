@@ -1,0 +1,85 @@
+name: Update FX rates (daily 07:00 KST)
+
+# 여행 웹 허브(trip-compare-hub) fx-rates.json 자동 갱신
+# - 무료·무키·무카드 공개 API: https://open.er-api.com/v6/latest/KRW (ExchangeRate-API open endpoint)
+# - 서버비 0원: GitHub Actions 무료 러너 + GitHub Pages 정적 파일
+# - 매일 07:00 KST(22:00 UTC 전날) 1회 실행. 변경이 있을 때만 커밋한다.
+on:
+  schedule:
+    - cron: '0 22 * * *'   # 07:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-fx
+  cancel-in-progress: false
+
+jobs:
+  update-fx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch free FX rates (open.er-api.com, no key / no card)
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import urllib.request
+          from pathlib import Path
+
+          API_URL = "https://open.er-api.com/v6/latest/KRW"
+          KST = datetime.timezone(datetime.timedelta(hours=9))
+          NEEDED = ["CNY", "JPY", "USD", "TWD", "THB", "VND", "PHP", "IDR", "MYR", "SGD", "HKD", "MOP", "LAK", "KHR"]
+
+          req = urllib.request.Request(API_URL, headers={"User-Agent": "trip-compare-hub-fx/1.0"})
+          with urllib.request.urlopen(req, timeout=20) as res:
+              data = json.loads(res.read())
+          if data.get("result") != "success" or not data.get("rates"):
+              raise SystemExit("FX API did not return success: %s" % data.get("result"))
+
+          last = datetime.datetime.fromtimestamp(data["time_last_update_unix"], KST)
+          nxt = datetime.datetime.fromtimestamp(data["time_next_update_unix"], KST)
+          missing = [c for c in NEEDED if c not in data["rates"]]
+          if missing:
+              raise SystemExit("FX API missing currencies: %s" % missing)
+
+          snap = {
+              "base": "KRW",
+              "provider": "open.er-api.com (ExchangeRate-API open endpoint, no key)",
+              "source_url": API_URL,
+              "description": "1 KRW = rates[CODE] units of foreign currency. Free, keyless, cardless; updated daily by GitHub Actions (.github/workflows/update-fx.yml) and refreshed client-side from the same public API.",
+              "time_last_update_utc": data["time_last_update_utc"],
+              "time_next_update_utc": data["time_next_update_utc"],
+              "updated_at_kst": last.isoformat(timespec="seconds"),
+              "date_kst": last.strftime("%Y-%m-%d"),
+              "next_update_kst": nxt.isoformat(timespec="seconds"),
+              "rates": {k: data["rates"][k] for k in sorted(data["rates"])},
+              "currencies": NEEDED,
+          }
+
+          out = Path("fx-rates.json")
+          new_text = json.dumps(snap, ensure_ascii=False, indent=1) + "\n"
+          old_text = out.read_text(encoding="utf-8") if out.exists() else ""
+          if old_text.strip() == new_text.strip():
+              print("fx-rates.json already up to date:", snap["date_kst"], snap["updated_at_kst"])
+          else:
+              out.write_text(new_text, encoding="utf-8")
+              print("fx-rates.json updated:", snap["date_kst"], snap["updated_at_kst"])
+          PY
+
+      - name: Commit fx-rates.json when changed
+        run: |
+          if git diff --quiet -- fx-rates.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fx-rates.json
+          git commit -m "chore: update fx-rates.json ($(TZ=Asia/Seoul date +%F))"
+          git push

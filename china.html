@@ -515,6 +515,79 @@ td small { display: block; }
 .hub-ad[hidden]{display:none}
 .sheet-body>.hub-extras>h3:first-child,.sheet>.hub-extras>h3:first-child{margin-top:0}
 </style>
+<style id="hub-plus-css">
+/* ==== 허브 고도화: 조건 필터 · 금요일 밤 판정 · 경비 내역 · 공유 카드 (china.html / japan.html 공통) ==== */
+.hub-filter{margin-top:14px}
+.hub-row{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:14px}
+.hub-row>b{font-size:14px}
+.hub-row>b small{margin-left:4px;color:#4e5a61;font-size:12px;font-weight:400}
+.hub-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hub-chip{min-height:44px;padding:0 13px;border:1px solid #e3d7c1;border-radius:99px;background:#f4ecdc;color:#1c252c;font-size:14px;font-weight:600}
+.hub-chip i{margin-left:3px;color:#4e5a61;font-style:normal;font-weight:500}
+.hub-chip.zero{border-style:dashed;background:transparent;color:#5f6a71}
+.hub-chip[aria-pressed="true"]{border:1px solid #c2603f;background:#f3d9cb;box-shadow:inset 0 0 0 1px #c2603f;color:#7d3820;font-weight:700}
+.hub-chip[aria-pressed="true"] i{color:#7d3820}
+.hub-result{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;padding-top:12px;border-top:1px solid #efe6d4;font-size:14px}
+.hub-result b{color:#a34e31}
+.hub-reset{min-height:44px;padding:0 13px;border:1px solid #e3d7c1;border-radius:10px;background:#fffdf8;color:#1c252c;font-size:13px;font-weight:600}
+.hub-result .hub-reset{margin-left:auto}
+.hub-fnote{margin-top:6px;color:#4e5a61;font-size:13px}
+.hub-rule summary{min-height:44px;line-height:44px;color:#a34e31;font-size:13px;font-weight:600;cursor:pointer}
+.hub-rule li,.hub-rule p{color:#4e5a61;font-size:13px}
+.hub-rule li+li,.hub-rule p{margin-top:5px}
+.hub-rule li b{color:#1c252c}
+.hub-active{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;padding:4px 4px 4px 12px;border-radius:10px;background:#fbeccb;color:#1c252c;font-size:13px}
+.hub-active .hub-reset{margin-left:auto}
+#rank-section .hub-active,#list-section .hub-active{margin:0 0 12px}
+.grid .hub-none{grid-column:1/-1;margin:0}
+.hub-none .hub-reset{margin-top:14px;font-size:14px}
+.hub-tags{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}
+.hub-tags span,.hub-fri{padding:1px 8px;border:1px solid #e3d7c1;border-radius:6px;background:transparent;color:inherit;font-size:12px;font-weight:600}
+.hub-fri[data-s="ok"]{border-color:#cfe0d7;background:#e3eee8;color:#2f5b4a}
+.hub-fri[data-s="hard"]{border-color:#ecc6b3;background:#f3d9cb;color:#7d3820}
+.hub-fri[data-s="check"]{border-color:#e6cd94;background:#fbeccb;color:#6b4a0c}
+td .hub-fri{display:inline-block}
+.hub-friday{margin-top:8px;padding:11px 13px;border:1px solid #efe6d4;border-radius:12px;background:#fffdf8;color:#1c252c;font-size:13px}
+.hub-friday dl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 8px;margin:0}
+.hub-friday dt{color:#4e5a61;font-weight:600}
+.hub-friday dd{margin:0}
+.hub-friday dd p{margin-top:4px}
+.sheet .hub-friday ul{padding:0;list-style:none}
+.sheet .hub-friday li{margin-top:4px;color:#4e5a61;font-size:12.5px}
+.sheet .hub-friday li b{color:#4e5a61;font-weight:700}
+.hub-cost{margin-top:10px;border:1px solid #e3d7c1;border-radius:12px;background:#fffdf8;color:#1c252c}
+.hub-cost summary{min-height:46px;padding:0 14px;line-height:46px;color:#a34e31;font-size:14px;font-weight:700;cursor:pointer}
+.hub-cost-in{padding:0 14px 12px}
+.hub-cost-src{display:inline-block;margin-bottom:6px;padding:3px 9px;border-radius:8px;background:#f4ecdc;color:#4e5a61;font-size:12px;font-weight:600}
+.hub-cost table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.hub-cost table th,.hub-cost table td{padding:8px 0;border:0;border-bottom:1px solid #efe6d4;background:none;color:#1c252c;font-size:14px;vertical-align:middle}
+.hub-cost table th:first-child{width:auto;padding-right:8px;font-weight:600;text-align:left}
+.hub-cost table td,.hub-cost table thead th+th{width:74px;text-align:right;white-space:nowrap}
+.hub-cost table thead th{padding-top:2px;color:#4e5a61;font-size:12px;font-weight:600}
+.hub-cost table small{display:block;color:#4e5a61;font-size:11.5px;font-weight:400;line-height:1.4;white-space:normal}
+.hub-cost table tfoot th,.hub-cost table tfoot td{border-bottom:0}
+.hub-cost table .sum th,.hub-cost table .sum td{padding-bottom:2px;color:#4e5a61;font-size:13px;font-weight:500}
+.hub-cost table .total td{color:#a34e31;font-size:16px;font-weight:700}
+.hub-cost table .total th{font-weight:700}
+.hub-cost-note{margin-top:7px;color:#4e5a61;font-size:12px;line-height:1.55}
+.hub-ccost{margin-top:14px}
+.hub-ccost table td{white-space:normal;text-align:center}
+.hub-ccost table thead th+th{width:auto;color:#1c252c;font-size:13px;text-align:center}
+.hub-ccost table td{width:auto}
+.hub-ccost table th:first-child{width:82px}
+.hub-share{margin-top:14px}
+.hub-share h2+p{margin-top:4px;color:#4e5a61;font-size:13px}
+.hub-main{min-height:48px;margin-top:12px;padding:0 18px;border:1px solid #a34e31;border-radius:12px;background:#a34e31;color:#fff;font-size:15px;font-weight:700}
+.hub-share-view{margin-top:14px}
+.hub-share-view img{display:block;width:100%;max-width:720px;height:auto;margin-top:10px;border:1px solid #e3d7c1;border-radius:12px}
+.hub-share-view img.tall{max-width:380px}
+.hub-share-act{display:flex;flex-wrap:wrap;gap:8px}
+.hub-share-act .hub-reset{min-height:48px;margin-top:12px}
+@media (min-width:720px){
+.hub-row{grid-template-columns:150px minmax(0,1fr);align-items:center}
+.hub-row>b small{display:block;margin-left:0}
+}
+</style>
 </head>
 <body>
 <div id="app">
@@ -557,6 +630,25 @@ td small { display: block; }
         <div class="chips" id="budget-chips" role="group" aria-labelledby="budget-label"></div>
         <button type="button" class="primary" id="recommend-btn">나에게 맞는 도시 순위 보기</button>
       </div>
+<section class="panel hub-filter" id="hub-filter" aria-labelledby="hub-filter-title">
+  <h2 id="hub-filter-title" tabindex="-1">조건으로 좁히기</h2>
+  <div class="hub-row"><b id="hub-air-label">출발 공항 <small>여러 개 골라도 돼요</small></b>
+    <div class="hub-chips" id="hub-air-chips" role="group" aria-labelledby="hub-air-label"></div></div>
+  <div class="hub-row"><b id="hub-fri-label">금요일 밤 출발 <small>여러 개 골라도 돼요</small></b>
+    <div class="hub-chips" id="hub-fri-chips" role="group" aria-labelledby="hub-fri-label"></div></div>
+  <div class="hub-row"><b id="hub-quick-label">연차·직항</b>
+    <div class="hub-chips" id="hub-quick-chips" role="group" aria-labelledby="hub-quick-label"></div></div>
+  <div class="hub-result"><span id="hub-count" role="status"></span><button type="button" class="hub-reset" id="hub-reset" data-hub-reset hidden>필터 모두 끄기</button></div>
+  <p class="hub-fnote" id="hub-fnote" role="status"></p>
+  <details class="hub-rule"><summary>금요일 밤 출발은 이렇게 판정했어요</summary>
+    <ul>
+      <li><b>가능</b> 출발 시각이 저녁 7시 이후이거나, 원고에 금요일 밤·퇴근 후·심야편으로 적힌 도시(경유편 포함)</li>
+      <li><b>사실상 어려움</b> 연차나 반차를 써야 하는 일정으로 적힌 도시</li>
+      <li><b>확인 필요</b> 시기에 따라 결항하거나, 금요일 밤 편이라는 근거가 데이터에 없는 도시</li>
+    </ul>
+    <p>도시별 근거 문장은 상세 보기의 비행 항목에 있어요. 실제 운항 여부는 예매 전에 꼭 확인하세요.</p>
+  </details>
+</section>
       <div id="rank-section" hidden>
         <div class="section-head">
           <div>
@@ -565,6 +657,7 @@ td small { display: block; }
           </div>
           <button type="button" id="show-all-btn">전체 목록</button>
         </div>
+<div class="hub-active" hidden></div>
         <div class="grid" id="rank-list"></div>
       </div>
       <div id="list-section">
@@ -574,6 +667,7 @@ td small { display: block; }
             <p class="trip-basis"></p>
           </div>
         </div>
+<div class="hub-active" hidden></div>
         <div class="regions" id="region-chips" role="group" aria-label="권역으로 좁혀 보기"></div>
         <div class="grid" id="city-list"></div>
       </div>
@@ -598,6 +692,27 @@ td small { display: block; }
           <div class="table-wrap" id="compare-table"></div>
           <p class="hint" id="compare-hint"></p>
         </div>
+<div class="panel hub-share">
+  <h2>공유 카드</h2>
+  <p>담은 도시(최대 3곳)를 이미지 한 장으로 정리해 드려요.</p>
+  <button type="button" class="hub-main" id="hub-share-make">공유 카드 만들기</button>
+  <div class="hub-share-view" id="hub-share-view" hidden>
+    <div class="hub-chips" role="group" aria-label="카드 모양">
+      <button type="button" class="hub-chip" data-hub-format="wide" aria-pressed="false">가로형</button>
+      <button type="button" class="hub-chip" data-hub-format="tall" aria-pressed="false">세로형(모바일)</button>
+    </div>
+    <img id="hub-share-img" alt="">
+    <div class="hub-share-act"><button type="button" class="hub-main" id="hub-share-save">PNG로 저장</button></div>
+    <p class="hub-cost-note">저장 버튼이 안 되는 앱 안 브라우저에서는 이미지를 길게 눌러 저장하세요.</p>
+  </div>
+</div>
+<div class="panel hub-ccost">
+  <h2>경비 내역 비교</h2>
+  <details class="hub-cost" id="hub-compare-details">
+    <summary>경비 내역 보기</summary>
+    <div class="hub-cost-in" id="hub-compare-cost"></div>
+  </details>
+</div>
         <div class="panel">
           <h2>테마 점수 <small class="hint">5점 만점</small></h2>
           <div id="compare-bars"></div>
@@ -687,6 +802,467 @@ td small { display: block; }
 {"id":"zhangjiajie","name":"장자제","region":"화중","flight":{"time":"약 5시간(창사 경유)+열차 2시간","direct":false,"route":"인천 21:05 → 창사 + 열차 2시간","leave":"연차 0일"},"budget":{"saver":67,"standard":103,"fx":"1위안≈205원","basis":"원고 경비표 코스 A 합계(67.0만/103.1만) 반올림"},"scores":{"rest":2.5,"history":3.0,"city":2.5,"food":4.0,"nature":5.0,"family":3.5},"score_notes":{"rest":"천문산·우링위안 도보로 체력 소모","history":"투자족 문화·고진","city":"시부제·우링위안 거리","food":"싼샤궈·훈제 고기·두부","nature":"천문산·우링위안 돌기둥 산","family":"케이블카·엘리베이터로 가능"},"sights":[{"name":"천문산","note":"천문동과 유리다리"},{"name":"우링위안","note":"돌기둥 산과 백룡 엘리베이터"},{"name":"시부제·대협곡","note":"거리와 유리다리"}],"foods":["싼샤궈","훈제 고기","맷돌 두부"],"activities":["천문산 케이블카","우링위안 백룡 엘리베이터"],"pros":["영화 같은 돌기둥 산 절경","겨울 비수기 숙박·입장료 인하"],"cons":["직항 없어 창사+열차 2시간","입장료·엘리베이터로 예산 높음"],"one_liner":"천문산·우링위안 돌기둥 산, 겨울 비수기","route":[["황화공항",28190,113220,160,"h"],["천문산 산문",29080,110470,10,"c"],["천문동·정상 잔도",29053,110483,60,"t"],["시부제",29347,110553,30,"b"],["위안자제",29354,110442,40,"b"],["톈쯔산",29394,110479,0,""]],"g":[[2,29100,110470,29150,110490,29200,110500,4],[1,29350,110500,12,10],[1,29060,110470,9,7]]}
 ]
 };</script>
+<script>/* 도시별 허브 데이터. friday = 금요일 밤 판정(status: ok 가능 / hard 사실상 어려움 / check 확인 필요)과 근거 원문,
+   cost = 원고 경비 내역 [묶음, 원고 항목명, 가성비형 원, 표준형 원]. 금액은 cost-breakdown-51cities.json 값 그대로. */
+const HUB_DATA = {
+"shanghai": {"friday": {"status": "ok", "why": "", "basis": [["pros", "금요일 퇴근 후 김포→홍차오 밤 편"], ["post", "상해 주말여행, 연차 없이 가능할까? 퇴근 후 출발 직장인 동선 총정리"]]}, "cost": {"source": "airfare", "rows": [["항공", "왕복 항공권(원고: 평소 25만~45만 원대, 가성비=하한·표준=상한)", 250000, 450000]], "total": null}},
+"beijing": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 20:50 → 서우두(KE863)"]]}, "cost": {"source": "summary", "rows": [["항공", "왕복 항공권", 320000, 320000], ["숙소", "숙박 2박", 200000, 260000], ["묶음", "식비·교통·입장료", 250000, 300000]], "total": [800000, 800000]}},
+"hongkong": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 19:35 → 홍콩"]]}, "cost": {"source": "summary", "rows": [["항공", "왕복 항공권", 300000, 430000], ["숙소", "숙박 2박", 240000, 450000], ["묶음", "식비·교통·입장료", 200000, 320000]], "total": [740000, 1200000]}},
+"macau": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천→홍콩 + 강주아오대교 버스"], ["cons", "금요일 저녁 직항 없어 홍콩 경유"], ["post", "마카오 주말여행, 금요일 밤 직항 없어도 1박 3일 가능한 직장인 동선"]]}, "cost": {"source": "summary", "rows": [["항공", "항공권", 350000, 500000], ["숙소", "숙박 2박", 240000, 500000], ["묶음", "식비·교통", 170000, 310000]], "total": [760000, 1310000]}},
+"guangzhou": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 21:00 → 바이윈(KE869)"], ["pros", "금요일 밤 직항 매일"]]}, "cost": {"source": "summary", "rows": [["항공", "항공권", 380000, 500000], ["숙소", "숙박 2박", 120000, 320000], ["묶음", "식비·교통·입장료", 180000, 320000]], "total": [680000, 1140000]}},
+"shenzhen": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 22:10 → 바오안(KE837)"]]}, "cost": {"source": "summary", "rows": [["항공", "항공권", 400000, 550000], ["숙소", "숙박 2박", 160000, 360000], ["묶음", "식비·교통·입장료", 210000, 340000]], "total": [770000, 1250000]}},
+"chengdu": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 20:15 → 톈푸(KE173)"]]}, "cost": {"source": "summary", "rows": [["항공", "항공권", 450000, 600000], ["숙소", "숙박 2박", 120000, 240000], ["묶음", "식비·교통·입장료", 170000, 290000]], "total": [740000, 1130000]}},
+"chongqing": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천→청두 + 고속철 1시간"], ["route:chengdu", "인천 20:15 → 톈푸(KE173)"], ["post", "충칭 주말여행, 금요일 직항 없어도 청두 찍고 1박 3일 되는 직장인 동선"]]}, "cost": {"source": "summary", "rows": [["항공", "항공권", 450000, 600000], ["숙소", "숙박 2박", 110000, 220000], ["교통", "고속철 왕복", 60000, 100000], ["묶음", "식비·교통·입장료", 140000, 250000]], "total": [760000, 1170000]}},
+"hangzhou": {"friday": {"status": "ok", "why": "", "basis": [["route", "김포→훙차오 + 고속철 1시간"], ["cons", "금요일 밤 직항 없어 상하이 경유"], ["post", "항저우 주말여행, 직항 없는 금요일 밤에도 서호·영은사 다 보는 직장인 동선"]]}, "cost": {"source": "summary", "rows": [["항공", "항공권", 350000, 500000], ["숙소", "숙박 2박", 140000, 260000], ["교통", "고속철 왕복", 30000, 50000], ["묶음", "식비·교통·입장료", 130000, 230000]], "total": [650000, 1040000]}},
+"suzhou": {"friday": {"status": "ok", "why": "", "basis": [["route", "김포→훙차오 + 고속철 21분"], ["post", "쑤저우 주말여행, 상하이에서 21분? 금요일 밤 떠나 정원 3곳 도는 직장인 동선"]]}, "cost": {"source": "summary", "rows": [["항공", "항공권", 340000, 470000], ["숙소", "숙박 2박", 140000, 260000], ["식비", "식비", 80000, 140000], ["묶음", "교통·입장료", 120000, 190000]], "total": [680000, 1060000]}},
+"xian": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 19:55 → 셴양(MU854)"]]}, "cost": {"source": "summary", "rows": [["항공", "항공권", 410000, 570000], ["숙소", "숙박 2박", 80000, 200000], ["식비", "식비", 40000, 70000], ["묶음", "교통·입장료", 80000, 200000]], "total": [610000, 1040000]}},
+"nanjing": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 20:50 → 루커우(MU2922)"]]}, "cost": {"source": "summary", "rows": [["항공", "항공권", 330000, 420000], ["숙소", "숙박 2박", 100000, 200000], ["식비", "식비", 40000, 70000], ["묶음", "교통·입장료", 70000, 150000]], "total": [540000, 840000]}},
+"qingdao": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 20:20·22:10·23:20 → 자오둥"], ["heading", "금요일 밤 직항 3편, 어떤 걸 탈까요?"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 150000, 250000], ["숙소", "숙박 2박(1인 부담, 추정)", 100000, 220000], ["교통", "공항·시내 교통(추정)", 53000, 86000], ["식비", "식비(추정)", 62000, 107000], ["입장료·체험", "입장료·체험", 10000, 12000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [415000, 735000]}},
+"xiamen": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 20:35 → 푸저우 + 고속철"], ["heading", "금요일 밤 직항이 없는데 어떻게 가요?"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 280000, 400000], ["숙소", "숙박 2박(푸저우 1박·샤먼 1박, 추정)", 110000, 230000], ["교통", "공항·시내 교통(추정)", 68000, 98000], ["식비", "식비(추정)", 53000, 98000], ["입장료·체험", "입장료·체험", 26000, 33000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [577000, 919000]}},
+"tianjin": {"friday": {"status": "check", "why": "시기에 따라 결항이 있어 날짜부터 확인해야 해요", "basis": [["heading", "금요일 밤 직항, 날짜부터 확인하세요"], ["cons", "밤 직항이 1/4~21 결항"], ["route", "인천 20:45 → 빈하이(CA802)"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 210000, 300000], ["숙소", "숙박 2박(1인 부담, 추정)", 100000, 220000], ["교통", "공항·시내 교통(추정)", 27000, 53000], ["식비", "식비(추정)", 53000, 107000], ["입장료·체험", "입장료·체험", 29000, 39000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [459000, 779000]}},
+"dalian": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 22:55 → 저우수이쯔(CZ676)"], ["heading", "야근 후에도 되는 밤 10시 55분 직항"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 200000, 290000], ["숙소", "숙박 2박(1인 부담, 추정)", 100000, 220000], ["교통", "공항·시내 교통(추정)", 31000, 57000], ["식비", "식비(추정)", 62000, 115000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [433000, 742000]}},
+"shenyang": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 21:50 → 타오셴(CZ672)"], ["heading", "금요일 밤 9시 50분, 선양행 직항"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 200000, 300000], ["숙소", "숙박 2박(1인 부담, 추정)", 90000, 200000], ["교통", "공항·시내 교통(추정)", 31000, 57000], ["식비", "식비(추정)", 53000, 98000], ["입장료·체험", "입장료·체험", 29000, 29000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [443000, 744000]}},
+"changchun": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 20:05 → 룽자(CZ638)"], ["heading", "금요일 저녁 8시 5분, 창춘행 직항"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 240000, 350000], ["숙소", "숙박 2박(1인 부담, 추정)", 90000, 200000], ["교통", "공항·시내 교통(추정)", 53000, 86000], ["식비", "식비(추정)", 45000, 86000], ["입장료·체험", "입장료·체험", 55000, 62000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 50000, 70000]], "total": [533000, 854000]}},
+"harbin": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 20:45 → 타이핑(CZ692)"], ["heading", "금요일 밤 8시 45분 직항이 정답인 이유"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 320000, 450000], ["숙소", "숙박 2박(1인 부담, 추정)", 130000, 280000], ["교통", "공항·시내 교통(추정)", 62000, 94000], ["식비", "식비(추정)", 53000, 98000], ["입장료·체험", "입장료·체험", 71000, 71000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 60000, 80000]], "total": [696000, 1073000]}},
+"yantai": {"friday": {"status": "ok", "why": "", "basis": [["route", "칭다오 20:20 + 고속철 1시간 15분"], ["route:qingdao", "인천 20:20·22:10·23:20 → 자오둥"], ["heading", "금요일 밤이냐, 토요일 새벽이냐"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 170000, 260000], ["숙소", "숙박 2박(칭다오 1박·옌타이 1박, 추정)", 90000, 200000], ["교통", "공항·시내 교통(추정)", 98000, 139000], ["식비", "식비(추정)", 57000, 102000], ["입장료·체험", "입장료·체험", 20000, 33000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [475000, 794000]}},
+"jinan": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 21:10 → 야오창(SC8010)"], ["heading", "금요일 밤 9시 10분, 지난 직항부터 잡으세요"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 200000, 300000], ["숙소", "숙박 2박(1인 부담, 추정)", 100000, 200000], ["교통", "공항·시내 교통(추정)", 31000, 66000], ["식비", "식비(추정)", 57000, 98000], ["입장료·체험", "입장료·체험", 16000, 25000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [444000, 749000]}},
+"weihai": {"friday": {"status": "ok", "why": "", "basis": [["heading", "금요일 밤에는 칭다오로 들어가세요"], ["route", "칭다오 경유 + 고속철 1시간 35분"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(칭다오 왕복, 추정)", 160000, 260000], ["교통", "고속철(칭다오북↔웨이하이)", 43000, 43000], ["숙소", "숙박 2박(1인 부담, 추정)", 100000, 200000], ["교통", "공항·시내 교통(추정)", 41000, 78000], ["식비", "식비(추정)", 55000, 98000], ["입장료·체험", "입장료·체험", 26000, 33000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [465000, 772000]}},
+"zhengzhou": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 21:40 → 신정"], ["heading", "금요일 밤 9시 40분, 정저우 직항의 쓸모"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 220000, 330000], ["숙소", "숙박 2박(1인 부담, 추정)", 90000, 200000], ["교통", "공항·시내 교통(추정)", 23000, 68000], ["식비", "식비(추정)", 53000, 92000], ["입장료·체험", "입장료·체험", 4000, 16000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [430000, 766000]}},
+"luoyang": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 21:40 → 정저우 + 고속철"], ["heading", "금요일 밤 정저우, 토요일 아침 뤄양"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(정저우 왕복, 추정)", 220000, 330000], ["교통", "고속철(정저우동↔뤄양룽먼)", 27000, 30000], ["숙소", "숙박 2박(1인 부담, 추정)", 90000, 200000], ["교통", "공항·시내 교통(추정)", 41000, 86000], ["식비", "식비(추정)", 53000, 92000], ["입장료·체험", "입장료·체험", 26000, 37000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [497000, 835000]}},
+"kaifeng": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 21:40 → 정저우 + 공항 직통 열차"], ["heading", "금요일 밤 정저우공항, 카이펑까지 50분"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(정저우 왕복, 추정)", 220000, 330000], ["교통", "공항 직통 열차 왕복", 12000, 12000], ["숙소", "숙박 2박(1인 부담, 추정)", 80000, 190000], ["교통", "시내 교통(추정)", 23000, 45000], ["식비", "식비(추정)", 53000, 90000], ["입장료·체험", "입장료·체험(일부 추정)", 55000, 84000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [483000, 811000]}},
+"wuhan": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 21:40 → 정저우 + 고속철"], ["heading", "금요일 밤 우한, 정저우로 돌아 들어가기"]]}, "cost": {"source": "table", "rows": [["항공", "항공권(정저우 입국·우한 출국, 추정)", 260000, 380000], ["교통", "고속철", 51000, 54000], ["숙소", "숙박 2박(1인 부담, 추정)", 100000, 220000], ["교통", "공항·시내 교통(추정)", 33000, 78000], ["식비", "식비(추정)", 47000, 88000], ["입장료·체험", "입장료·체험", 23000, 33000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [554000, 913000]}},
+"changsha": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 21:05 → 황화, 귀국 월요일 새벽 5:10"], ["heading", "금요일 밤 9시 5분, 돌아올 땐 월요일 새벽"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(추정)", 260000, 380000], ["숙소", "숙박 2박(1인 부담, 추정)", 100000, 220000], ["교통", "공항·시내 교통(추정)", 39000, 74000], ["식비", "식비(추정)", 59000, 102000], ["입장료·체험", "입장료·체험", 8000, 29000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [506000, 865000]}},
+"zhangjiajie": {"friday": {"status": "ok", "why": "", "basis": [["route", "인천 21:05 → 창사 + 열차 2시간"], ["heading", "창사로 들어가 열차로 2시간"]]}, "cost": {"source": "table", "rows": [["항공", "왕복 항공권(창사 왕복, 추정)", 260000, 380000], ["교통", "열차(창사↔장자제서)", 57000, 60000], ["숙소", "숙박 2박(1인 부담, 추정)", 90000, 210000], ["교통", "공항·시내·산 이동(추정)", 53000, 98000], ["식비", "식비(추정)", 55000, 96000], ["입장료·체험", "입장료·체험(엘리베이터 등 일부 추정)", 115000, 127000], ["eSIM·보험·예비비", "eSIM·보험·예비비(추정)", 40000, 60000]], "total": [670000, 1031000]}}
+};
+const HUB_PAGE = { country: 'china', title: '중국 주말여행 1인 예상 경비', meta: CHINA_CITIES.meta, cities: CHINA_CITIES.cities };</script>
+<script>
+/* ==========================================================================
+ * 허브 고도화 공통 코드 — china.html 과 japan.html 에 같은 내용이 들어 있어요.
+ * 한쪽을 고치면 다른 쪽도 똑같이 고쳐 주세요.
+ *   1) 출발 공항·금요일 밤·연차 0일·직항만 필터   2) 금요일 밤 판정 근거
+ *   3) 경비 내역(HUB_DATA)                        4) 공유 카드(Canvas → PNG)
+ * 필터는 화면에서만 기억하고 localStorage 에는 새 키를 만들지 않아요.
+ * ========================================================================== */
+const HubPlus = (() => {
+  const { country, title, meta, cities } = HUB_PAGE;
+  const $ = (id) => document.getElementById(id);
+  const esc = (text) => String(text)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const hooks = { render() {}, toast() {} };
+
+  /* ---------- 1) 필터 ---------- */
+  // 출발 공항은 flight.route 에서 첫 화살표 앞부분만 보고 찾는다. 없는 공항은 만들지 않는다.
+  const AIRPORTS = { '인천': ['인천'], '김포': ['김포'], '부산': ['부산', '김해'] };
+  const FRIDAY = { ok: '가능', hard: '사실상 어려움', check: '확인 필요' };
+  const QUICK = {
+    leave0: { label: '연차 0일만 보기', test: (city) => city.flight.leave === '연차 0일' },
+    direct: { label: '직항만 보기', test: (city) => city.flight.direct === true }
+  };
+  const picked = { air: [], fri: [], quick: [] };
+
+  const airportsOf = (city) => {
+    const start = city.flight.route.split(/[→↔]/)[0];
+    return Object.keys(AIRPORTS).filter((name) => AIRPORTS[name].some((word) => start.includes(word)));
+  };
+  const fridayOf = (city) => HUB_DATA[city.id].friday;
+  const groups = {
+    air: { keys: Object.keys(AIRPORTS), label: (key) => key, tag: (key) => `${key} 출발`, test: (city, key) => airportsOf(city).includes(key) },
+    fri: { keys: Object.keys(FRIDAY), label: (key) => FRIDAY[key], tag: (key) => `금요일 밤 ${FRIDAY[key]}`, test: (city, key) => fridayOf(city).status === key },
+    quick: { keys: Object.keys(QUICK), label: (key) => QUICK[key].label, tag: (key) => QUICK[key].label, test: (city, key) => QUICK[key].test(city) }
+  };
+  const countOf = (kind, key) => cities.filter((city) => groups[kind].test(city, key)).length;
+  const isActive = () => picked.air.length + picked.fri.length + picked.quick.length > 0;
+
+  // 공항·금요일 밤은 고른 것 중 하나라도 맞으면, 연차·직항은 켠 것을 모두 만족해야 통과
+  const pass = (city) =>
+    ['air', 'fri'].every((kind) => !picked[kind].length || picked[kind].some((key) => groups[kind].test(city, key))) &&
+    picked.quick.every((key) => groups.quick.test(city, key));
+
+  function noDataText() {
+    const airports = picked.air.filter((key) => !countOf('air', key));
+    return airports.length ? `${airports.join('·')} 출발 도시는 아직 데이터가 없어요` : '';
+  }
+  function emptyHTML() {
+    const noAirport = picked.air.length && picked.air.every((key) => !countOf('air', key));
+    const message = noAirport ? noDataText() : '조건에 맞는 도시가 없어요 — 필터를 끄거나 권역을 바꿔 보세요';
+    return `<div class="empty hub-none"><p>${message}</p>${isActive()
+      ? '<button type="button" class="hub-reset" data-hub-reset>필터 모두 끄기</button>' : ''}</div>`;
+  }
+  function renderFilter() {
+    Object.keys(groups).forEach((kind) => {
+      $(`hub-${kind}-chips`).innerHTML = groups[kind].keys.map((key) => {
+        const count = countOf(kind, key);
+        return `<button type="button" class="hub-chip${count ? '' : ' zero'}" id="hub-${kind}-${kind === 'air' ? { '인천': 'icn', '김포': 'gmp', '부산': 'pus' }[key] : key}"
+          data-hub-filter="${kind}:${key}" aria-pressed="false">${groups[kind].label(key)} <i>${count}</i></button>`;
+      }).join('');
+    });
+  }
+  // 목록을 다시 그린 뒤 부른다. count 는 지금 화면에 보이는 도시 수
+  function sync(count) {
+    document.querySelectorAll('[data-hub-filter]').forEach((button) => {
+      const [kind, key] = button.dataset.hubFilter.split(':');
+      button.setAttribute('aria-pressed', picked[kind].includes(key));
+    });
+    $('hub-count').innerHTML = `조건에 맞는 도시 ${cities.length}곳 중 <b>${count}곳</b>`;
+    $('hub-reset').hidden = !isActive();
+    const unknown = picked.air.length ? cities.filter((city) => !airportsOf(city).length).map((city) => city.name) : [];
+    const notes = [noDataText(), unknown.length ? `출발 공항이 데이터에 적혀 있지 않은 ${unknown.join('·')} ${unknown.length}곳은 뺐어요` : ''];
+    $('hub-fnote').textContent = notes.filter(Boolean).join('. ');
+    const tags = Object.keys(groups).flatMap((kind) => picked[kind].map(groups[kind].tag));
+    document.querySelectorAll('.hub-active').forEach((line) => {
+      line.hidden = !tags.length;
+      line.innerHTML = `<span>적용한 필터: ${tags.join(' · ')}</span>
+        <button type="button" class="hub-reset" data-hub-reset>모두 끄기</button>`;
+    });
+  }
+  function toggle(kind, key) {
+    picked[kind] = picked[kind].includes(key) ? picked[kind].filter((item) => item !== key) : [...picked[kind], key];
+    hooks.render();
+  }
+  function reset() {
+    Object.keys(picked).forEach((kind) => { picked[kind] = []; });
+    hooks.render();
+    $('hub-filter-title').focus({ preventScroll: true });
+  }
+
+  /* ---------- 2) 금요일 밤 판정 ---------- */
+  const FIELD = { route: '비행 정보', leave: '연차', heading: '원고 소제목', pros: '장점', cons: '주의', post: '블로그 글 제목' };
+  const fieldName = (field) => {
+    const [name, id] = field.split(':');
+    return (id ? `${cities.find((city) => city.id === id).name} ` : '') + FIELD[name];
+  };
+  const airportText = (city) => airportsOf(city).join('·') || '표기 없음';
+  const fridayTag = (city) => {
+    const { status } = fridayOf(city);
+    return `<span class="hub-fri" data-s="${status}">${FRIDAY[status]}${status === 'ok' && !city.flight.direct ? ' (경유)' : ''}</span>`;
+  };
+  const tagsHTML = (city) => {
+    const { status } = fridayOf(city);
+    const airports = airportsOf(city);
+    return `<p class="hub-tags">${airports.length ? `<span>${airports.join('·')} 출발</span>` : ''}
+      <span class="hub-fri" data-s="${status}">금요일 밤 ${FRIDAY[status]}</span></p>`;
+  };
+  function fridayHTML(city) {
+    const { why, basis } = fridayOf(city);
+    return `<div class="hub-friday"><dl>
+      <dt>출발 공항</dt><dd>${airportsOf(city).join('·') || '데이터에 적혀 있지 않아요'}</dd>
+      <dt>금요일 밤</dt><dd>${fridayTag(city)}${why ? `<p>${why}</p>` : ''}</dd>
+      <dt>판정 근거</dt><dd><ul>${basis.map(([field, text]) =>
+        `<li><b>${fieldName(field)}</b> “${esc(text)}”</li>`).join('')}</ul></dd>
+    </dl></div>`;
+  }
+
+  /* ---------- 3) 경비 내역 ---------- */
+  const SOURCE = {
+    table: '원고 경비표 기준(추정치)',
+    summary: '원고 요약문 기준(가성비=하한·표준=상한)',
+    airfare: '원고에 항공권 가격만 있어 나머지는 재구성 추정'
+  };
+  const GROUPS = ['항공', '숙소', '식비', '교통', '입장료·체험', 'eSIM·보험·예비비', '묶음', '나머지'];
+  const man = (won) => (won / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '만';
+  const sumOf = (rows, index) => rows.reduce((sum, row) => sum + row[index], 0);
+
+  // [묶음 이름, 원고 항목명, 가성비형 원, 표준형 원]. 상하이는 총액에서 항공권을 뺀 값을 한 줄로 보여 준다.
+  function costRows(city) {
+    const { source, rows } = HUB_DATA[city.id].cost;
+    const { saver, standard } = city.budget;
+    const list = source === 'airfare'
+      ? [...rows, ['나머지', '숙소·식비·교통 등', saver * 10000 - sumOf(rows, 2), standard * 10000 - sumOf(rows, 3)]]
+      : [...rows];
+    return list.sort((a, b) => GROUPS.indexOf(a[0]) - GROUPS.indexOf(b[0]));
+  }
+  function rowLabel([group, label]) {
+    if (group === '묶음') return `${label}<small>원고가 묶어서 적은 항목</small>`;
+    if (group === '나머지') return `${label}<small>재구성 추정 · 총액에서 항공권을 뺀 값</small>`;
+    const detail = label.startsWith(group) ? label.slice(group.length).replace(/^\((.*)\)$/, '$1') : label;
+    return `${group}${detail ? `<small>${detail}</small>` : ''}`;
+  }
+  function costNotes(city) {
+    const { source, rows, total } = HUB_DATA[city.id].cost;
+    const { saver, standard } = city.budget;
+    const sums = [sumOf(rows, 2), sumOf(rows, 3)];
+    const gaps = [saver * 10000 - sums[0], standard * 10000 - sums[1]];
+    const notes = [];
+    if (source === 'airfare') return ['항공권만 원고 근거이고, 숙소·식비·교통은 원고에 세부 금액이 없어 나누지 않았어요.'];
+    if (gaps.some((gap) => Math.abs(gap) > 5000)) {
+      const signed = (gap) => (gap > 0 ? '+' : '−') + man(Math.abs(gap));
+      notes.push(`원고 합계는 두 유형 구분 없이 ${man(total[0])} 원 하나라, 총액은 이를 가성비형·표준형으로 나눈 추정이에요. 그래서 항목 합계와 가성비형 ${signed(gaps[0])} 원, 표준형 ${signed(gaps[1])} 원 차이가 나요.`);
+    } else if (gaps.some((gap) => gap !== 0)) {
+      notes.push('총액은 항목 합계를 만 원 단위로 반올림한 값이에요.');
+    }
+    if (source === 'summary' && rows.some((row) => row[2] === row[3])) {
+      notes.push('원고가 금액을 하나만 적은 항목은 두 유형에 같은 값을 썼어요.');
+    }
+    return notes;
+  }
+  function costHTML(city) {
+    const { source, rows } = HUB_DATA[city.id].cost;
+    const { saver, standard } = city.budget;
+    const sums = [sumOf(rows, 2), sumOf(rows, 3)];
+    const showSum = source !== 'airfare' && (sums[0] !== saver * 10000 || sums[1] !== standard * 10000);
+    return `<details class="hub-cost" data-cost-city="${city.id}">
+      <summary>경비 내역 보기</summary>
+      <div class="hub-cost-in">
+        <span class="hub-cost-src">${SOURCE[source]}</span>
+        <table>
+          <thead><tr><th scope="col">항목 (1인, 원)</th><th scope="col">가성비형</th><th scope="col">표준형</th></tr></thead>
+          <tbody>${costRows(city).map((row) =>
+            `<tr><th scope="row">${rowLabel(row)}</th><td>${man(row[2])}</td><td>${man(row[3])}</td></tr>`).join('')}</tbody>
+          <tfoot>${showSum ? `<tr class="sum"><th scope="row">항목 합계</th><td>${man(sums[0])}</td><td>${man(sums[1])}</td></tr>` : ''}
+            <tr class="total"><th scope="row">총액</th><td>${saver}만</td><td>${standard}만</td></tr></tfoot>
+        </table>
+        ${costNotes(city).map((note) => `<p class="hub-cost-note">${note}</p>`).join('')}
+      </div>
+    </details>`;
+  }
+  function compareCostHTML(list) {
+    const used = GROUPS.filter((group) => list.some((city) => costRows(city).some((row) => row[0] === group)));
+    const cell = (city, group) => {
+      const rows = costRows(city).filter((row) => row[0] === group);
+      if (!rows.length) return '<td>—</td>';
+      const extra = group === '묶음' || group === '나머지' ? `<small>${rows.map((row) => row[1]).join(', ')}</small>` : '';
+      return `<td><b>${man(sumOf(rows, 2))}</b><small>표준 ${man(sumOf(rows, 3))}</small>${extra}</td>`;
+    };
+    return `<table>
+      <thead><tr><th scope="col">항목</th>${list.map((city) => `<th scope="col">${city.name}</th>`).join('')}</tr></thead>
+      <tbody>${used.map((group) => `<tr><th scope="row">${{ '묶음': '원고 묶음 항목', '나머지': '나머지<small>재구성 추정</small>' }[group] || group}</th>${list.map((city) => cell(city, group)).join('')}</tr>`).join('')}</tbody>
+      <tfoot><tr class="total"><th scope="row">총액</th>${list.map((city) =>
+        `<td>${city.budget.saver}만<small>표준 ${city.budget.standard}만</small></td>`).join('')}</tr></tfoot>
+    </table>
+    <p class="hub-cost-note">굵은 숫자가 가성비형이에요. ${list.map((city) => `${city.name}: ${SOURCE[HUB_DATA[city.id].cost.source]}`).join(' / ')}</p>
+    <p class="hub-cost-note">— 는 원고에 그 항목만 따로 적힌 금액이 없다는 뜻이에요. 항목 합계와 총액의 차이는 도시별 상세 보기에서 설명해요.</p>`;
+  }
+
+  /* ---------- 4) 공유 카드 ---------- */
+  const SHARE_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
+  const TONE = { slate: '#1e2a33', clay: '#c2603f', deep: '#a34e31', amber: '#e0a13a', light: '#f2c46d', paper: '#faf5ea', card: '#fffdf8', line: '#e3d7c1', ink: '#1c252c', sub: '#4e5a61' };
+  const BAR = ['#24333e', '#c2603f', '#e0a13a'];
+  let list = [];
+  let format = '';
+  let canvas = null;
+
+  function painter(width, height) {
+    const board = document.createElement('canvas');
+    board.width = width;
+    board.height = height;
+    const ctx = board.getContext('2d');
+    const setFont = (size, weight) => { ctx.font = `${weight} ${size}px ${SHARE_FONT}`; };
+    const width_ = (text, size, weight) => { setFont(size, weight); return ctx.measureText(text).width; };
+    // 칸을 넘으면 글자를 줄여서 넣고, 실제 폭을 돌려준다
+    function text(value, x, y, size, weight, color, max = Infinity, align = 'left') {
+      let fit = size;
+      while (fit > 12 && width_(value, fit, weight) > max) fit -= 1;
+      setFont(fit, weight);
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.fillText(value, x, y);
+      return ctx.measureText(value).width;
+    }
+    function lines(value, x, y, size, weight, color, max, maxLines, gap) {
+      // '+' 앞과 '·' 뒤에서 먼저 끊고, 그래도 넘치면 띄어쓰기·괄호에서 끊는다
+      const split = (soft) => (soft ? value.replace(/(\s)/g, '$1\u200b').replace(/\(/g, '\u200b(') : value)
+        .replace(/·/g, '·\u200b').replace(/\+/g, '\u200b+').split('\u200b').filter(Boolean);
+      let parts = split(false);
+      if (parts.length > maxLines || parts.some((part) => width_(part.trim(), size, weight) > max)) parts = split(true);
+      const rows = [''];
+      parts.forEach((part) => {
+        const last = rows.length - 1;
+        if (rows[last] && rows.length < maxLines && width_((rows[last] + part).trim(), size, weight) > max) rows.push(part);
+        else rows[last] += part;
+      });
+      rows.forEach((row, index) => text(row.trim(), x, y + index * gap, size, weight, color, max));
+      return rows.length;
+    }
+    function box(x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+    }
+    return { board, ctx, text, lines, box };
+  }
+  function drawHead(p, width, height, pad, small) {
+    const { ctx, text } = p;
+    ctx.fillStyle = TONE.paper;
+    ctx.fillRect(0, 0, width, 4000);
+    ctx.fillStyle = TONE.slate;
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = TONE.amber;
+    ctx.beginPath();
+    ctx.arc(width - pad - 150, height - 34, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = TONE.clay;
+    ctx.beginPath();
+    ctx.moveTo(width - 430, height);
+    [[-350, -30], [-270, -8], [-200, -44], [-120, -14], [-50, -36], [0, -18], [0, 0]].forEach(([x, y]) => ctx.lineTo(width + x, height + y));
+    ctx.closePath();
+    ctx.fill();
+    text('여행 경비 비교 허브', pad, small ? 46 : 62, small ? 26 : 34, 700, TONE.light);
+    text(title, pad, small ? 94 : 122, small ? 40 : 52, 800, '#fffdf8', width - pad * 2 - (small ? 330 : 0));
+  }
+  const directText = (city) => `${city.flight.direct ? '직항' : '경유'} · ${city.flight.leave}`;
+  const shortAxis = (axis) => axis.label.split('·')[0];
+
+  function priceBlock(p, city, x, y, size, max) {
+    const { text } = p;
+    const small = Math.round(size * 0.4);
+    let at = x + text('가성비형', x, y, small, 700, TONE.deep) + 10;
+    at += text(String(city.budget.saver), at, y, size, 800, TONE.deep) + 6;
+    text('만 원', at, y, small, 700, TONE.deep, x + max - at);
+    const below = y + Math.round(size * 0.82);
+    at = x + text('표준형', x, below, small, 600, TONE.sub) + 10;
+    at += text(String(city.budget.standard), at, below, Math.round(size * 0.64), 700, TONE.ink) + 6;
+    text('만 원', at, below, small, 600, TONE.sub, x + max - at);
+  }
+  function scoreGrid(p, city, x, y, width, columns, size, gap) {
+    meta.axes.forEach((axis, index) => {
+      const cell = width / columns;
+      const left = x + (index % columns) * cell;
+      const top = y + Math.floor(index / columns) * gap;
+      const used = p.text(shortAxis(axis), left, top, size, 500, TONE.sub);
+      p.text(city.scores[axis.key].toFixed(1), left + used + size * 0.28, top, size, 800, TONE.ink);
+    });
+  }
+  function scoreBars(p, city, x, y, width, columns, size, gap) {
+    const cell = (width - (columns - 1) * 40) / columns;
+    meta.axes.forEach((axis, index) => {
+      const left = x + (index % columns) * (cell + 40);
+      const top = y + Math.floor(index / columns) * gap;
+      const value = city.scores[axis.key];
+      p.text(shortAxis(axis), left, top, size, 600, TONE.sub);
+      p.text(value.toFixed(1), left + cell, top, size, 800, TONE.ink, Infinity, 'right');
+      p.box(left, top + 12, cell, 12, 6, '#ebe2d0');
+      p.box(left, top + 12, cell * value / 5, 12, 6, value >= 4 ? TONE.clay : '#b9a888');
+    });
+  }
+  function cardFrame(p, city, index, x, y, w, h, nameSize) {
+    p.box(x, y, w, h, 20, TONE.card, TONE.line);
+    p.box(x + 24, y - 1, w - 48, 9, 4, BAR[index]);
+    const used = p.text(city.name, x + 26, y + 28 + nameSize, nameSize, 800, TONE.ink, w - 130);
+    p.text(city.region, x + 26 + used + 14, y + 26 + nameSize, Math.round(nameSize * 0.5), 600, TONE.sub);
+  }
+  // 가로형 2~3곳: 세로 칸
+  function columnCard(p, city, index, x, y, w, h) {
+    const inner = w - 52;
+    cardFrame(p, city, index, x, y, w, h, 46);
+    priceBlock(p, city, x + 26, y + 150, 66, inner);
+    p.text(directText(city), x + 26, y + 252, 27, 700, TONE.ink, inner);
+    p.lines(city.flight.time, x + 26, y + 286, 25, 500, TONE.sub, inner, 2, 31);
+    scoreGrid(p, city, x + 26, y + 356, inner, 3, w < 400 ? 23 : 26, 36);
+  }
+  // 세로형 전체, 가로형 1곳: 넓은 칸
+  function wideCard(p, city, index, x, y, w, h, roomy) {
+    const half = x + w * 0.5;
+    const right = w * 0.5 - 30;
+    cardFrame(p, city, index, x, y, w, h, 56);
+    priceBlock(p, city, x + 26, y + 182, 84, w * 0.5 - 44);
+    p.text(directText(city), half, y + 82, 36, 700, TONE.ink, right);
+    const used = p.lines(city.flight.time, half, y + 126, 32, 500, TONE.sub, right, 2, 40);
+    if (roomy) {
+      p.lines(city.one_liner, half, y + 126 + used * 40 + 8, 28, 500, TONE.sub, right, 2, 36);
+      scoreBars(p, city, x + 26, y + 306, w - 52, 3, 28, 62);
+    } else {
+      scoreGrid(p, city, half, y + 226, right, 3, 31, 46);
+    }
+  }
+  function drawShareCard() {
+    const count = list.length;
+    const tall = format === 'tall';
+    const width = tall ? 1080 : 1200;
+    const pad = 48;
+    const roomy = count < 3;
+    const cardHeight = tall ? (roomy ? 404 : 306) : 408;
+    const top = tall ? 194 : 142;
+    const height = tall ? top + count * (cardHeight + 22) + 128 : 630;
+    const p = painter(width, height);
+    drawHead(p, width, tall ? 160 : 118, pad, !tall);
+    if (tall) list.forEach((city, index) => wideCard(p, city, index, pad, top + index * (cardHeight + 22), width - pad * 2, cardHeight, roomy));
+    else if (count === 1) wideCard(p, list[0], 0, pad, top, width - pad * 2, cardHeight, true);
+    else {
+      const w = (width - pad * 2 - (count - 1) * 22) / count;
+      list.forEach((city, index) => columnCard(p, city, index, pad + index * (w + 22), top, w, cardHeight));
+    }
+    const size = tall ? 26 : 21;
+    const line = tall ? 36 : 29;
+    const base = height - (tall ? 92 : 48);
+    const max = width - pad * 2;
+    if (tall) {
+      p.text(`${meta.trip_basis} · 자료 기준일 ${meta.data_date}`, pad, base, size, 600, TONE.ink, max);
+      p.text('예상 경비는 참고용 추정치예요(항공·환율·시기에 따라 변동). 테마 점수는 5점 만점', pad, base + line, size, 500, TONE.sub, max);
+      p.text(SITE, pad, base + line * 2, size, 600, TONE.deep, max);
+    } else {
+      p.text(`${meta.trip_basis} · 자료 기준일 ${meta.data_date}`, pad, base, size, 600, TONE.ink, max);
+      const used = p.text(SITE, width - pad, base + line, size, 600, TONE.deep, 560, 'right');
+      p.text('참고용 추정치(항공·환율·시기에 따라 변동) · 테마 점수 5점 만점', pad, base + line, size, 500, TONE.sub, max - used - 24);
+    }
+    return p.board;
+  }
+  const SITE = 'hanyongsu42-ui.github.io/trip-compare-hub';
+  const shareName = () => `trip-compare-${country}-${list.map((city) => city.id).join('-')}.png`;
+
+  function showShare(next) {
+    if (!list.length) return;
+    format = next || format || (window.matchMedia('(min-width: 720px)').matches ? 'wide' : 'tall');
+    canvas = drawShareCard();
+    const image = $('hub-share-img');
+    image.src = canvas.toDataURL('image/png');
+    image.width = canvas.width;
+    image.height = canvas.height;
+    image.classList.toggle('tall', format === 'tall');
+    image.alt = `공유 카드 미리보기. ${list.map((city) =>
+      `${city.name} 가성비형 ${city.budget.saver}만 원, 표준형 ${city.budget.standard}만 원, ${directText(city)}, ${city.flight.time}`).join('. ')}`;
+    document.querySelectorAll('[data-hub-format]').forEach((button) => {
+      button.setAttribute('aria-pressed', button.dataset.hubFormat === format);
+    });
+    $('hub-share-view').hidden = false;
+    $('hub-share-make').textContent = '공유 카드 다시 만들기';
+  }
+  function saveShare() {
+    if (!canvas) return;
+    canvas.toBlob((blob) => {
+      if (!blob) { hooks.toast('저장하지 못했어요. 이미지를 길게 눌러 저장해 주세요'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = shareName();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      hooks.toast('공유 카드를 PNG로 저장했어요');
+    }, 'image/png');
+  }
+  // 비교 화면을 다시 그릴 때 부른다. 미리보기가 열려 있으면 바뀐 도시로 다시 그린다.
+  function syncCompare(next) {
+    list = next;
+    $('hub-compare-cost').innerHTML = list.length ? compareCostHTML(list) : '';
+    if (!list.length) $('hub-share-view').hidden = true;
+    else if (!$('hub-share-view').hidden) showShare();
+  }
+
+  document.addEventListener('click', (event) => {
+    const hit = (selector) => event.target.closest && event.target.closest(selector);
+    const chip = hit('[data-hub-filter]');
+    if (chip) toggle(...chip.dataset.hubFilter.split(':'));
+    else if (hit('[data-hub-reset]')) reset();
+    else if (hit('#hub-share-make')) {
+      showShare();
+      $('hub-share-view').scrollIntoView({ block: 'nearest' });
+    } else if (hit('[data-hub-format]')) showShare(hit('[data-hub-format]').dataset.hubFormat);
+    else if (hit('#hub-share-save')) saveShare();
+  });
+
+  return {
+    pass, emptyHTML, sync, tagsHTML, fridayTag, fridayHTML, airportText, costHTML, syncCompare,
+    connect(next) { Object.assign(hooks, next); renderFilter(); }
+  };
+})();
+</script>
 <script>const META = CHINA_CITIES.meta;
 const CITIES = CHINA_CITIES.cities;
 const MAX_COMPARE = 3;
@@ -762,7 +1338,7 @@ if (band.key === 'any') rate = styleFit;
 return Math.round(rate * 100);
 }
 function rankCities() {
-return CITIES.map((city) => ({ city, rate: matchRate(city) })).sort((a, b) =>
+return CITIES.filter(HubPlus.pass).map((city) => ({ city, rate: matchRate(city) })).sort((a, b) =>
 b.rate - a.rate ||
 a.city.budget.saver - b.city.budget.saver ||
 (a.city.id < b.city.id ? -1 : 1));
@@ -820,6 +1396,7 @@ ${rate ? `<span class="rate">매칭률 <b class="num">${rate}%</b></span>` : ''}
 <p>${city.one_liner}</p>
 ${priceHTML(city)}
 ${flightHTML(city)}
+${HubPlus.tagsHTML(city)}
 ${rank ? '' : minisHTML(city)}
 ${reasonsHTML(city)}
 ${actionsHTML(city)}
@@ -843,15 +1420,16 @@ byId('rank-summary').textContent = chosen
 ? `${names.join(', ')} 기준`
 : '취향을 고르면 매칭률이 나와요. 지금은 가성비 경비가 낮은 순서예요.';
 byId('rank-list').innerHTML = rankCities().map(({ city, rate }, index) =>
-cardHTML(city, index + 1, chosen && String(rate))).join('');
+cardHTML(city, index + 1, chosen && String(rate))).join('') || HubPlus.emptyHTML();
 }
 function renderHome() {
 byId('rank-section').hidden = !state.ranked;
 byId('list-section').hidden = state.ranked;
 if (state.ranked) renderRank();
-byId('city-list').innerHTML = CITIES
-.filter((city) => state.region === '전체' || city.region === state.region)
-.map((city) => cardHTML(city)).join('');
+const list = CITIES.filter(HubPlus.pass)
+.filter((city) => state.region === '전체' || city.region === state.region);
+byId('city-list').innerHTML = list.map((city) => cardHTML(city)).join('') || HubPlus.emptyHTML();
+HubPlus.sync(state.ranked ? rankCities().length : list.length);
 syncToggles();
 }
 function syncToggles() {
@@ -894,6 +1472,8 @@ const rows = [
 ['직항·경유', (city) => city.flight.direct ? '직항' : `경유<small>${city.flight.route}</small>`,
 (city) => city.flight.direct ? 0 : 1],
 ['연차', (city) => city.flight.leave, (city) => Number(city.flight.leave.replace(/\D/g, ''))],
+['출발 공항', HubPlus.airportText, () => null],
+['금요일 밤', HubPlus.fridayTag, () => null],
 ['권역', (city) => city.region, () => null]
 ];
 const head = cities.map((city, index) => `<th scope="col" class="city-${index + 1}">
@@ -926,6 +1506,7 @@ ${factsHTML([
 ['놀거리', city.activities.join(', ')]
 ])}
 </article>`).join('');
+HubPlus.syncCompare(cities);
 }
 function renderSaved() {
 const drafts = [...document.querySelectorAll('.saved-memo')]
@@ -1167,9 +1748,11 @@ byId('detail-body').innerHTML = `<p>${city.one_liner}</p>
 </div>
 <p class="hint">${META.trip_basis}</p>
 <p class="hint">${fx} · ${basis}</p>
+${HubPlus.costHTML(city)}
 <h3>비행</h3>
 ${flightHTML(city)}
 ${city.flight.direct ? `<p class="flight">${city.flight.route}</p>` : ''}
+${HubPlus.fridayHTML(city)}
 <h3>추천 루트 지도</h3>
 ${routeMapHTML(city)}
 <h3>테마 점수</h3>
@@ -1233,6 +1816,7 @@ applyWide();
 document.querySelectorAll('.trip-basis').forEach((line) => { line.textContent = META.trip_basis; });
 byId('about-text').innerHTML = [META.cost_note, META.fx_note, `점수: ${META.score_scale}`, `자료 기준일: ${META.data_date}`]
 .map((text) => `<p>${text}</p>`).join('');
+HubPlus.connect({ render: renderHome, toast: showToast });
 renderChips();
 renderHome();
 refresh();

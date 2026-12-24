@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2a33">
+<meta name="description" content="동남아·대만·괌·사이판 25개 도시 여행 경비 비교. 주말 3박 4일 가성비형·표준형 예상 경비와 월별 건기/우기, 출발 공항·금요일 밤 출발 여부를 한 화면에서 비교하고 조건에 맞는 도시를 찾아보세요.">
+<link rel="canonical" href="https://hanyongsu42-ui.github.io/trip-compare-hub/sea.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="여행 경비 비교 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="동남아·대만·괌·사이판 25개 도시 여행 경비 비교">
+<meta property="og:description" content="동남아·대만·괌·사이판 25개 도시 여행 경비 비교. 주말 3박 4일 가성비형·표준형 예상 경비와 월별 건기/우기, 출발 공항·금요일 밤 출발 여부를 한 화면에서 비교하고 조건에 맞는 도시를 찾아보세요.">
+<meta property="og:url" content="https://hanyongsu42-ui.github.io/trip-compare-hub/sea.html">
+<meta property="og:image" content="https://hanyongsu42-ui.github.io/trip-compare-hub/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동남아·대만·괌·사이판 25개 도시 여행 경비 비교">
+<meta name="twitter:description" content="동남아·대만·괌·사이판 25개 도시 여행 경비 비교. 주말 3박 4일 가성비형·표준형 예상 경비와 월별 건기/우기, 출발 공항·금요일 밤 출발 여부를 한 화면에서 비교하고 조건에 맞는 도시를 찾아보세요.">
+<meta name="twitter:image" content="https://hanyongsu42-ui.github.io/trip-compare-hub/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%231e2a33'/%3E%3Ccircle cx='32' cy='15' r='6' fill='%23e0a13a'/%3E%3Cpath d='M5 35 L18 15 L26 27 L31 21 L43 35 Z' fill='%23c2603f'/%3E%3Cpath d='M5 37 C13 31 19 39 27 35 S38 31 43 34 V39 Q24 45 5 39 Z' fill='%23f2c46d'/%3E%3C/svg%3E">
+<script src="affiliate-config.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"동남아·대만·괌·사이판 여행 경비 비교","url":"https://hanyongsu42-ui.github.io/trip-compare-hub/sea.html","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"데일리 이슈 노트","url":"https://daily-issue-note-kr.tistory.com"}}</script>
+<title>동남아·대만·괌·사이판 25개 도시 여행 경비 비교</title>
+<style>
+:root {
+	color-scheme: light;
+	--slate: #1e2a33;
+	--slate-2: #24333e;
+	--terra: #c2603f;
+	--terra-deep: #a34e31;
+	--terra-soft: #f3d9cb;
+	--amber: #e0a13a;
+	--amber-light: #f2c46d;
+	--paper: #faf5ea;
+	--card: #fffdf8;
+	--line: #efe6d4;
+	--line-2: #e3d7c1;
+	--chip: #f4ecdc;
+	--ink: #1c252c;
+	--ink-2: #4e5a61;
+	--meta: #5f6a71;
+	--green: #3a6656;
+	--green-soft: #e2ede6;
+	--safe: env(safe-area-inset-bottom, 0px);
+}
+* {
+	box-sizing: border-box;
+}
+html, body {
+	max-width: 100%;
+	overflow-x: hidden;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+}
+html.locked {
+	overflow: hidden;
+}
+body {
+	margin: 0;
+	padding-bottom: calc(148px + var(--safe));
+	background: var(--paper);
+	color: var(--ink);
+	font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+	font-size: 15px;
+	line-height: 1.5;
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+}
+[hidden] {
+	display: none !important;
+}
+h1, h2, h3, h4, p, ul, dl, dd {
+	margin: 0;
+}
+ul {
+	padding: 0;
+	list-style: none;
+}
+button, input, summary {
+	font: inherit;
+	color: inherit;
+}
+button, summary {
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+button {
+	min-height: 44px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	font-weight: 600;
+}
+button:active, summary:active {
+	transform: scale(0.97);
+}
+:focus-visible {
+	outline: 3px solid var(--amber);
+	outline-offset: 2px;
+}
+[tabindex="-1"]:focus {
+	outline: 0;
+}
+.num {
+	font-family: "Barlow Condensed", "Pretendard", -apple-system, "Noto Sans KR", sans-serif;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.meta {
+	color: var(--meta);
+	font-size: 13px;
+}
+
+.top {
+	background: var(--slate);
+	color: #fff;
+}
+.top-inner {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 16px;
+}
+.logo {
+	flex: none;
+	width: 52px;
+	height: 52px;
+}
+.top-text {
+	flex: 1;
+	min-width: 0;
+}
+.top h1 {
+	font-size: 20px;
+	font-weight: 800;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+.top p {
+	margin-top: 2px;
+	color: #d5dce0;
+	font-size: 12px;
+	line-height: 1.4;
+}
+.top-badge {
+	flex: none;
+	padding: 5px 11px;
+	border-radius: 99px;
+	background: var(--amber-light);
+	color: var(--slate);
+	font-size: 13px;
+	font-weight: 700;
+}
+main {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 16px;
+}
+.notice {
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: #fbeccb;
+	font-size: 13px;
+	font-weight: 600;
+}
+.notice + .meta {
+	margin: 8px 2px 16px;
+}
+h2 {
+	font-size: 19px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.panel, .card {
+	border: 1px solid var(--line);
+	background: var(--card);
+}
+.panel {
+	padding: 18px 16px 16px;
+	border-radius: 16px;
+}
+.step {
+	margin-top: 16px;
+}
+.step h3, #compare-bars h3 {
+	font-size: 14px;
+}
+.step h3 b {
+	color: var(--terra-deep);
+}
+.step .meta {
+	margin-left: 4px;
+	font-size: 12px;
+	font-weight: 400;
+}
+.chips {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin-top: 8px;
+}
+.chip {
+	padding: 6px 4px;
+	border: 1.5px solid transparent;
+	background: var(--chip);
+	color: var(--ink-2);
+	font-size: 14px;
+	line-height: 1.25;
+}
+.chip[aria-pressed="true"] {
+	border-color: var(--terra);
+	background: var(--terra-soft);
+	color: var(--ink);
+	font-weight: 700;
+}
+.primary {
+	padding: 10px 18px;
+	border-radius: 12px;
+	background: var(--terra-deep);
+	color: #fff;
+	font-weight: 700;
+}
+#recommend-btn {
+	width: 100%;
+	min-height: 52px;
+	margin-top: 18px;
+	font-size: 17px;
+}
+.plain {
+	padding: 8px 12px;
+	border: 1px solid var(--line-2);
+	background: var(--card);
+	color: var(--ink-2);
+	font-size: 14px;
+}
+.section {
+	margin-top: 28px;
+	scroll-margin-top: 12px;
+}
+.section-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+.filter {
+	margin-top: 12px;
+}
+.grid {
+	display: grid;
+	gap: 12px;
+	margin-top: 14px;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	min-width: 0;
+	padding: 15px;
+	border-radius: 14px;
+}
+.card.picked {
+	border: 1.8px solid var(--terra);
+}
+.card.top-rank {
+	background: #fff8ea;
+}
+.card-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.card-head h3 {
+	flex: none;
+	font-size: 18px;
+	font-weight: 800;
+}
+.rank {
+	display: grid;
+	flex: none;
+	place-items: center;
+	min-width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	background: var(--chip);
+	color: var(--ink-2);
+	font-size: 18px;
+}
+.rank-2, .rank-3 {
+	background: var(--terra-soft);
+	color: var(--ink);
+}
+.rank-1 {
+	background: var(--amber);
+	color: var(--slate);
+}
+.match {
+	margin-left: auto;
+	color: var(--ink-2);
+	font-size: 12px;
+	white-space: nowrap;
+}
+.match .num {
+	color: var(--green);
+	font-size: 24px;
+	line-height: 1;
+}
+.tag {
+	padding: 2px 8px;
+	border-radius: 99px;
+	background: var(--chip);
+	color: var(--ink-2);
+	font-size: 12px;
+	font-weight: 600;
+}
+.tag.transfer {
+	background: var(--slate-2);
+	color: var(--amber-light);
+}
+.one-liner {
+	color: var(--ink-2);
+	font-size: 14px;
+}
+.cost {
+	display: flex;
+	align-items: baseline;
+	gap: 7px;
+	color: var(--ink-2);
+	font-size: 14px;
+}
+.cost .num {
+	font-size: 22px;
+	line-height: 1.1;
+}
+.cost .saver {
+	color: var(--terra-deep);
+	font-weight: 700;
+}
+.cost .saver .num {
+	font-size: 32px;
+}
+.flight {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 5px 8px;
+	font-size: 13px;
+	font-weight: 600;
+}
+.mini {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 6px;
+	font-size: 12px;
+}
+.mini li {
+	color: var(--meta);
+	line-height: 1.3;
+}
+.mini b {
+	float: right;
+	color: var(--ink);
+	font-weight: 700;
+}
+.bar {
+	display: block;
+	width: 100%;
+	height: 6px;
+	border-radius: 5px;
+	background: #ebe2d0;
+}
+.bar rect {
+	fill: var(--tone, #a9a08c);
+}
+.city-1 {
+	--tone: var(--slate-2);
+}
+.city-2, .best {
+	--tone: var(--terra);
+}
+.city-3, .good {
+	--tone: var(--amber);
+}
+.reasons {
+	display: grid;
+	gap: 4px;
+	font-size: 13px;
+}
+.reasons b {
+	color: var(--ink);
+}
+.reasons li {
+	color: var(--ink-2);
+}
+.actions {
+	display: flex;
+	gap: 8px;
+	margin-top: auto;
+	padding-top: 3px;
+}
+.actions .plain {
+	flex: 1;
+}
+.actions .fav-btn {
+	flex: none;
+	width: 48px;
+	padding: 0;
+	font-size: 20px;
+	line-height: 1;
+}
+.fav-btn[aria-pressed="true"] {
+	border-color: var(--amber);
+	background: var(--amber-light);
+	color: var(--slate);
+}
+.compare-btn[aria-pressed="true"] {
+	border-color: var(--terra);
+	background: var(--terra-soft);
+	color: var(--ink);
+}
+
+.scroll {
+	min-width: 0;
+	margin-top: 14px;
+	overflow-x: auto;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--card);
+}
+table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+	font-size: 13px;
+}
+th, td {
+	padding: 10px 4px;
+	border-bottom: 1px solid var(--line);
+	text-align: center;
+}
+tr:last-child > * {
+	border-bottom: 0;
+}
+thead th {
+	padding: 10px 2px 0;
+	font-size: 15px;
+}
+th:first-child {
+	width: 88px;
+	padding-left: 12px;
+	color: var(--ink-2);
+	font-size: inherit;
+	font-weight: 600;
+	text-align: left;
+}
+td .num {
+	font-size: 24px;
+	line-height: 1.1;
+}
+.win {
+	background: var(--green-soft);
+	color: var(--green);
+	font-weight: 700;
+}
+.dot {
+	display: block;
+	width: 26px;
+	height: 5px;
+	margin: 0 auto 5px;
+	border-radius: 3px;
+	background: var(--tone);
+}
+thead button {
+	display: block;
+	width: 100%;
+	color: var(--terra-deep);
+	font-size: 13px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+#compare-bars {
+	display: grid;
+	gap: 18px;
+	margin-top: 12px;
+}
+.bar-row {
+	display: grid;
+	grid-template-columns: 76px minmax(0, 1fr) 26px;
+	align-items: center;
+	gap: 8px;
+	margin-top: 5px;
+	font-size: 13px;
+}
+.bar-row .bar {
+	height: 10px;
+}
+.bar-row b {
+	text-align: right;
+}
+.facts {
+	display: grid;
+	grid-template-columns: 52px minmax(0, 1fr);
+	gap: 7px 10px;
+	font-size: 13px;
+}
+.facts dt {
+	color: var(--meta);
+	font-weight: 600;
+}
+.facts .pro {
+	color: var(--green);
+}
+.facts .con {
+	color: var(--terra-deep);
+}
+.card .dot {
+	margin-left: 0;
+}
+.empty {
+	grid-column: 1 / -1;
+	margin-top: 14px;
+	padding: 32px 20px;
+	border: 1.5px dashed var(--line-2);
+	border-radius: 16px;
+	color: var(--ink-2);
+	text-align: center;
+	text-wrap: balance;
+}
+.empty .primary {
+	margin-top: 14px;
+}
+
+.memo-text {
+	padding: 9px 12px;
+	border-radius: 10px;
+	background: var(--chip);
+	font-size: 14px;
+}
+.memo-edit summary {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--terra-deep);
+	font-size: 14px;
+	font-weight: 600;
+}
+.memo-row {
+	display: flex;
+	gap: 8px;
+}
+.memo-row input {
+	flex: 1;
+	min-width: 0;
+	min-height: 46px;
+	padding: 8px 12px;
+	border: 1px solid #a9a08c;
+	border-radius: 10px;
+	background: #fff;
+	font-size: 16px;
+}
+
+#detail-sheet {
+	position: fixed;
+	inset: 0;
+	z-index: 30;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	background: rgba(30, 42, 51, 0.6);
+}
+.sheet {
+	width: 100%;
+	max-width: 640px;
+	max-height: 92%;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-radius: 20px 20px 0 0;
+	background: #fff;
+	animation: rise 0.22s ease-out;
+}
+@keyframes rise {
+	from {
+		transform: translateY(40px);
+	}
+}
+.sheet-head {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 18px 12px 8px 18px;
+	background: #fff;
+}
+.sheet-head::before {
+	content: "";
+	position: absolute;
+	top: 8px;
+	left: 50%;
+	width: 40px;
+	height: 4px;
+	margin-left: -20px;
+	border-radius: 2px;
+	background: var(--line-2);
+}
+.sheet-head h2 {
+	font-size: 23px;
+}
+#detail-close {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-left: auto;
+	border-radius: 50%;
+	background: var(--chip);
+}
+.sheet-body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 22px;
+	padding: 0 18px 20px;
+}
+.sheet-body h3 {
+	margin-bottom: 7px;
+	font-size: 15px;
+	font-weight: 800;
+}
+.sheet-body li {
+	color: var(--ink-2);
+	font-size: 14px;
+}
+.sheet-body li b {
+	color: var(--ink);
+}
+.sheet-body li + li {
+	margin-top: 5px;
+}
+.price-pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-bottom: 7px;
+}
+.price-pair div {
+	padding: 11px 14px;
+	border-radius: 12px;
+	background: var(--chip);
+	font-size: 14px;
+}
+.price-pair .saver {
+	background: var(--terra-soft);
+}
+.price-pair span {
+	display: block;
+}
+.price-pair .num {
+	font-size: 36px;
+	line-height: 1.1;
+}
+.axis {
+	display: grid;
+	grid-template-columns: 92px minmax(0, 1fr) 26px;
+	align-items: center;
+	gap: 3px 8px;
+}
+.axis .bar {
+	height: 8px;
+}
+.axis p {
+	grid-column: 1 / -1;
+	font-size: 13px;
+}
+.sheet .axis + .axis {
+	margin-top: 11px;
+}
+.season-badge {
+	flex: none;
+	padding: 2px 8px;
+	border-radius: 99px;
+	font-size: 12px;
+	font-weight: 700;
+}
+.season-d {
+	background: #fbe3ae;
+	color: #6b4a0c;
+}
+.season-w {
+	background: #cfe2ee;
+	color: #234f6c;
+}
+.season-m {
+	background: #e6e2d8;
+	color: #4e5a61;
+}
+.season-strip {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 3px;
+	margin: 0 0 9px;
+	padding: 0;
+	list-style: none;
+}
+.season-strip li {
+	display: grid;
+	justify-items: center;
+	padding: 5px 0 4px;
+	border-radius: 7px;
+	color: var(--ink);
+	font-size: 12px;
+	line-height: 1.35;
+}
+.season-strip li + li {
+	margin-top: 0;
+}
+.season-strip .now {
+	box-shadow: 0 0 0 2px var(--terra-deep);
+}
+.season-strip i {
+	height: 16px;
+	color: var(--terra-deep);
+	font-style: normal;
+}
+.season-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin: 6px 0;
+}
+.sheet > .actions {
+	position: sticky;
+	bottom: 0;
+	margin: 0;
+	padding: 10px 18px calc(12px + var(--safe));
+	border-top: 1px solid var(--line);
+	background: #fff;
+}
+
+.dock {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 20;
+}
+#compare-bar {
+	background: var(--slate-2);
+	color: #fff;
+}
+.dock-inner {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 8px 16px;
+}
+.dock-inner div {
+	flex: 1;
+	min-width: 0;
+	line-height: 1.35;
+}
+#compare-names {
+	overflow: hidden;
+	color: #d5dce0;
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#open-compare-btn {
+	background: var(--amber-light);
+	color: var(--slate);
+}
+.tabs {
+	display: flex;
+	justify-content: center;
+	padding-bottom: env(safe-area-inset-bottom);
+	border-top: 1px solid var(--line-2);
+	background: var(--card);
+}
+.tabs button {
+	display: grid;
+	flex: 1;
+	justify-items: center;
+	max-width: 200px;
+	min-height: 60px;
+	padding: 8px 0 6px;
+	color: var(--meta);
+	font-size: 12px;
+}
+.tabs button[aria-current="page"] {
+	color: var(--terra-deep);
+	font-weight: 800;
+}
+.icon {
+	width: 24px;
+	height: 24px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+#toast {
+	position: fixed;
+	right: 16px;
+	bottom: calc(140px + var(--safe));
+	left: 16px;
+	z-index: 40;
+	width: fit-content;
+	max-width: 420px;
+	margin: 0 auto;
+	padding: 11px 16px;
+	border-radius: 12px;
+	background: var(--slate);
+	color: #fff;
+	font-size: 14px;
+	pointer-events: none;
+}
+
+[data-wide] main, [data-wide] .top-inner, [data-wide] .panel {
+	padding: 24px;
+}
+[data-wide] .dock-inner {
+	padding: 8px 24px;
+}
+[data-wide] .top h1 {
+	font-size: 26px;
+}
+[data-wide] .grid, [data-wide] #compare-bars {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-wide] #compare-bars {
+	gap: 22px 40px;
+}
+[data-wide] #compare-notes {
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+[data-wide] #view-home .chips {
+	grid-template-columns: none;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+}
+[data-wide] table {
+	font-size: 15px;
+}
+[data-wide] th:first-child {
+	width: 150px;
+}
+[data-wide] #detail-sheet {
+	align-items: center;
+}
+[data-wide] .sheet {
+	border-radius: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.sheet {
+		animation: none;
+	}
+}
+.routemap svg{display:block;width:100%;height:auto}
+.rm-bg{fill:#f5efe2;stroke:#e0d6c4}
+.rm-g{fill:none;stroke:#e6dfd1;stroke-width:.8;opacity:.9}
+.rm-k{fill:none;stroke:#e8e0cf;stroke-width:1.1}
+.rm-o{fill:none;stroke:#e6dfd1;stroke-width:2.6;stroke-linecap:round}
+.rm-w{fill:#cbe0ec;stroke:#b9d3e2;stroke-width:.9}
+.rm-v{fill:none;stroke:#cbe0ec;stroke-linecap:round;stroke-linejoin:round}
+.rm-p{fill:#d9e6d0;opacity:.95}
+.rm-l{fill:none;stroke:#c2603f;stroke-width:2;stroke-linecap:round}
+.rm-h{stroke-dasharray:5 4}
+.rm-a{fill:#c2603f}
+.rm-d{fill:#c2603f;stroke:#fffdf8;stroke-width:1.6}
+.rm-x{fill:#46525c;stroke:#fffdf8;stroke-width:1.6}
+.rm-n{fill:#fffdf8;font:700 11px "Barlow Condensed","Pretendard",sans-serif;text-anchor:middle}
+.rm-e{fill:#fffdf8;font-size:10px;text-anchor:middle}
+.rm-t{fill:#1c252c;font:600 9.6px "Pretendard",-apple-system,sans-serif;paint-order:stroke;stroke:#f5efe2;stroke-width:3.5;stroke-linejoin:round}
+.rm-u{fill:#38434c;font:700 9.6px "Pretendard",-apple-system,sans-serif;paint-order:stroke;stroke:#f5efe2;stroke-width:3.5}
+.rm-b{fill:#fffdf8;stroke:#e0cdbd;stroke-width:.8}
+.rm-i{fill:#8d4a30;font:600 8.6px "Pretendard",-apple-system,sans-serif;text-anchor:middle}
+.rm-s{fill:#8a939a;font-size:8.4px}
+.rm-gd{display:flex;flex-wrap:wrap;align-items:center;gap:3px 0;margin-top:8px;color:var(--ink);font-size:12px;line-height:1.5}
+.rm-nd{display:inline-flex;align-items:center;gap:3px;font-weight:600;white-space:nowrap}
+.rm-nd i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#c2603f;color:#fffdf8;font-size:9px;font-weight:700}
+.rm-nd.air i{background:#46525c;font-size:8px}
+.rm-nd.air{color:#38434c}
+.rm-le{color:#7c6749;font-size:11px;margin:0 5px;white-space:nowrap}
+.rm-le b{color:#a34e31}
+.rm-le::before{content:"─ "}
+.rm-le::after{content:" ▸"}
+</style>
+<style id="hub-extras-css">
+/* ==== 여행 경비 비교 허브 확장 (affiliate-config.js 가 그리는 영역) ==== */
+.hub-nav{display:flex;flex-wrap:wrap;gap:6px;max-width:1040px;margin:0 auto;padding:2px 16px 10px}
+.hub-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgba(255,253,248,.28);border-radius:99px;color:#fffdf8;font-size:12.5px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.hub-nav a[aria-current="page"]{background:rgba(255,253,248,.14);border-color:rgba(255,253,248,.45)}
+.hub-nav a:hover,.hub-nav a:focus-visible{border-color:#f2c46d}
+.hub-extras{margin-top:2px}
+.hub-extras h3{margin:22px 0 6px;font-size:16px}
+.hub-blog-link{display:flex;align-items:center;gap:10px;min-height:54px;margin:0 0 4px;padding:10px 13px;border:1px solid #e3d7c1;border-radius:13px;background:#f4ecdc;color:#1c252c;text-decoration:none}
+.hub-blog-link:hover{border-color:#c2603f}
+.hub-blog-k{flex:none;font-size:13.5px;font-weight:700;color:#a34e31}
+.hub-blog-t{flex:1;min-width:0;font-size:12.5px;line-height:1.4;color:#4e5a61;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hub-arrow{flex:none;font-weight:700;color:#a34e31}
+.hub-aff{margin-top:12px;padding:12px 12px 11px;border:1px solid #efe6d4;border-radius:14px;background:#fffdf8}
+.hub-aff h4{margin:0 0 2px;font-size:14.5px;font-weight:700}
+.hub-aff-note{margin:0 0 9px;color:#4e5a61;font-size:11.5px;line-height:1.5}
+.hub-aff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hub-aff-btn{position:relative;display:flex;flex-direction:column;gap:1px;min-height:56px;padding:9px 10px;border:1px solid #e3d7c1;border-radius:11px;background:#faf5ea;color:#1c252c;text-decoration:none;line-height:1.25}
+.hub-aff-btn:hover{border-color:#c2603f;background:#f7ead9}
+.hub-aff-btn b{font-size:14px}
+.hub-aff-btn small{font-size:11.5px;color:#4e5a61}
+.hub-aff-btn span{position:absolute;right:9px;top:8px;font-size:12px;font-weight:700;color:#a34e31}
+.hub-ad{margin-top:14px}
+.hub-ad[hidden]{display:none}
+.sheet-body>.hub-extras>h3:first-child,.sheet>.hub-extras>h3:first-child{margin-top:0}
+</style>
+<style id="hub-plus-css">
+/* ==== 허브 고도화: 조건 필터 · 금요일 밤 판정 · 건기/우기 · 경비 내역 · 공유 카드 (sea.html) ==== */
+.hub-filter{margin-top:14px}
+.hub-row{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:14px}
+.hub-row>b{font-size:14px}
+.hub-row>b small{margin-left:4px;color:#4e5a61;font-size:12px;font-weight:400}
+.hub-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hub-chip{min-height:44px;padding:0 13px;border:1px solid #e3d7c1;border-radius:99px;background:#f4ecdc;color:#1c252c;font-size:14px;font-weight:600}
+.hub-chip i{margin-left:3px;color:#4e5a61;font-style:normal;font-weight:500}
+.hub-chip.zero{border-style:dashed;background:transparent;color:#5f6a71}
+.hub-chip[aria-pressed="true"]{border:1px solid #c2603f;background:#f3d9cb;box-shadow:inset 0 0 0 1px #c2603f;color:#7d3820;font-weight:700}
+.hub-chip[aria-pressed="true"] i{color:#7d3820}
+.hub-result{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;padding-top:12px;border-top:1px solid #efe6d4;font-size:14px}
+.hub-result b{color:#a34e31}
+.hub-reset{min-height:44px;padding:0 13px;border:1px solid #e3d7c1;border-radius:10px;background:#fffdf8;color:#1c252c;font-size:13px;font-weight:600}
+.hub-result .hub-reset{margin-left:auto}
+.hub-fnote{margin-top:6px;color:#4e5a61;font-size:13px}
+.hub-rule summary{min-height:44px;line-height:44px;color:#a34e31;font-size:13px;font-weight:600;cursor:pointer}
+.hub-rule li,.hub-rule p{color:#4e5a61;font-size:13px}
+.hub-rule li+li,.hub-rule p{margin-top:5px}
+.hub-rule li b{color:#1c252c}
+.hub-active{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;padding:4px 4px 4px 12px;border-radius:10px;background:#fbeccb;color:#1c252c;font-size:13px}
+.hub-active .hub-reset{margin-left:auto}
+#rank-section .hub-active,#list-section .hub-active{margin:0 0 12px}
+.grid .hub-none{grid-column:1/-1;margin:0}
+.hub-none .hub-reset{margin-top:14px;font-size:14px}
+.hub-tags{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}
+.hub-tags span,.hub-fri{padding:1px 8px;border:1px solid #e3d7c1;border-radius:6px;background:transparent;color:inherit;font-size:12px;font-weight:600}
+.hub-fri[data-s="ok"]{border-color:#cfe0d7;background:#e3eee8;color:#2f5b4a}
+.hub-fri[data-s="hard"]{border-color:#ecc6b3;background:#f3d9cb;color:#7d3820}
+.hub-fri[data-s="check"]{border-color:#e6cd94;background:#fbeccb;color:#6b4a0c}
+td .hub-fri{display:inline-block}
+.hub-friday{margin-top:8px;padding:11px 13px;border:1px solid #efe6d4;border-radius:12px;background:#fffdf8;color:#1c252c;font-size:13px}
+.hub-friday dl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 8px;margin:0}
+.hub-friday dt{color:#4e5a61;font-weight:600}
+.hub-friday dd{margin:0}
+.hub-friday dd p{margin-top:4px}
+.sheet .hub-friday ul{padding:0;list-style:none}
+.sheet .hub-friday li{margin-top:4px;color:#4e5a61;font-size:12.5px}
+.sheet .hub-friday li b{color:#4e5a61;font-weight:700}
+.hub-cost{margin-top:10px;border:1px solid #e3d7c1;border-radius:12px;background:#fffdf8;color:#1c252c}
+.hub-cost summary{min-height:46px;padding:0 14px;line-height:46px;color:#a34e31;font-size:14px;font-weight:700;cursor:pointer}
+.hub-cost-in{padding:0 14px 12px}
+.hub-cost-src{display:inline-block;margin-bottom:6px;padding:3px 9px;border-radius:8px;background:#f4ecdc;color:#4e5a61;font-size:12px;font-weight:600}
+.hub-cost table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.hub-cost table th,.hub-cost table td{padding:8px 0;border:0;border-bottom:1px solid #efe6d4;background:none;color:#1c252c;font-size:14px;vertical-align:middle}
+.hub-cost table th:first-child{width:auto;padding-right:8px;font-weight:600;text-align:left}
+.hub-cost table td,.hub-cost table thead th+th{width:92px;text-align:right;white-space:nowrap}
+.hub-cost table thead th{padding-top:2px;color:#4e5a61;font-size:12px;font-weight:600}
+.hub-cost table small{display:block;color:#4e5a61;font-size:11.5px;font-weight:400;line-height:1.4;white-space:normal}
+.hub-cost table tfoot th,.hub-cost table tfoot td{border-bottom:0}
+.hub-cost table .sum th,.hub-cost table .sum td{padding-bottom:2px;color:#4e5a61;font-size:13px;font-weight:500}
+.hub-cost table .total td{color:#a34e31;font-size:16px;font-weight:700}
+.hub-cost table .total th{font-weight:700}
+.hub-cost-note{margin-top:7px;color:#4e5a61;font-size:12px;line-height:1.55}
+.hub-ccost{margin-top:14px}
+.hub-ccost table td{white-space:normal;text-align:center}
+.hub-ccost table thead th+th{width:auto;color:#1c252c;font-size:13px;text-align:center}
+.hub-ccost table td{width:auto}
+.hub-ccost table th:first-child{width:82px}
+.hub-share{margin-top:14px}
+.hub-share h2+p{margin-top:4px;color:#4e5a61;font-size:13px}
+.hub-main{min-height:48px;margin-top:12px;padding:0 18px;border:1px solid #a34e31;border-radius:12px;background:#a34e31;color:#fff;font-size:15px;font-weight:700}
+.hub-share-view{margin-top:14px}
+.hub-share-view img{display:block;width:100%;max-width:720px;height:auto;margin-top:10px;border:1px solid #e3d7c1;border-radius:12px}
+.hub-share-view img.tall{max-width:380px}
+.hub-share-act{display:flex;flex-wrap:wrap;gap:8px}
+.hub-share-act .hub-reset{min-height:48px;margin-top:12px}
+@media (min-width:720px){
+.hub-row{grid-template-columns:150px minmax(0,1fr);align-items:center}
+.hub-row>b small{display:block;margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+	<div class="top-inner">
+		<svg class="logo" viewBox="0 0 52 52" role="img" aria-label="해와 야자수와 섬 로고">
+			<rect x="1" y="1" width="50" height="50" rx="13" fill="#1e2a33" stroke="#4a5b67"/>
+			<circle cx="37" cy="16" r="7.5" fill="#e0a13a"/>
+			<path d="M5 41 Q11 32 23 32 Q36 32 45 41 Z" fill="#c2603f"/>
+			<path d="M23 34 Q19.5 25 24 16" fill="none" stroke="#faf5ea" stroke-width="2.8" stroke-linecap="round"/>
+			<path d="M24 16 Q15 9 7 17 Q15 14.5 24 16 Q14 18 12 27 Q17 20 24 16 Q30 19 32 27 Q35 18 24 16 Q29 9 37 14 Q30 7 24 16 Q21 8 15 6 Q23 5 24 16 Z" fill="#8fc0a4"/>
+			<path d="M5 41 Q12 37 19 41 T33 41 T47 41 V43 Q40 48 26 48 Q12 48 5 43 Z" fill="#f2c46d"/>
+		</svg>
+		<div class="top-text">
+			<h1>동남아·대만·괌·사이판 여행 경비 비교</h1>
+			<p>주말 3박 4일 · 건기/우기·경비 한눈에</p>
+		</div>
+		<span class="top-badge">25개 도시</span>
+	</div>
+	<nav class="hub-nav" aria-label="여행 경비 비교 허브">
+		<a href="./">허브 홈</a>
+		<a href="china.html">중국 28개 도시</a>
+		<a href="japan.html">일본 23개 도시</a>
+		<a href="sea.html" aria-current="page">동남아·대만·괌·사이판 25개 도시</a>
+		<a href="https://daily-issue-note-kr.tistory.com/category/%EC%A4%91%EA%B5%AD%20%EC%97%AC%ED%96%89" target="_blank" rel="noopener" data-hub-event="blog_click" data-country="china" data-city="" data-placement="nav">중국 여행 글</a>
+		<a href="https://daily-issue-note-kr.tistory.com/category/%EC%9D%BC%EB%B3%B8%20%EC%97%AC%ED%96%89" target="_blank" rel="noopener" data-hub-event="blog_click" data-country="japan" data-city="" data-placement="nav">일본 여행 글</a>
+	</nav>
+</header>
+
+<main>
+	<div id="view-home">
+		<p class="notice">예상 경비는 참고용 추정치입니다(항공·환율·시기에 따라 변동). 실제 예매 전 최신 요금을 확인하세요.</p>
+		<p class="meta" id="trip-basis"></p>
+
+		<section class="panel" id="wizard" aria-labelledby="wizard-title">
+			<h2 id="wizard-title">내 취향으로 도시 찾기</h2>
+			<div class="step">
+				<h3><b>1</b> 여행 스타일 <span class="meta">여러 개 고를 수 있어요</span></h3>
+				<div class="chips" id="style-chips"></div>
+			</div>
+			<div class="step">
+				<h3><b>2</b> 1인 예상 경비</h3>
+				<div class="chips" id="budget-chips"></div>
+			</div>
+			<div class="step">
+				<h3><b>3</b> 연차 조건 <span class="meta">쓸 수 있는 연차에 맞는 도시를 우선 추천해요</span></h3>
+				<div class="chips" id="leave-chips"></div>
+			</div>
+			<button type="button" class="primary" id="recommend-btn">나에게 맞는 도시 순위 보기</button>
+		</section>
+
+<section class="panel hub-filter" id="hub-filter" aria-labelledby="hub-filter-title">
+  <h2 id="hub-filter-title" tabindex="-1">조건으로 좁히기</h2>
+  <div class="hub-row"><b id="hub-air-label">출발 공항 <small>여러 개 골라도 돼요</small></b>
+    <div class="hub-chips" id="hub-air-chips" role="group" aria-labelledby="hub-air-label"></div></div>
+  <div class="hub-row"><b id="hub-fri-label">금요일 밤 출발 <small>여러 개 골라도 돼요</small></b>
+    <div class="hub-chips" id="hub-fri-chips" role="group" aria-labelledby="hub-fri-label"></div></div>
+  <div class="hub-row"><b id="hub-season-label">월별 건기/우기 <small id="hub-season-month"></small></b>
+    <div class="hub-chips" id="hub-season-chips" role="group" aria-labelledby="hub-season-label"></div></div>
+  <div class="hub-row"><b id="hub-quick-label">연차·직항</b>
+    <div class="hub-chips" id="hub-quick-chips" role="group" aria-labelledby="hub-quick-label"></div></div>
+  <div class="hub-result"><span id="hub-count" role="status"></span><button type="button" class="hub-reset" id="hub-reset" data-hub-reset hidden>필터 모두 끄기</button></div>
+  <p class="hub-fnote" id="hub-fnote" role="status"></p>
+  <details class="hub-rule"><summary>금요일 밤 출발은 이렇게 판정했어요</summary>
+    <ul>
+      <li><b>가능</b> 퇴근 후 탈 수 있는 금요일 밤·심야 직항이 데이터에 있는 도시</li>
+      <li><b>사실상 어려움</b> 금요일 직항이 일러서 연차나 반차를 써야 하는 도시</li>
+      <li><b>확인 필요</b> 금요일 밤 편이라는 근거가 데이터에 없는 도시(지금은 없어요)</li>
+    </ul>
+    <p>도시별 근거 문장은 상세 보기의 비행 항목에 있어요. 실제 운항 여부는 예매 전에 꼭 확인하세요.</p>
+  </details>
+</section>
+
+		<section class="section" id="rank-list" aria-labelledby="rank-title" hidden>
+			<div class="section-head">
+				<h2 id="rank-title" tabindex="-1">맞춤 도시 순위</h2>
+				<button type="button" class="plain" id="rank-close">순위 닫기</button>
+			</div>
+			<p class="meta" id="rank-summary" role="status"></p>
+			<div class="hub-active" hidden></div>
+			<div class="grid" id="rank-cards"></div>
+		</section>
+
+		<section class="section" aria-labelledby="list-title">
+			<h2 id="list-title">도시 둘러보기</h2>
+			<div class="filter">
+				<p class="meta">권역</p>
+				<div class="chips" id="region-chips"></div>
+			</div>
+			<p class="meta filter" id="list-count" role="status"></p>
+			<div class="hub-active" hidden></div>
+			<div class="grid" id="city-list"></div>
+		</section>
+		<p class="meta section" id="data-note"></p>
+	</div>
+
+	<div id="view-compare" hidden>
+		<h2>나란히 비교</h2>
+		<div id="compare-empty"></div>
+		<div id="compare-body">
+			<p class="meta" id="compare-hint"></p>
+			<div class="scroll" id="compare-table"></div>
+<div class="panel hub-share">
+  <h2>공유 카드</h2>
+  <p>담은 도시(최대 3곳)를 이미지 한 장으로 정리해 드려요.</p>
+  <button type="button" class="hub-main" id="hub-share-make">공유 카드 만들기</button>
+  <div class="hub-share-view" id="hub-share-view" hidden>
+    <div class="hub-chips" role="group" aria-label="카드 모양">
+      <button type="button" class="hub-chip" data-hub-format="wide" aria-pressed="false">가로형</button>
+      <button type="button" class="hub-chip" data-hub-format="tall" aria-pressed="false">세로형(모바일)</button>
+    </div>
+    <img id="hub-share-img" alt="">
+    <div class="hub-share-act"><button type="button" class="hub-main" id="hub-share-save">PNG로 저장</button></div>
+    <p class="hub-cost-note">저장 버튼이 안 되는 앱 안 브라우저에서는 이미지를 길게 눌러 저장하세요.</p>
+  </div>
+</div>
+<div class="panel hub-ccost">
+  <h2>경비 내역 비교</h2>
+  <details class="hub-cost" id="hub-compare-details">
+    <summary>경비 내역 보기</summary>
+    <div class="hub-cost-in" id="hub-compare-cost"></div>
+  </details>
+</div>
+			<section class="section">
+				<h2>테마 적합도</h2>
+				<p class="meta">1~5점, 높을수록 잘 맞음</p>
+				<div id="compare-bars"></div>
+			</section>
+			<section class="section">
+				<h2>장점과 주의할 점</h2>
+				<div class="grid" id="compare-notes"></div>
+			</section>
+		</div>
+	</div>
+
+	<div id="view-saved" hidden>
+		<h2>관심 도시</h2>
+		<div class="grid" id="saved-list"></div>
+		<section class="section" id="saved-compare"></section>
+	</div>
+</main>
+
+<div class="dock">
+	<div id="compare-bar" hidden>
+		<div class="dock-inner">
+			<div>
+				<b id="compare-count"></b>
+				<p id="compare-names"></p>
+			</div>
+			<button type="button" class="primary" id="open-compare-btn" data-view="compare">나란히 비교하기</button>
+		</div>
+	</div>
+	<nav class="tabs" aria-label="화면 이동">
+		<button type="button" id="tab-home" data-view="home">
+			<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg>
+			홈
+		</button>
+		<button type="button" id="tab-compare" data-view="compare">
+			<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20 V11 M12 20 V4 M19 20 V8"/></svg>
+			비교
+		</button>
+		<button type="button" id="tab-saved" data-view="saved">
+			<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 L14.5 9.3 L20 10 L16 14 L17 20 L12 17 L7 20 L8 14 L4 10 L9.5 9.3 Z"/></svg>
+			관심
+		</button>
+	</nav>
+</div>
+
+<div id="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<script>const SEA_CITIES = {
+"meta": {"app_name":"동남아·대만·괌·사이판 여행 경비 비교","app_subtitle":"25개 도시 주말 3박 4일 · 월별 건기/우기와 가성비·표준 경비","data_date":"2026-12-24","trip_basis":"1인 · 금요일 밤 출발 3박 4일(월요일 새벽·이른 아침 귀국) 기준","cost_unit":"만원","cost_note":"가성비형·표준형은 2027년 1월 비수기 기준 참고용 추정치. 항공·숙소·식비·교통·액티비티·기타 5개 항목 합계와 일치.","fx_note":"현지 통화 환율·항공·시기에 따라 달라질 수 있음(2026-12-24 기준 추정).","disclaimer":"예상 경비는 참고용 추정치입니다(항공·환율·시기에 따라 변동). 실제 예매 전 최신 요금을 확인하세요.","score_scale":"1~5점(0.5 단위, 높을수록 잘 맞음)","axes":[{"key":"rest","label":"휴식·힐링"},{"key":"history","label":"관광·역사"},{"key":"city","label":"쇼핑·도시"},{"key":"food","label":"미식"},{"key":"nature","label":"자연·풍경"},{"key":"family","label":"가족·아이동반"}],"budget_bands":[{"key":"under50","label":"50만 원 이하","upper":50},{"key":"b50_65","label":"50~65만 원","lower":50,"upper":65},{"key":"b65_80","label":"65~80만 원","lower":65,"upper":80},{"key":"b80_100","label":"80~100만 원","lower":80,"upper":100},{"key":"over100","label":"100만 원+","lower":100},{"key":"any","label":"상관없음"}],"leave_options":[{"key":"d0","label":"연차 0일","max_days":0},{"key":"d05_1","label":"0.5~1일","min_days":0.5,"max_days":1},{"key":"any","label":"상관없음"}],"season_codes":{"d":"건기","w":"우기","m":"중간(전환기)"},"season_options":[{"key":"dry","label":"이번 달 건기"},{"key":"wet","label":"이번 달 우기"},{"key":"any","label":"전체"}],"season_note":"season.w는 1~12월 12글자 코드(d=건기, w=우기, m=중간·전환기), season.peak는 여행 성수기(월) 배열. 평년 기후 기준 참고용 구분이며 해마다·지역별로 차이가 있음.","airport_options":["인천","김포","부산"],"direct_note":"25개 도시 모두 인천(일부는 김포·부산도)에서 직항 노선이 있음(씨엠립은 12~2월 계절 직항, 보라카이는 칼리보 공항 직항 후 육로·배 3시간, 파타야는 방콕 수완나품 직항 후 버스 2시간).","friday_status_labels":{"ok":"가능","hard":"사실상 어려움","check":"확인 필요"},"bd_labels":["항공","숙소","식비","교통","액티비티·기타"],"matching_weights":{"style":0.6,"budget":0.25,"leave":0.15},"regions":[{"key":"베트남","label":"베트남","count":5},{"key":"태국","label":"태국","count":4},{"key":"대만","label":"대만","count":3},{"key":"필리핀","label":"필리핀","count":5},{"key":"말레이시아·싱가포르","label":"말레이시아·싱가포르","count":3},{"key":"인도네시아","label":"인도네시아","count":1},{"key":"라오스·캄보디아","label":"라오스·캄보디아","count":2},{"key":"괌·사이판","label":"괌·사이판","count":2}],"city_count":25,"popularity_basis":"2025년 인천공항 국제선 노선별 여객 실적 순위(공공데이터) + 2026년 아고다 한국인 예약·검색 상위 도시(다낭·나트랑·타이베이·방콕·발리·푸꾸옥) 기준. 25번째는 미포함 도시 중 인천 여객 최다인 클락(32.8만 명, 2025년 58위)."},
+"cities": [
+{"id":"danang","name":"다낭","region":"베트남","flight":{"time":"약 4시간 40분","direct":true,"route":"인천 ↔ 다낭 (직항 다수·부산 일부)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수(퇴근 후 출발)","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"wmddddddwwww","peak":[6,7,8],"sn":"9~12월 우기, 3~8월 건기"},"budget":{"saver":48,"standard":88,"bd":{"항공":[200000,420000],"숙소":[120000,240000],"식비":[80000,130000],"교통":[30000,40000],"액티비티·기타":[50000,50000]}},"scores":{"rest":4.0,"history":3.5,"city":3.5,"food":4.0,"nature":4.0,"family":4.5},"score_notes":{"rest":"리조트·미케비치 휴양","history":"호이안·바나힐","city":"한시장·야시장","food":"미꽝·반미","nature":"미케비치·바나힐","family":"리조트·테마파크"},"sights":[{"name":"미케비치","note":"30km 모래사장과 리조트"},{"name":"바나힐","note":"케이블카·골든브리지"},{"name":"호이안 구시가지","note":"등불과 안방강"}],"foods":["미꽝","반미","해산물"],"activities":["미케비치 해변","바나힐·호이안"],"pros":["직항 많고 가성비 리조트","호이안·바나힐 근교"],"cons":["9~12월 우기엔 비","바나힐 주말 인파"],"one_liner":"미케비치 리조트와 호이안·바나힐을 한 번에, 연차 0일","route":[["다낭공항",16044,108199,15,"t"],["미케비치",16053,108247,15,"t"],["한시장",16068,108224,10,"w"],["용다리",16061,108227,35,"t"],["바나힐",15995,107997,60,"t"],["호이안 구시가지",15880,108338,0,""]],"g":[[4,16230,108230,16180,108235,16130,108240,16080,108250,16030,108252,15980,108270,15930,108310,15880,108350,-1],[2,16010,108190,16040,108215,16070,108228,16110,108240,5],[1,16055,108245,5,3],[1,15880,108340,3,3]]},
+{"id":"nhatrang","name":"나트랑","region":"베트남","flight":{"time":"약 4시간 50분","direct":true,"route":"인천 ↔ 깜라인 (직항 다수·부산 일부)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수(퇴근 후 출발)","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"ddddddddwwww","peak":[6,7,8],"sn":"9~12월 우기, 1~8월 건기"},"budget":{"saver":50,"standard":92,"bd":{"항공":[220000,440000],"숙소":[120000,240000],"식비":[80000,130000],"교통":[30000,50000],"액티비티·기타":[50000,60000]}},"scores":{"rest":4.5,"history":3.0,"city":3.5,"food":4.0,"nature":4.5,"family":4.5},"score_notes":{"rest":"해변 호캉스·머드온천","history":"포나가르 탑","city":"나트랑 야시장","food":"해산물·분짜","nature":"혼째섬·호핑투어","family":"빈원더스·워터파크"},"sights":[{"name":"포나가르 탑","note":"참파 유적과 전망"},{"name":"혼째섬·빈원더스","note":"케이블카와 테마파크"},{"name":"나트랑 해변","note":"6km 해변 산책"}],"foods":["해산물","분짜","반미"],"activities":["호핑투어","빈원더스·머드온천"],"pros":["해변+저렴한 호텔","호핑투어·빈원더스"],"cons":["9~12월 우기·파도","시내 관광거리 적음"],"one_liner":"해변 호캉스와 호핑투어, 가성비 휴양지","route":[["깜라인공항",11998,109219,45,"b"],["나트랑 해변",12238,109196,10,"t"],["포나가르 탑",12265,109195,10,"t"],["담시장",12249,109190,15,"t"],["혼째 케이블카",12217,109244,10,"c"],["빈원더스",12210,109250,0,""]],"g":[[4,11750,109260,12000,109240,12200,109230,12280,109210,12300,109230,-1],[2,12240,109160,12220,109190,12200,109215,12170,109240,5],[1,12215,109245,5,5],[1,12255,109195,3,2]]},
+{"id":"phuquoc","name":"푸꾸옥","region":"베트남","flight":{"time":"약 5시간 20분","direct":true,"route":"인천 ↔ 푸꾸옥 (직항·부산 신설 2026)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 운항","부산 출발 노선 2026년 신설"]},"season":{"w":"ddddwwwwwwmd","peak":[12,1,2,3],"sn":"5~10월 우기, 11~4월 건기"},"budget":{"saver":55,"standard":105,"bd":{"항공":[250000,500000],"숙소":[140000,280000],"식비":[80000,140000],"교통":[30000,60000],"액티비티·기타":[50000,70000]}},"scores":{"rest":4.5,"history":2.5,"city":3.0,"food":3.5,"nature":4.5,"family":4.5},"score_notes":{"rest":"대형 리조트 휴양","history":"코코넛 감옥 등","city":"즈엉동 야시장","food":"해산물·흑후추","nature":"롱비치·혼똔","family":"빈원더스·워터파크"},"sights":[{"name":"혼똔 케이블카","note":"세계 최장 해상 케이블카"},{"name":"선셋타운","note":"키스 오브 더 씨 공연"},{"name":"빈원더스","note":"테마파크·워터파크"}],"foods":["해산물","반미","흑후추 요리"],"activities":["혼똔 케이블카","롱비치·선셋"],"pros":["11~4월 긴 건기·리조트 밀집","케이블카·테마파크"],"cons":["우기엔 휴양 힘듦","인천 직항 편수 적음"],"one_liner":"긴 건기와 대형 리조트, 가족 휴양","route":[["푸꾸옥공항",10170,103993,25,"t"],["빈원더스",10214,103947,10,"t"],["즈엉동 야시장",10217,103960,20,"t"],["롱비치",10180,103965,40,"t"],["선셋타운",10025,104010,10,"t"],["혼똔 케이블카",10015,104002,0,""]],"g":[[4,10300,103910,10250,103910,10210,103915,10150,103930,10100,103945,10050,103985,10015,104030,-1],[1,10235,103985,8,5],[1,10180,103960,3,5]]},
+{"id":"hanoi","name":"하노이","region":"베트남","flight":{"time":"약 4시간 50분","direct":true,"route":"인천 ↔ 노이바이 (직항 다수·부산 일부)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수","귀국편 월요일 이른 아침"]},"season":{"w":"ddddwwwwwmdd","peak":[11,12,1],"sn":"5~9월 우기, 10~4월 건기"},"budget":{"saver":50,"standard":95,"bd":{"항공":[210000,440000],"숙소":[120000,260000],"식비":[90000,140000],"교통":[30000,50000],"액티비티·기타":[50000,60000]}},"scores":{"rest":3.0,"history":4.5,"city":4.5,"food":4.5,"nature":3.5,"family":3.0},"score_notes":{"rest":"도심 이동 많음","history":"문묘·호치민 묘소","city":"36거리·호안끼엠","food":"쌀국수·분짜","nature":"서호·하롱베이","family":"도심 위주"},"sights":[{"name":"호안끼엠 호수","note":"새벽 산책과 응옥썬 다리"},{"name":"문묘·호치민 묘소","note":"베트남 역사의 중심"},{"name":"구시가지 36거리","note":"골목 먹거리와 카페"}],"foods":["쌀국수","분짜","계란커피"],"activities":["구시가지 산책","기찻길마을"],"pros":["역사·미식 밀도 높음","겨울 건기·비용 낮음"],"cons":["교통 혼잡·오토바이","여름 덥고 우기"],"one_liner":"쌀국수와 36거리, 역사 가득한 베트남 수도","route":[["노이바이공항",21221,105807,40,"b"],["호치민 묘소",21037,105835,10,"t"],["문묘",21027,105835,10,"t"],["호안끼엠 호수",21029,105852,10,"w"],["구시가지 36거리",21034,105850,10,"w"],["기찻길 마을",21025,105845,0,""]],"g":[[2,21220,105830,21150,105845,21090,105855,21030,105870,20980,105880,7],[1,21055,105820,8,5],[1,21029,105852,3,2],[1,21036,105836,3,2]]},
+{"id":"hochiminh","name":"호찌민","region":"베트남","flight":{"time":"약 5시간","direct":true,"route":"인천 ↔ 떤선녓 (직항 다수·부산 일부)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"ddddwwwwwwwd","peak":[12,1,2],"sn":"5~11월 우기, 12~4월 건기"},"budget":{"saver":52,"standard":98,"bd":{"항공":[220000,450000],"숙소":[130000,260000],"식비":[90000,150000],"교통":[30000,60000],"액티비티·기타":[50000,60000]}},"scores":{"rest":3.0,"history":4.0,"city":4.5,"food":4.0,"nature":3.0,"family":3.0},"score_notes":{"rest":"도심 카페 휴식","history":"통일궁·전쟁박물관","city":"응우옌후에·랜드마크81","food":"쌀국수·분리우","nature":"메콩 델타 원정","family":"도심 위주"},"sights":[{"name":"중앙우체국·성당","note":"프랑스풍 도심 산책"},{"name":"벤탄시장","note":"먹거리·기념품"},{"name":"랜드마크81","note":"전망대와 쇼핑몰"}],"foods":["쌀국수","분리우","베트남 커피"],"activities":["응우옌후에 거리","메콩 델타 원정"],"pros":["감성 카페·야간 거리","12~4월 건기"],"cons":["더위·교통 혼잡","자연 관광 적음"],"one_liner":"우체국·카페·야시장, 활기 넘치는 남부 대도시","route":[["떤선녓공항",10818,106659,25,"t"],["랜드마크81",10795,106722,15,"t"],["벤탄시장",10772,106698,8,"w"],["중앙우체국",10780,106700,10,"w"],["응우옌후에 거리",10774,106703,90,"t"],["메콩 델타(미토)",10360,106360,0,""]],"g":[[2,10850,106700,10820,106725,10795,106720,10770,106712,10750,106725,10800,106740,7],[1,10780,106700,3,2],[1,10774,106703,2,3]]},
+{"id":"bangkok","name":"방콕","region":"태국","flight":{"time":"약 5시간 50분","direct":true,"route":"인천 ↔ 수완나품 (직항 다수·부산 일부)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"ddmmwwwwwwdd","peak":[11,12,1,2],"sn":"5~10월 우기, 11~2월 건기"},"budget":{"saver":60,"standard":110,"bd":{"항공":[240000,480000],"숙소":[150000,300000],"식비":[100000,170000],"교통":[40000,70000],"액티비티·기타":[70000,80000]}},"scores":{"rest":3.5,"history":4.5,"city":5.0,"food":5.0,"nature":3.5,"family":4.5},"score_notes":{"rest":"스파·루프탑 휴식","history":"왕궁·왓아룬","city":"쇼핑몰·야시장","food":"팟타이·똠얌꿍","nature":"짜오프라야·근교","family":"테마파크·쇼핑"},"sights":[{"name":"왓아룬·왕궁","note":"짜오프라야강 사원"},{"name":"짜뚜짝 시장","note":"주말 대형 시장"},{"name":"아이콘시암","note":"강변 쇼핑몰"}],"foods":["팟타이","똠얌꿍","망고찹쌀"],"activities":["짜오프라야 유람선","야시장 투어"],"pros":["직항 많고 도시 관광·쇼핑 최고","11~2월 쾌적한 건기"],"cons":["더위·혼잡","우기엔 소나기"],"one_liner":"사원·야시장·쇼핑이 밀집한 동남아 대표 도시","route":[["수완나품공항",13690,100750,45,"a"],["왓아룬",13744,100489,10,"f"],["왕궁·왓프라깨우",13750,100492,10,"t"],["카오산로드",13759,100497,20,"t"],["짜뚜짝 시장",13800,100550,25,"t"],["아이콘시암",13727,100510,0,"f"]],"g":[[2,13790,100490,13760,100487,13730,100495,13700,100505,13670,100520,13640,100535,8],[1,13750,100560,7,5],[1,13808,100553,4,3],[1,13750,100493,2,2]]},
+{"id":"chiangmai","name":"치앙마이","region":"태국","flight":{"time":"약 5시간 55분","direct":true,"route":"인천 ↔ 치앙마이 (직항 5편)","airports":["인천"],"night_flight":false,"leave":"반차 2회(약 1일)","leave_days":1},"friday":{"status":"hard","why":"금요일 막편이 19:15라 오후 반차가 필요해요","basis":["인천→치앙마이 금요일 막편 19:15(제주항공)","운항 17:25~19:15, 심야편 없음"]},"season":{"w":"ddmmwwwwwwdd","peak":[11,12,1,2],"sn":"5~10월 우기, 11~2월 건기"},"budget":{"saver":55,"standard":100,"bd":{"항공":[220000,440000],"숙소":[130000,260000],"식비":[90000,150000],"교통":[40000,70000],"액티비티·기타":[70000,80000]}},"scores":{"rest":4.5,"history":4.5,"city":3.5,"food":4.5,"nature":4.5,"family":3.5},"score_notes":{"rest":"카페·마사지 여유","history":"올드시티 사원","city":"님만해민·야시장","food":"카오소이","nature":"도이수텝·산","family":"사원 중심 여행"},"sights":[{"name":"왓프라탓도이수텝","note":"산 위 사원과 일몰"},{"name":"올드시티","note":"해자 안 사원·카페"},{"name":"님만해민","note":"카페·편집숍 거리"}],"foods":["카오소이","사이우아","망고찹쌀"],"activities":["올드시티 사원 투어","도이수텝 일몰"],"pros":["사원·카페·저렴한 물가","11~2월 선선한 건기"],"cons":["금요일 밤 직항 없음","3~4월 스모그·여름 우기"],"one_liner":"사원과 카페, 여유로운 북부 태국","route":[["치앙마이공항",18767,98963,15,"t"],["님만해민",18800,98968,15,"t"],["왓프라탓도이수텝",18805,98922,20,"t"],["타패게이트",18787,98993,15,"t"],["왓체디루앙",18787,98987,10,"w"],["나이트바자",18788,99000,0,"w"]],"g":[[1,18805,98922,10,6],[2,18760,98985,18785,98992,18810,98990,18830,98985,5],[3,18796,98980,18796,99002,18778,99002,18778,98980]]},
+{"id":"phuket","name":"푸껫","region":"태국","flight":{"time":"약 6시간 40분","direct":true,"route":"인천 ↔ 푸껫 (직항 2편)","airports":["인천"],"night_flight":false,"leave":"반차 2회(약 1일)","leave_days":1},"friday":{"status":"hard","why":"금요일 편이 16:45·17:20뿐이라 오후 반차가 필요해요","basis":["인천→푸껫 16:45·17:20 대한항공 2편뿐","귀국편도 낮·저녁 도착"]},"season":{"w":"ddddwwwwwwmd","peak":[12,1,2,3],"sn":"5~10월 우기, 11~4월 건기"},"budget":{"saver":70,"standard":130,"bd":{"항공":[300000,600000],"숙소":[180000,360000],"식비":[100000,170000],"교통":[50000,80000],"액티비티·기타":[70000,90000]}},"scores":{"rest":5.0,"history":3.0,"city":3.5,"food":4.0,"nature":5.0,"family":4.5},"score_notes":{"rest":"해변 리조트 최고","history":"올드타운·사원","city":"빠통·야시장","food":"해산물·똠얌","nature":"피피섬·빅부다","family":"비치 리조트"},"sights":[{"name":"빠통 비치","note":"리조트와 야시장"},{"name":"빅부다","note":"전망대와 계단"},{"name":"피피섬","note":"스피드보트 섬 투어"}],"foods":["푸껫 해산물","똠얌꿍","망고찹쌀"],"activities":["피피섬 투어","빠통 야시장"],"pros":["해변·섬 투어 최고","11~4월 건기"],"cons":["비행시간 길고 비싼 편","빠통 번잡"],"one_liner":"에메랄드 바다와 섬 투어, 대표 휴양섬","route":[["푸껫공항",8113,98317,40,"t"],["빠통 비치",7896,98296,15,"t"],["카론 비치",7846,98294,10,"t"],["빅부다",7827,98312,15,"t"],["올드타운",7886,98387,30,"t"],["피피섬",7740,98778,0,"f"]],"g":[[4,8220,98300,8160,98305,8100,98285,8030,98280,7960,98285,7900,98288,7840,98295,-1],[1,7740,98778,5,6],[1,7827,98312,4,3]]},
+{"id":"pattaya","name":"파타야","region":"태국","flight":{"time":"약 5시간 50분","direct":true,"route":"인천 ↔ 방콕(수완나품) + 공항버스 약 2시간","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["방콕(수완나품) 심야 직항 다수","공항→파타야 버스 약 2시간"]},"season":{"w":"ddmmwwwwwwdd","peak":[12,1,2],"sn":"5~10월 우기, 11~2월 건기"},"budget":{"saver":52,"standard":95,"bd":{"항공":[220000,440000],"숙소":[130000,250000],"식비":[80000,130000],"교통":[40000,60000],"액티비티·기타":[50000,70000]}},"scores":{"rest":4.0,"history":3.0,"city":4.0,"food":4.0,"nature":4.0,"family":4.0},"score_notes":{"rest":"비치 리조트","history":"농눅 빌리지","city":"워킹스트리트·쇼핑","food":"해산물·타이식","nature":"산호섬","family":"산호섬·워터파크"},"sights":[{"name":"파타야 비치","note":"리조트와 해변"},{"name":"산호섬","note":"스노클링 섬 투어"},{"name":"농눅빌리지","note":"열대정원·문화촌"}],"foods":["해산물","타이 음식","열대과일"],"activities":["산호섬 스노클링","워킹스트리트"],"pros":["방콕에서 버스 2시간","해변·리조트 저렴"],"cons":["방콕 공항 경유 필요","주말 인파"],"one_liner":"방콕 근교 해변, 짧은 일정에 좋은 휴양","route":[["수완나품공항",13690,100750,110,"b"],["파타야 비치",12932,100879,10,"t"],["워킹스트리트",12927,100874,15,"f"],["산호섬",12910,100800,30,"b"],["농눅빌리지",12980,100900,0,"t"]],"g":[[4,13080,100880,13030,100875,12980,100865,12930,100855,12880,100830,-1],[1,12910,100800,5,5],[1,12980,100900,4,4]]},
+{"id":"taipei","name":"타이베이","region":"대만","flight":{"time":"약 2시간 30분","direct":true,"route":"인천·김포·부산 ↔ 타이베이 (직항 다수)","airports":["인천","김포","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천·김포·부산 직항 다수","금요일 밤·심야편 운항"]},"season":{"w":"mmmddwwwwmdm","peak":[12,1,2],"sn":"5~9월 우기(태풍), 11~3월 비교적 건조"},"budget":{"saver":45,"standard":85,"bd":{"항공":[160000,320000],"숙소":[130000,260000],"식비":[80000,130000],"교통":[30000,50000],"액티비티·기타":[50000,90000]}},"scores":{"rest":3.5,"history":4.5,"city":5.0,"food":5.0,"nature":4.0,"family":4.5},"score_notes":{"rest":"온천·카페 휴식","history":"고궁·중정기념당","city":"101·시먼딩","food":"야시장·샤오롱바오","nature":"지우펀·북부 해안","family":"야시장·아이 동반"},"sights":[{"name":"타이베이101","note":"전망대와 도심"},{"name":"시먼딩","note":"젊은 상권·야시장"},{"name":"지우펀","note":"산성 마을과 홍등"}],"foods":["샤오롱바오","우육면","버블티"],"activities":["스린 야시장","지우펀·스펀"],"pros":["2시간 반 직항·김포 출발","야시장·미식·근교"],"cons":["겨울 비·습기","우기 태풍"],"one_liner":"야시장과 지우펀, 비행 2시간 반 미식 도시","route":[["타오위안공항",25077,121233,45,"a"],["타이베이101",25034,121565,15,"s"],["중정기념당",25035,121522,10,"s"],["시먼딩",25042,121508,20,"t"],["스린야시장",25088,121525,60,"b"],["지우펀",25110,121845,0,""]],"g":[[2,25120,121440,25085,121470,25050,121500,25020,121520,24980,121540,6],[1,25035,121522,5,4],[4,25230,121560,25200,121520,25180,121470,25160,121430,-1],[1,25030,121565,3,2]]},
+{"id":"kaohsiung","name":"가오슝","region":"대만","flight":{"time":"약 3시간 15분","direct":true,"route":"인천 ↔ 가오슝 (직항 7편)","airports":["인천"],"night_flight":false,"leave":"반차 2회(약 1일)","leave_days":1},"friday":{"status":"hard","why":"금요일 막편이 13:25라 오후 반차가 필요해요","basis":["인천→가오슝 금요일 막편 13:25(트리니티)","20:40편은 월·목·일만 운항"]},"season":{"w":"ddddwwwwwmdd","peak":[12,1,2,3],"sn":"5~9월 우기, 10~4월 건기"},"budget":{"saver":42,"standard":80,"bd":{"항공":[150000,300000],"숙소":[120000,240000],"식비":[70000,120000],"교통":[30000,50000],"액티비티·기타":[50000,90000]}},"scores":{"rest":3.5,"history":4.0,"city":4.0,"food":4.5,"nature":4.5,"family":4.0},"score_notes":{"rest":"항구 도시 여유","history":"피어2·옛 건물","city":"85타워·야시장","food":"류허 야시장","nature":"시즈완·바다","family":"시즈완·항구"},"sights":[{"name":"류허 야시장","note":"먹거리로 유명"},{"name":"가오슝 85 스카이타워","note":"항구 전망대"},{"name":"시즈완","note":"해변 일몰·페리"}],"foods":["우육면","해산물","망고빙수"],"activities":["류허 야시장","시즈완 일몰"],"pros":["따뜻한 건기·타이베이보다 저렴","바다·야시장"],"cons":["금요일 밤 직항 없음","관광지 이동 넓음"],"one_liner":"따뜻한 남부 대만, 야시장과 항구 일몰","route":[["가오슝공항",22577,120350,15,"s"],["류허야시장",22627,120307,10,"s"],["가오슝85타워",22612,120300,10,"s"],["피어2 아트센터",22613,120290,15,"f"],["시즈완",22645,120285,20,"b"],["롄츠탄",22657,120273,0,""]],"g":[[4,22720,120250,22680,120265,22620,120275,22550,120290,-1],[2,22660,120285,22630,120290,22600,120300,22570,120310,5],[1,22645,120285,5,5]]},
+{"id":"taichung","name":"타이중","region":"대만","flight":{"time":"약 3시간","direct":true,"route":"인천 ↔ 타이중 (직항 4편)","airports":["인천"],"night_flight":false,"leave":"반차 2회(약 1일)","leave_days":1},"friday":{"status":"hard","why":"금요일 막편이 15:35라 오후 반차가 필요해요","basis":["인천→타이중 운항 07:50~15:35","저녁·심야편 없음"]},"season":{"w":"ddddwwwwwmdd","peak":[12,1,2,3],"sn":"5~9월 우기, 10~4월 건기"},"budget":{"saver":42,"standard":78,"bd":{"항공":[150000,300000],"숙소":[120000,230000],"식비":[70000,120000],"교통":[30000,50000],"액티비티·기타":[50000,80000]}},"scores":{"rest":3.5,"history":3.5,"city":3.5,"food":4.0,"nature":4.5,"family":4.0},"score_notes":{"rest":"한적한 도시 여유","history":"루강·옛 거리","city":"미술관·야시장","food":"펑지아 야시장","nature":"가오메이 습지","family":"습지·미술관"},"sights":[{"name":"가오메이 습지","note":"노을과 해안 풍차"},{"name":"국립대만미술관","note":"현대미술·공원"},{"name":"펑지아 야시장","note":"먹거리 골목"}],"foods":["타이양빙","우육면","버블티"],"activities":["가오메이 습지","미술관 산책"],"pros":["타이베이보다 한적·저렴","교통 접근성"],"cons":["금요일 밤 직항 없음","유명 관광지 적음"],"one_liner":"습지·미술관과 야시장, 여유로운 중부 대만","route":[["타이중공항",24264,120621,30,"b"],["펑지아 야시장",24179,120647,15,"t"],["국립미술관",24141,120663,10,"t"],["타이중역",24137,120687,30,"t"],["가오메이습지",24110,120550,0,"b"]],"g":[[4,24330,120530,24270,120555,24200,120575,24140,120585,24080,120580,-1],[2,24300,120630,24230,120650,24160,120660,24100,120670,5],[1,24141,120663,5,3]]},
+{"id":"cebu","name":"세부","region":"필리핀","flight":{"time":"약 4시간 30분","direct":true,"route":"인천 ↔ 세부 (직항 다수·부산 일부)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"dddddwwwwwwd","peak":[12,1,2],"sn":"6~11월 우기, 12~5월 건기"},"budget":{"saver":55,"standard":100,"bd":{"항공":[250000,500000],"숙소":[140000,270000],"식비":[80000,130000],"교통":[30000,40000],"액티비티·기타":[50000,60000]}},"scores":{"rest":4.5,"history":3.0,"city":3.5,"food":4.0,"nature":4.5,"family":4.5},"score_notes":{"rest":"막탄 리조트 휴양","history":"마젤란 크로스","city":"세부 시티·몰","food":"레촌·해산물","nature":"오슬롭·호핑투어","family":"리조트·호핑투어"},"sights":[{"name":"막탄 섬 리조트","note":"공항 15분 거리 해변"},{"name":"마젤란 크로스","note":"세부 시티 역사 지구"},{"name":"오슬롭","note":"고래상어 스노클링"}],"foods":["레촌","해산물","망고"],"activities":["호핑투어","오슬롭 고래상어"],"pros":["리조트·호핑투어","직항 많고 연차 0일"],"cons":["오슬롭 장거리","우기 태풍"],"one_liner":"리조트 휴양과 호핑투어, 가족 여행지","route":[["막탄세부공항",10307,123979,20,"t"],["세부시티(마젤란 크로스)",10293,123902,20,"t"],["탑스 전망대",10370,123870,90,"b"],["오슬롭 고래상어",9480,123380,60,"b"],["모알보알 해변",9870,123360,0,""]],"g":[[1,10310,123982,7,5],[4,10380,123860,10330,123880,10290,123875,10200,123900,10000,123420,9900,123350,-1],[1,10370,123870,4,3]]},
+{"id":"boracay","name":"보라카이","region":"필리핀","flight":{"time":"약 4시간 35분","direct":true,"route":"인천 ↔ 칼리보 (직항 1편) + 육로·배 약 3시간","airports":["인천"],"night_flight":false,"leave":"연차 1.5일","leave_days":1.5},"friday":{"status":"hard","why":"직항이 09:20뿐이라 금요일 연차·월요일 반차가 필요해요","basis":["인천→칼리보 TW125 09:20 매일 1편","카티클란 국제선 없음·칼리보에서 3시간 더"]},"season":{"w":"ddddmwwwwwdd","peak":[12,1,2,3],"sn":"6~10월 우기, 11~5월 건기"},"budget":{"saver":65,"standard":120,"bd":{"항공":[300000,580000],"숙소":[180000,340000],"식비":[90000,140000],"교통":[40000,60000],"액티비티·기타":[40000,80000]}},"scores":{"rest":5.0,"history":2.5,"city":3.0,"food":4.0,"nature":5.0,"family":4.0},"score_notes":{"rest":"화이트비치 휴양","history":"관광지 적음","city":"D몰·비치 상권","food":"해산물·과일","nature":"화이트비치·푸카","family":"비치 놀이"},"sights":[{"name":"화이트비치","note":"4km 하얀 모래 해변"},{"name":"윌리즈 록","note":"성모상 바위와 일몰"},{"name":"푸카 비치","note":"한적한 북쪽 해변"}],"foods":["해산물","망고스무디","필리핀 BBQ"],"activities":["섬 투어","선셋 세일링"],"pros":["세계적 화이트비치","섬 전체가 휴양"],"cons":["직항 09:20뿐·3시간 환승","우기·성수기 비쌈"],"one_liner":"하얀 모래와 선셋, 대표 휴양섬","route":[["칼리보공항",11705,122345,90,"b"],["카티클란 선착장",11927,121953,15,"f"],["화이트비치",11967,121925,10,"t"],["D몰",11960,121925,10,"t"],["윌리즈 록",11973,121918,10,"t"],["푸카비치",11982,121930,0,"t"]],"g":[[4,11992,121918,11978,121912,11960,121916,11942,121922,11936,121930,-1],[1,11964,121922,4,5]]},
+{"id":"bohol","name":"보홀","region":"필리핀","flight":{"time":"약 5시간","direct":true,"route":"인천 ↔ 팡라오 (직항 1편·제주항공)","airports":["인천"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["7C2125 금요일 20:45→00:45 매일","귀국편 새벽 출발·월요일 이른 아침 도착"]},"season":{"w":"ddddmwwwwwwm","peak":[12,1,2,3],"sn":"6~11월 우기, 12~5월 건기"},"budget":{"saver":60,"standard":110,"bd":{"항공":[270000,540000],"숙소":[160000,300000],"식비":[80000,130000],"교통":[40000,60000],"액티비티·기타":[50000,70000]}},"scores":{"rest":4.5,"history":3.5,"city":2.5,"food":3.5,"nature":5.0,"family":4.5},"score_notes":{"rest":"팡라오 리조트","history":"바크레이온 교회","city":"타그빌라란 시내","food":"해산물·망고","nature":"초콜릿힐·로복강","family":"호핑투어·자연"},"sights":[{"name":"초콜릿힐","note":"1,200개 둥근 언덕"},{"name":"로복강","note":"강 위 식사·전망대"},{"name":"발리카삭섬","note":"거북이·산호 스노클링"}],"foods":["해산물","칼라마리","망고"],"activities":["초콜릿힐 투어","발리카삭 다이빙"],"pros":["자연·해양 액티비티","금요일 20:45 직항"],"cons":["관광지 간 이동 길다","우기·태풍"],"one_liner":"초콜릿힐과 바다, 자연 만점의 섬","route":[["팡라오공항",9571,123771,10,"t"],["알로나 비치",9550,123775,20,"t"],["발리카삭섬",9520,123680,50,"t"],["로복강",9630,124030,20,"t"],["안경원숭이 보호구역",9660,124020,15,"t"],["초콜릿힐",9815,124170,0,"t"]],"g":[[4,9820,124220,9700,124080,9620,123950,9570,123820,9500,123700,-1],[1,9815,124170,6,5],[1,9520,123680,4,4]]},
+{"id":"manila","name":"마닐라","region":"필리핀","flight":{"time":"약 4시간","direct":true,"route":"인천 ↔ 마닐라 (직항 다수·부산 일부)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"ddddmwwwwwmd","peak":[12,1,2],"sn":"6~10월 우기, 12~5월 건기"},"budget":{"saver":50,"standard":95,"bd":{"항공":[220000,440000],"숙소":[130000,260000],"식비":[80000,130000],"교통":[30000,50000],"액티비티·기타":[40000,70000]}},"scores":{"rest":3.0,"history":4.0,"city":4.5,"food":4.0,"nature":3.0,"family":3.5},"score_notes":{"rest":"도심 호텔 휴식","history":"인트라무로스","city":"몰오브아시아·쇼핑","food":"아도보·시니강","nature":"마닐라만","family":"쇼핑·도심"},"sights":[{"name":"인트라무로스","note":"스페인 시대 성벽 도시"},{"name":"리살공원","note":"도심 공원과 기념비"},{"name":"비논도","note":"차이나타운 먹거리"}],"foods":["아도보","시니강","할로할로"],"activities":["인트라무로스 성벽","마닐라만 일몰"],"pros":["직항 많고 도심 관광","섬 여행 환승 거점"],"cons":["교통 체증 심함","우기·치안 주의"],"one_liner":"역사 지구와 쇼핑몰, 필리핀의 관문","route":[["니노이아키노공항",14509,121019,25,"t"],["인트라무로스",14589,120975,8,"w"],["마닐라 대성당",14590,120973,10,"t"],["리살공원",14583,120981,15,"t"],["비논도(차이나타운)",14600,120975,20,"t"],["몰오브아시아",14535,120982,0,"t"]],"g":[[4,14610,120940,14580,120945,14540,120955,14500,120970,14470,120980,-1],[2,14620,121030,14600,120995,14570,120985,14540,120995,14510,121010,5]]},
+{"id":"clark","name":"클락","region":"필리핀","flight":{"time":"약 4시간 5분","direct":true,"route":"인천 ↔ 클락 (직항 4편)","airports":["인천"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["KE605 22:05·LJ045 21:35 금요일 매일","귀국편 새벽·이른 아침 도착"]},"season":{"w":"ddddmwwwwwmd","peak":[12,1,2],"sn":"6~10월 우기, 12~5월 건기"},"budget":{"saver":48,"standard":88,"bd":{"항공":[210000,420000],"숙소":[120000,240000],"식비":[80000,120000],"교통":[30000,40000],"액티비티·기타":[40000,60000]}},"scores":{"rest":3.5,"history":3.5,"city":3.5,"food":3.5,"nature":4.0,"family":4.0},"score_notes":{"rest":"리조트·골프","history":"클라크 뮤지엄","city":"앤젤레스 상권","food":"필리핀·한식","nature":"피나투보산","family":"리조트·풀"},"sights":[{"name":"클라크 패러드그라운드","note":"미군 기지 옛 거리"},{"name":"앤젤레스 시티","note":"식당·한인 상권"},{"name":"피나투보산","note":"화산 트레킹 코스"}],"foods":["필리핀 로컬","한식","버거"],"activities":["피나투보 트레킹","골프"],"pros":["심야 직항 매일·연차 0일","마닐라보다 한적·저렴"],"cons":["관광 콘텐츠 적음","차로 이동 필요"],"one_liner":"심야 직항과 한인 상권, 가까운 필리핀","route":[["클라크공항",15186,120560,8,"t"],["클라크 뮤지엄",15187,120568,10,"t"],["패러드그라운드",15184,120572,15,"t"],["앤젤레스 시티",15145,120588,45,"t"],["피나투보산",15130,120350,0,"t"]],"g":[[1,15130,120350,10,8],[1,15184,120566,7,5],[2,15220,120590,15180,120580,15140,120570,15100,120560,5]]},
+{"id":"bali","name":"발리","region":"인도네시아","flight":{"time":"약 7시간","direct":true,"route":"인천 ↔ 덴파사르 (직항 다수)","airports":["인천"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"wwwmdddddmww","peak":[7,8,12],"sn":"11~3월 우기, 5~9월 건기"},"budget":{"saver":75,"standard":140,"bd":{"항공":[340000,680000],"숙소":[180000,360000],"식비":[90000,150000],"교통":[60000,100000],"액티비티·기타":[80000,110000]}},"scores":{"rest":5.0,"history":4.0,"city":4.0,"food":4.0,"nature":5.0,"family":4.5},"score_notes":{"rest":"우붓·누사두아 휴양","history":"사원·우붓 문화","city":"스미냑·짠구","food":"나시고렝·바비","nature":"라이스테라스·해안","family":"리조트·문화"},"sights":[{"name":"우붓","note":"라이스테라스와 예술 마을"},{"name":"탄아롯 사원","note":"바다 위 사원 일몰"},{"name":"울루와투","note":"절벽 사원과 케차댄스"}],"foods":["나시고렝","바비굴링","루왁커피"],"activities":["우붓 라이스테라스","울루와투 케차댄스"],"pros":["휴양+문화+자연","건기 5~9월 최고"],"cons":["비행 7시간·환전 번거로움","11~3월 우기"],"one_liner":"우붓·사원·바다, 인도네시아 대표 휴양섬","route":[["응우라라이공항",8748,115167,25,"t"],["누사두아",8795,115232,35,"t"],["짠구",8647,115138,15,"t"],["스미냑",8690,115166,45,"t"],["우붓",8507,115263,60,"t"],["울루와투",8829,115085,0,"t"]],"g":[[4,8700,115095,8660,115080,8620,115100,8580,115130,8550,115220,8500,115250,-1],[1,8530,115270,4,3]]},
+{"id":"singapore","name":"싱가포르","region":"말레이시아·싱가포르","flight":{"time":"약 6시간 30분","direct":true,"route":"인천·부산 ↔ 싱가포르(창이) (직항 다수)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"wmmmmwmmmmww","peak":[7,12],"sn":"11~1월·6월 비 많음, 연중 소나기"},"budget":{"saver":90,"standard":170,"bd":{"항공":[330000,640000],"숙소":[300000,580000],"식비":[140000,240000],"교통":[50000,80000],"액티비티·기타":[80000,160000]}},"scores":{"rest":3.5,"history":3.5,"city":5.0,"food":4.5,"nature":4.0,"family":5.0},"score_notes":{"rest":"호텔·스파 휴식","history":"식민지 건축·박물관","city":"마리나베이·오차드","food":"호커센터·칠리크랩","nature":"가든스·센토사","family":"유니버셜·수족관"},"sights":[{"name":"마리나베이샌즈","note":"야경과 스카이파크"},{"name":"가든스바이더베이","note":"슈퍼트리·플라워돔"},{"name":"센토사","note":"유니버셜·해변"}],"foods":["칠리크랩","치킨라이스","카야토스트"],"activities":["가든스바이더베이","센토사 유니버셜"],"pros":["도시·가족 여행 최적","치안·교통 편리"],"cons":["물가 높음","우기 소나기"],"one_liner":"도시와 가든, 가족 여행에 최적","route":[["창이공항",1359,103989,30,"a"],["가든스바이더베이",1281,103863,10,"w"],["마리나베이샌즈",1283,103860,15,"s"],["멀라이언",1287,103854,10,"s"],["차이나타운",1281,103845,15,"s"],["오차드로드",1304,103832,20,"s"],["센토사",1249,103823,0,""]],"g":[[4,1360,103900,1320,103880,1290,103870,1260,103840,1230,103830,-1],[1,1283,103860,4,3],[1,1281,103863,3,2]]},
+{"id":"kotakinabalu","name":"코타키나발루","region":"말레이시아·싱가포르","flight":{"time":"약 5시간 40분","direct":true,"route":"인천 ↔ 코타키나발루 (직항 4편)","airports":["인천"],"night_flight":false,"leave":"반차 2회(약 1일)","leave_days":1},"friday":{"status":"hard","why":"금요일 막편이 19:50이라 오후 반차가 필요해요","basis":["인천→BKI 금요일 막편 19:50(제주항공)·19:35(진에어)","심야 출발편 없음"]},"season":{"w":"wmdddddmmwww","peak":[1,2,7,8],"sn":"10~1월 우기, 3~7월 건기"},"budget":{"saver":65,"standard":115,"bd":{"항공":[300000,580000],"숙소":[160000,300000],"식비":[80000,130000],"교통":[40000,60000],"액티비티·기타":[70000,80000]}},"scores":{"rest":4.5,"history":2.5,"city":3.5,"food":4.0,"nature":5.0,"family":4.5},"score_notes":{"rest":"해변 리조트","history":"전쟁기념관","city":"수리아사바·야시장","food":"해산물·락사","nature":"사피섬·선셋","family":"섬 투어·리조트"},"sights":[{"name":"탄중아루 비치","note":"선셋 명소"},{"name":"신호산 전망대","note":"시내 전경"},{"name":"사피섬","note":"배로 20분 섬 투어"}],"foods":["해산물","락사","코코넛"],"activities":["섬 투어","선셋 크루즈"],"pros":["선셋·섬·해산물","3~7월 건기"],"cons":["금요일 밤 직항 없음","10~1월 우기"],"one_liner":"남중국해 석양과 섬, 자연 휴양","route":[["코타키나발루공항",5937,116051,15,"t"],["탄중아루 비치",5890,116066,15,"t"],["수리아사바 몰",5985,116075,8,"w"],["신호산 전망대",5987,116076,10,"w"],["가야 야시장",5983,116070,40,"b"],["사피섬",5980,115985,0,"f"]],"g":[[4,6000,115960,5960,116030,5920,116055,5880,116060,5850,116075,-1],[1,5980,115985,5,4],[1,5987,116076,4,4]]},
+{"id":"kualalumpur","name":"쿠알라룸푸르","region":"말레이시아·싱가포르","flight":{"time":"약 6시간 30분","direct":true,"route":"인천 ↔ KLIA (직항 다수)","airports":["인천"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"wmwwmmmmmwww","peak":[12,1,2],"sn":"3~4월·10~1월 비 많음, 연중 소나기"},"budget":{"saver":60,"standard":110,"bd":{"항공":[280000,560000],"숙소":[150000,290000],"식비":[80000,130000],"교통":[40000,60000],"액티비티·기타":[50000,60000]}},"scores":{"rest":3.5,"history":4.5,"city":4.5,"food":4.5,"nature":3.5,"family":4.5},"score_notes":{"rest":"호텔·스파 휴식","history":"메르데카·바투동굴","city":"트윈타워·부킷빈탕","food":"나시레막·사테","nature":"바투동굴·근교","family":"쇼핑·테마파크"},"sights":[{"name":"페트로나스 트윈타워","note":"야경과 KLCC 공원"},{"name":"바투 동굴","note":"무지개 계단 사원"},{"name":"메르데카 광장","note":"독립 기념 광장"}],"foods":["나시레막","사테","로티"],"activities":["트윈타워 야경","바투 동굴"],"pros":["도시·식문화·가성비","12~2월 비교적 건조"],"cons":["연중 소나기","도심 교통 혼잡"],"one_liner":"트윈타워와 다문화 미식, 동남아 도시 여행","route":[["KLIA2 공항",2745,101707,35,"a"],["메르데카 광장",3148,101694,12,"t"],["KL타워",3158,101704,8,"w"],["페트로나스 트윈타워",3158,101712,10,"t"],["부킷빈탕",3147,101712,25,"t"],["바투 동굴",3238,101684,0,"t"]],"g":[[1,3238,101684,5,4],[1,3158,101712,3,3],[2,3160,101680,3140,101690,3120,101700,3100,101710,5]]},
+{"id":"vientiane","name":"비엔티안","region":"라오스·캄보디아","flight":{"time":"약 5시간 40분","direct":true,"route":"인천 ↔ 왓따이 (직항 3편)","airports":["인천"],"night_flight":true,"leave":"반차 1회(약 0.5일)","leave_days":0.5},"friday":{"status":"ok","why":"","basis":["7C2401 금요일 20:35→00:25 매일","귀국 7C2402 01:25→08:05(월요일 오전 반차)"]},"season":{"w":"ddmmwwwwwmdd","peak":[11,12,1,2],"sn":"5~9월 우기, 10~3월 건기"},"budget":{"saver":55,"standard":100,"bd":{"항공":[240000,460000],"숙소":[130000,260000],"식비":[80000,140000],"교통":[40000,60000],"액티비티·기타":[60000,80000]}},"scores":{"rest":3.5,"history":4.0,"city":3.0,"food":3.5,"nature":4.0,"family":3.5},"score_notes":{"rest":"메콩강변 여유","history":"파탓루앙·빠뚜사이","city":"야시장·카페","food":"라오 라프·쌀국수","nature":"메콩강·부다공원","family":"한적한 관광"},"sights":[{"name":"빠뚜사이 기념공원","note":"라오스 독립 기념"},{"name":"파탓루앙","note":"황금 탑과 수도원"},{"name":"부다공원","note":"메콩강변 불상 공원"}],"foods":["라오 라프","쌀국수","맥주 라오"],"activities":["메콩강 산책","야시장"],"pros":["조용하고 물가 저렴","11~2월 건기"],"cons":["볼거리 한정","교통·환전 불편"],"one_liner":"메콩강변 사원과 여유, 한적한 라오스","route":[["왓따이공항",17988,102563,25,"t"],["빠뚜사이 기념공원",17970,102618,10,"t"],["파탓루앙",17978,102635,10,"t"],["왓호파깨우",17967,102615,8,"w"],["메콩 야시장",17964,102610,30,"t"],["부다공원",17912,102655,0,"t"]],"g":[[4,18020,102580,17990,102600,17970,102640,17940,102625,17910,102660,17880,102640,-1],[1,17912,102655,3,3]]},
+{"id":"siemreap","name":"씨엠립","region":"라오스·캄보디아","flight":{"time":"약 5시간 20분","direct":true,"route":"인천 ↔ 씨엠립(SAI) (계절 직항 1편)","airports":["인천"],"night_flight":false,"leave":"반차 2회(약 1일)","leave_days":1},"friday":{"status":"hard","why":"직항이 20:10(목·금·토)뿐이라 오후 반차·월요일 오전 반차가 필요해요","basis":["트리니티 TW139 20:10→23:55, 목·금·토(12~2월 계절편)","귀국 01:00→08:05"]},"season":{"w":"ddmmwwwwwmdd","peak":[11,12,1,2],"sn":"5~9월 우기, 10~3월 건기"},"budget":{"saver":55,"standard":100,"bd":{"항공":[240000,480000],"숙소":[140000,260000],"식비":[80000,130000],"교통":[40000,60000],"액티비티·기타":[50000,70000]}},"scores":{"rest":3.5,"history":5.0,"city":3.0,"food":3.5,"nature":4.0,"family":4.0},"score_notes":{"rest":"풀빌라·스파","history":"앙코르와트","city":"Pub Street·야시장","food":"아목·쌀국수","nature":"톤레사프·앙코르","family":"유적 투어"},"sights":[{"name":"앙코르와트","note":"해자와 일출"},{"name":"바욘 사원","note":"앙코르톰 얼굴 부조"},{"name":"타프롬","note":"나무에 잠긴 사원"}],"foods":["아목","쌀국수","열대과일"],"activities":["앙코르 일출 투어","야시장"],"pros":["앙코르와트 세계유산","11~2월 건기"],"cons":["금요일 밤 직항 없음·계절편","낮 더위"],"one_liner":"앙코르와트 일출, 세계유산 여행","route":[["씨엠립공항(SAI)",13375,104220,50,"t"],["앙코르와트",13412,103867,10,"t"],["바욘 사원",13438,103858,10,"t"],["타프롬",13435,103889,20,"t"],["프놈바켕",13423,103868,25,"t"],["시내 야시장",13356,103855,0,"t"]],"g":[[3,13452,103845,13452,103880,13420,103880,13420,103845],[3,13470,103790,13470,103815,13430,103815,13430,103790],[2,13470,103900,13420,103885,13380,103875,13350,103860,5]]},
+{"id":"guam","name":"괌","region":"괌·사이판","flight":{"time":"약 4시간","direct":true,"route":"인천·부산 ↔ 괌 (직항 다수)","airports":["인천","부산"],"night_flight":true,"leave":"연차 0일","leave_days":0},"friday":{"status":"ok","why":"","basis":["인천발 심야 직항 다수","귀국편 월요일 새벽·이른 아침"]},"season":{"w":"dddddmwwwwmd","peak":[12,1,2,7,8],"sn":"7~10월 우기(태풍), 12~5월 건기"},"budget":{"saver":95,"standard":175,"bd":{"항공":[380000,700000],"숙소":[300000,600000],"식비":[140000,220000],"교통":[60000,100000],"액티비티·기타":[70000,130000]}},"scores":{"rest":4.5,"history":3.0,"city":3.0,"food":3.5,"nature":4.5,"family":5.0},"score_notes":{"rest":"투몬 비치 리조트","history":"차모로·스페인 유적","city":"DFS·쇼핑몰","food":"차모로 BBQ","nature":"투몬·이파오 바다","family":"리조트·스노클링"},"sights":[{"name":"투몬 비치","note":"리조트 앞 스노클링 해변"},{"name":"투러버스 포인트","note":"절벽 전망대"},{"name":"이파오 비치","note":"남부 한적한 해변"}],"foods":["차모로 BBQ","코코넛","햄"],"activities":["투몬 스노클링","쇼핑"],"pros":["미국령·가족 리조트","심야 직항·연차 0일"],"cons":["물가·호텔비 높음","7~10월 태풍"],"one_liner":"미국령 리조트와 에메랄드 바다, 가족 휴양","route":[["괌국제공항",13485,144798,15,"t"],["투몬 비치",13515,144802,8,"w"],["차모로 빌리지",13517,144804,15,"t"],["투러버스 포인트",13538,144802,20,"t"],["아가냐 스페인광장",13475,144750,25,"t"],["이파오 비치",13330,144770,0,"t"]],"g":[[4,13550,144790,13520,144780,13480,144760,13440,144720,13380,144740,13330,144760,-1],[1,13515,144800,3,5],[1,13330,144770,4,4],[1,13538,144802,3,3]]},
+{"id":"saipan","name":"사이판","region":"괌·사이판","flight":{"time":"약 4시간 30분","direct":true,"route":"인천 ↔ 사이판 (직항 1편)","airports":["인천"],"night_flight":true,"leave":"반차 1회(약 0.5일)","leave_days":0.5},"friday":{"status":"ok","why":"","basis":["7C3217 금요일 22:15→03:40(월·목·금·일)","귀국 SPN 04:50→ICN 08:50, 월요일 오전 반차"]},"season":{"w":"dddddmwwwwmd","peak":[12,1,2,7,8],"sn":"7~10월 우기(태풍), 12~5월 건기"},"budget":{"saver":100,"standard":185,"bd":{"항공":[400000,720000],"숙소":[320000,640000],"식비":[140000,220000],"교통":[60000,100000],"액티비티·기타":[80000,170000]}},"scores":{"rest":4.5,"history":3.5,"city":2.5,"food":3.0,"nature":5.0,"family":4.5},"score_notes":{"rest":"한적한 리조트","history":"미국기념공원·전적지","city":"가라판 상권","food":"차모로·해산물","nature":"마나가하·버드아일랜드","family":"스노클링·리조트"},"sights":[{"name":"마나가하섬","note":"배 타고 가는 스노클링 섬"},{"name":"미국기념공원","note":"전몰자 추모 공원"},{"name":"버드아일랜드","note":"절벽 전망대"}],"foods":["차모로 BBQ","해산물","코코넛"],"activities":["마나가하 스노클링","라오라오 베이"],"pros":["한적한 리조트·바다","금요일 22:15 직항"],"cons":["선택지 적고 비쌈","월요일 오전 반차"],"one_liner":"조용한 섬과 마나가하, 한적한 휴양","route":[["사이판공항",15119,145729,15,"t"],["가라판 비치",15180,145720,10,"t"],["미국기념공원",15178,145715,15,"t"],["마나가하섬",15210,145710,30,"t"],["라오라오 베이",15150,145760,20,"t"],["버드아일랜드",15200,145780,0,"b"]],"g":[[4,15200,145690,15180,145710,15140,145730,15110,145740,15080,145740,-1],[1,15210,145710,5,4],[1,15200,145780,3,3]]}
+]
+};</script>
+<script>/* 출발 공항(flight.airports)·금요일 밤 판정(friday)·건기/우기(season)·경비 내역(budget.bd)은
+   모두 위 SEA_CITIES 의 도시별 값을 그대로 씁니다. */
+const HUB_PAGE = { country: 'sea', title: '동남아·대만·괌·사이판 1인 예상 경비', meta: SEA_CITIES.meta, cities: SEA_CITIES.cities };</script>
+<script>
+/* ==========================================================================
+ * 허브 고도화 코드 — china.html·japan.html 의 공통 코드를 sea.html 데이터 구조에 맞춘 판이에요.
+ *   1) 출발 공항·금요일 밤·건기/우기·연차 0일·직항만 필터   2) 금요일 밤 판정 근거
+ *   3) 월별 건기/우기 배지·12개월 표                        4) 경비 내역(budget.bd)
+ *   5) 공유 카드(Canvas → PNG)                              6) 예약 버튼(블로그 버튼 없음)
+ * 필터는 화면에서만 기억하고 localStorage 에는 새 키를 만들지 않아요.
+ * ========================================================================== */
+const HubPlus = (() => {
+  const { country, title, meta, cities } = HUB_PAGE;
+  const $ = (id) => document.getElementById(id);
+  const esc = (text) => String(text)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const hooks = { render() {}, toast() {} };
+
+  /* ---------- 1) 필터 ---------- */
+  const AIRPORTS = { '인천': 'icn', '김포': 'gmp', '부산': 'pus' }; // 칩 id 용. 도시별 공항은 flight.airports 만 봐요
+  const FRIDAY = meta.friday_status_labels;
+  // 건기/우기: season.w 의 1~12번째 글자(d 건기, w 우기, m 중간)를 화면을 연 달로 읽는다
+  const MONTH = new Date().getMonth() + 1;
+  const SEASON = { d: '이번 달 건기', w: '이번 달 우기' };
+  const seasonNow = (city) => city.season.w[MONTH - 1];
+  const seasonName = (code) => meta.season_codes[code].split('(')[0];
+  const QUICK = {
+    leave0: { label: '연차 0일만 보기', test: (city) => city.flight.leave_days === 0 },
+    direct: { label: '직항만 보기', test: (city) => city.flight.direct === true }
+  };
+  const picked = { air: [], fri: [], season: [], quick: [] };
+
+  const airportsOf = (city) => city.flight.airports;
+  const fridayOf = (city) => city.friday;
+  const groups = {
+    air: { keys: meta.airport_options, label: (key) => key, tag: (key) => `${key} 출발`, test: (city, key) => airportsOf(city).includes(key) },
+    fri: { keys: Object.keys(FRIDAY), label: (key) => FRIDAY[key], tag: (key) => `금요일 밤 ${FRIDAY[key]}`, test: (city, key) => fridayOf(city).status === key },
+    season: { keys: Object.keys(SEASON), label: (key) => SEASON[key], tag: (key) => SEASON[key].replace('이번 달', `이번 달(${MONTH}월)`), test: (city, key) => seasonNow(city) === key },
+    quick: { keys: Object.keys(QUICK), label: (key) => QUICK[key].label, tag: (key) => QUICK[key].label, test: (city, key) => QUICK[key].test(city) }
+  };
+  const countOf = (kind, key) => cities.filter((city) => groups[kind].test(city, key)).length;
+  const isActive = () => Object.values(picked).some((keys) => keys.length > 0);
+
+  // 공항·금요일 밤·건기/우기는 고른 것 중 하나라도 맞으면, 연차·직항은 켠 것을 모두 만족해야 통과
+  const pass = (city) =>
+    ['air', 'fri', 'season'].every((kind) => !picked[kind].length || picked[kind].some((key) => groups[kind].test(city, key))) &&
+    picked.quick.every((key) => groups.quick.test(city, key));
+
+  function emptyHTML() {
+    return `<div class="empty hub-none"><p>조건에 맞는 도시가 없어요 — 필터를 끄거나 권역을 바꿔 보세요</p>${isActive()
+      ? '<button type="button" class="hub-reset" data-hub-reset>필터 모두 끄기</button>' : ''}</div>`;
+  }
+  function renderFilter() {
+    $('hub-season-month').textContent = `${MONTH}월 기준, 평년 기후 참고용`;
+    Object.keys(groups).forEach((kind) => {
+      $(`hub-${kind}-chips`).innerHTML = groups[kind].keys.map((key) => {
+        const count = countOf(kind, key);
+        return `<button type="button" class="hub-chip${count ? '' : ' zero'}" id="hub-${kind}-${kind === 'air' ? AIRPORTS[key] : key}"
+          data-hub-filter="${kind}:${key}" aria-pressed="false">${groups[kind].label(key)} <i>${count}</i></button>`;
+      }).join('');
+    });
+  }
+  // 목록을 다시 그린 뒤 부른다. count 는 지금 화면에 보이는 도시 수
+  function sync(count) {
+    document.querySelectorAll('[data-hub-filter]').forEach((button) => {
+      const [kind, key] = button.dataset.hubFilter.split(':');
+      button.setAttribute('aria-pressed', picked[kind].includes(key));
+    });
+    $('hub-count').innerHTML = `조건에 맞는 도시 ${cities.length}곳 중 <b>${count}곳</b>`;
+    $('hub-reset').hidden = !isActive();
+    // 25곳 모두 직항이라 직항만 켜도 줄지 않는다. 대신 계절편·공항에서 더 이동하는 도시를 알려 준다
+    $('hub-fnote').textContent = picked.quick.includes('direct') ? meta.direct_note : '';
+    const tags = Object.keys(groups).flatMap((kind) => picked[kind].map(groups[kind].tag));
+    document.querySelectorAll('.hub-active').forEach((line) => {
+      line.hidden = !tags.length;
+      line.innerHTML = `<span>적용한 필터: ${tags.join(' · ')}</span>
+        <button type="button" class="hub-reset" data-hub-reset>모두 끄기</button>`;
+    });
+  }
+  function toggle(kind, key) {
+    picked[kind] = picked[kind].includes(key) ? picked[kind].filter((item) => item !== key) : [...picked[kind], key];
+    hooks.render();
+  }
+  function reset() {
+    Object.keys(picked).forEach((kind) => { picked[kind] = []; });
+    hooks.render();
+    $('hub-filter-title').focus({ preventScroll: true });
+  }
+
+  /* ---------- 2) 금요일 밤 판정 ---------- */
+  const airportText = (city) => airportsOf(city).join('·');
+  const fridayTag = (city) => {
+    const { status } = fridayOf(city);
+    return `<span class="hub-fri" data-s="${status}">${FRIDAY[status]}</span>`;
+  };
+  const tagsHTML = (city) => {
+    const { status } = fridayOf(city);
+    return `<p class="hub-tags"><span>${airportText(city)} 출발</span>
+      <span class="hub-fri" data-s="${status}">금요일 밤 ${FRIDAY[status]}</span></p>`;
+  };
+  function fridayHTML(city) {
+    const { why, basis } = fridayOf(city);
+    return `<div class="hub-friday"><dl>
+      <dt>출발 공항</dt><dd>${airportText(city)}</dd>
+      <dt>금요일 밤</dt><dd>${fridayTag(city)}${why ? `<p>${why}</p>` : ''}</dd>
+      <dt>판정 근거</dt><dd><ul>${basis.map((text) => `<li>“${esc(text)}”</li>`).join('')}</ul></dd>
+    </dl></div>`;
+  }
+
+  /* ---------- 3) 월별 건기/우기 ---------- */
+  const seasonBadge = (city) =>
+    `<span class="season-badge season-${seasonNow(city)}">이번 달(${MONTH}월) ${seasonName(seasonNow(city))}</span>`;
+  function seasonHTML({ season }) {
+    const cells = [...season.w].map((code, index) => {
+      const month = index + 1;
+      const isPeak = season.peak.includes(month);
+      return `<li class="season-${code}${month === MONTH ? ' now' : ''}" aria-label="${month}월 ${meta.season_codes[code]}${isPeak ? ', 성수기' : ''}">
+        <b>${month}</b><span>${seasonName(code)[0]}</span><i>${isPeak ? '★' : ''}</i></li>`;
+    });
+    const keys = Object.entries(meta.season_codes).map(([code, name]) =>
+      `<span class="season-badge season-${code}">${name}</span>`);
+    return `<ol class="season-strip">${cells.join('')}</ol>
+      <p>${season.sn}</p>
+      <p class="season-key">${keys.join('')}</p>
+      <p class="meta">★ 여행 성수기(${season.peak.join('·')}월), 테두리는 이번 달. 평년 기후 기준 참고용이라 해마다·지역별로 달라요.</p>`;
+  }
+
+  /* ---------- 4) 경비 내역 ---------- */
+  // budget.bd = { 항목: [가성비형 원, 표준형 원] }. 다섯 항목의 합이 saver·standard(만 원)와 같다
+  const won = (value) => value.toLocaleString('ko-KR');
+  const man = (value) => `${(value / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만`;
+  const costSum = (city, index) => meta.bd_labels.reduce((sum, label) => sum + city.budget.bd[label][index], 0);
+
+  function costHTML(city) {
+    const { saver, standard, bd } = city.budget;
+    return `<details class="hub-cost" data-cost-city="${city.id}">
+      <summary>경비 내역 보기</summary>
+      <div class="hub-cost-in">
+        <span class="hub-cost-src">1인 기준 추정치</span>
+        <table>
+          <thead><tr><th scope="col">항목 (원)</th><th scope="col">가성비형</th><th scope="col">표준형</th></tr></thead>
+          <tbody>${meta.bd_labels.map((label) =>
+            `<tr><th scope="row">${label}</th><td>${won(bd[label][0])}</td><td>${won(bd[label][1])}</td></tr>`).join('')}</tbody>
+          <tfoot><tr class="total"><th scope="row">합계</th>
+            <td>${won(costSum(city, 0))}<small>${saver}만 원</small></td><td>${won(costSum(city, 1))}<small>${standard}만 원</small></td></tr></tfoot>
+        </table>
+        <p class="hub-cost-note">${meta.disclaimer}</p>
+      </div>
+    </details>`;
+  }
+  function compareCostHTML(list) {
+    const cell = (city, label) => {
+      const [saver, standard] = city.budget.bd[label];
+      return `<td><b>${man(saver)}</b><small>표준 ${man(standard)}</small></td>`;
+    };
+    return `<table>
+      <thead><tr><th scope="col">항목</th>${list.map((city) => `<th scope="col">${city.name}</th>`).join('')}</tr></thead>
+      <tbody>${meta.bd_labels.map((label) =>
+        `<tr><th scope="row">${label}</th>${list.map((city) => cell(city, label)).join('')}</tr>`).join('')}</tbody>
+      <tfoot><tr class="total"><th scope="row">합계</th>${list.map((city) =>
+        `<td>${man(costSum(city, 0))}<small>표준 ${man(costSum(city, 1))}</small></td>`).join('')}</tr></tfoot>
+    </table>
+    <p class="hub-cost-note">굵은 숫자가 가성비형이에요. ${meta.disclaimer}</p>`;
+  }
+
+  /* ---------- 5) 공유 카드 ---------- */
+  const SHARE_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
+  const TONE = { slate: '#1e2a33', clay: '#c2603f', deep: '#a34e31', amber: '#e0a13a', light: '#f2c46d', paper: '#faf5ea', card: '#fffdf8', line: '#e3d7c1', ink: '#1c252c', sub: '#4e5a61' };
+  const BAR = ['#24333e', '#c2603f', '#e0a13a'];
+  let list = [];
+  let format = '';
+  let canvas = null;
+
+  function painter(width, height) {
+    const board = document.createElement('canvas');
+    board.width = width;
+    board.height = height;
+    const ctx = board.getContext('2d');
+    const setFont = (size, weight) => { ctx.font = `${weight} ${size}px ${SHARE_FONT}`; };
+    const width_ = (text, size, weight) => { setFont(size, weight); return ctx.measureText(text).width; };
+    // 칸을 넘으면 글자를 줄여서 넣고, 실제 폭을 돌려준다
+    function text(value, x, y, size, weight, color, max = Infinity, align = 'left') {
+      let fit = size;
+      while (fit > 12 && width_(value, fit, weight) > max) fit -= 1;
+      setFont(fit, weight);
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.fillText(value, x, y);
+      return ctx.measureText(value).width;
+    }
+    function lines(value, x, y, size, weight, color, max, maxLines, gap) {
+      // '+' 앞과 '·' 뒤에서 먼저 끊고, 그래도 넘치면 띄어쓰기·괄호에서 끊는다
+      const split = (soft) => (soft ? value.replace(/(\s)/g, '$1\u200b').replace(/\(/g, '\u200b(') : value)
+        .replace(/·/g, '·\u200b').replace(/\+/g, '\u200b+').split('\u200b').filter(Boolean);
+      let parts = split(false);
+      if (parts.length > maxLines || parts.some((part) => width_(part.trim(), size, weight) > max)) parts = split(true);
+      const rows = [''];
+      parts.forEach((part) => {
+        const last = rows.length - 1;
+        if (rows[last] && rows.length < maxLines && width_((rows[last] + part).trim(), size, weight) > max) rows.push(part);
+        else rows[last] += part;
+      });
+      rows.forEach((row, index) => text(row.trim(), x, y + index * gap, size, weight, color, max));
+      return rows.length;
+    }
+    function box(x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+    }
+    return { board, ctx, text, lines, box };
+  }
+  function drawHead(p, width, height, pad, small) {
+    const { ctx, text } = p;
+    ctx.fillStyle = TONE.paper;
+    ctx.fillRect(0, 0, width, 4000);
+    ctx.fillStyle = TONE.slate;
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = TONE.amber;
+    ctx.beginPath();
+    ctx.arc(width - pad - 150, height - 34, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = TONE.clay;
+    ctx.beginPath();
+    ctx.moveTo(width - 430, height);
+    [[-350, -30], [-270, -8], [-200, -44], [-120, -14], [-50, -36], [0, -18], [0, 0]].forEach(([x, y]) => ctx.lineTo(width + x, height + y));
+    ctx.closePath();
+    ctx.fill();
+    text('여행 경비 비교 허브', pad, small ? 46 : 62, small ? 26 : 34, 700, TONE.light);
+    text(title, pad, small ? 94 : 122, small ? 40 : 52, 800, '#fffdf8', width - pad * 2 - (small ? 330 : 0));
+  }
+  const directText = (city) => `${city.flight.direct ? '직항' : '경유'} · ${city.flight.leave}`;
+  const shortAxis = (axis) => axis.label.split('·')[0];
+
+  function priceBlock(p, city, x, y, size, max) {
+    const { text } = p;
+    const small = Math.round(size * 0.4);
+    let at = x + text('가성비형', x, y, small, 700, TONE.deep) + 10;
+    at += text(String(city.budget.saver), at, y, size, 800, TONE.deep) + 6;
+    text('만 원', at, y, small, 700, TONE.deep, x + max - at);
+    const below = y + Math.round(size * 0.82);
+    at = x + text('표준형', x, below, small, 600, TONE.sub) + 10;
+    at += text(String(city.budget.standard), at, below, Math.round(size * 0.64), 700, TONE.ink) + 6;
+    text('만 원', at, below, small, 600, TONE.sub, x + max - at);
+  }
+  function scoreGrid(p, city, x, y, width, columns, size, gap) {
+    meta.axes.forEach((axis, index) => {
+      const cell = width / columns;
+      const left = x + (index % columns) * cell;
+      const top = y + Math.floor(index / columns) * gap;
+      const used = p.text(shortAxis(axis), left, top, size, 500, TONE.sub);
+      p.text(city.scores[axis.key].toFixed(1), left + used + size * 0.28, top, size, 800, TONE.ink);
+    });
+  }
+  function scoreBars(p, city, x, y, width, columns, size, gap) {
+    const cell = (width - (columns - 1) * 40) / columns;
+    meta.axes.forEach((axis, index) => {
+      const left = x + (index % columns) * (cell + 40);
+      const top = y + Math.floor(index / columns) * gap;
+      const value = city.scores[axis.key];
+      p.text(shortAxis(axis), left, top, size, 600, TONE.sub);
+      p.text(value.toFixed(1), left + cell, top, size, 800, TONE.ink, Infinity, 'right');
+      p.box(left, top + 12, cell, 12, 6, '#ebe2d0');
+      p.box(left, top + 12, cell * value / 5, 12, 6, value >= 4 ? TONE.clay : '#b9a888');
+    });
+  }
+  function cardFrame(p, city, index, x, y, w, h, nameSize, limit = w) {
+    p.box(x, y, w, h, 20, TONE.card, TONE.line);
+    p.box(x + 24, y - 1, w - 48, 9, 4, BAR[index]);
+    const used = p.text(city.name, x + 26, y + 28 + nameSize, nameSize, 800, TONE.ink, w - 130);
+    // 권역은 이름 옆 남은 폭에 맞춰 줄이고, 너무 좁으면 생략한다
+    const room = limit - used - 60;
+    const size = Math.min(Math.round(nameSize * 0.5), Math.floor(room / (city.region.length * 0.95)));
+    if (size >= 14) p.text(city.region, x + 26 + used + 14, y + 26 + nameSize, size, 600, TONE.sub, room);
+  }
+  // 가로형 2~3곳: 세로 칸
+  function columnCard(p, city, index, x, y, w, h) {
+    const inner = w - 52;
+    cardFrame(p, city, index, x, y, w, h, 46);
+    priceBlock(p, city, x + 26, y + 150, 66, inner);
+    p.text(directText(city), x + 26, y + 252, 27, 700, TONE.ink, inner);
+    p.lines(city.flight.time, x + 26, y + 286, 25, 500, TONE.sub, inner, 2, 31);
+    scoreGrid(p, city, x + 26, y + 356, inner, 3, w < 400 ? 23 : 26, 36);
+  }
+  // 세로형 전체, 가로형 1곳: 넓은 칸
+  function wideCard(p, city, index, x, y, w, h, roomy) {
+    const half = x + w * 0.5;
+    const right = w * 0.5 - 30;
+    cardFrame(p, city, index, x, y, w, h, 56, w * 0.5);
+    priceBlock(p, city, x + 26, y + 182, 84, w * 0.5 - 44);
+    p.text(directText(city), half, y + 82, 36, 700, TONE.ink, right);
+    const used = p.lines(city.flight.time, half, y + 126, 32, 500, TONE.sub, right, 2, 40);
+    if (roomy) {
+      p.lines(city.one_liner, half, y + 126 + used * 40 + 8, 28, 500, TONE.sub, right, 2, 36);
+      scoreBars(p, city, x + 26, y + 306, w - 52, 3, 28, 62);
+    } else {
+      scoreGrid(p, city, half, y + 226, right, 3, 31, 46);
+    }
+  }
+  function drawShareCard() {
+    const count = list.length;
+    const tall = format === 'tall';
+    const width = tall ? 1080 : 1200;
+    const pad = 48;
+    const roomy = count < 3;
+    const cardHeight = tall ? (roomy ? 404 : 306) : 408;
+    const top = tall ? 194 : 142;
+    const height = tall ? top + count * (cardHeight + 22) + 128 : 630;
+    const p = painter(width, height);
+    drawHead(p, width, tall ? 160 : 118, pad, !tall);
+    if (tall) list.forEach((city, index) => wideCard(p, city, index, pad, top + index * (cardHeight + 22), width - pad * 2, cardHeight, roomy));
+    else if (count === 1) wideCard(p, list[0], 0, pad, top, width - pad * 2, cardHeight, true);
+    else {
+      const w = (width - pad * 2 - (count - 1) * 22) / count;
+      list.forEach((city, index) => columnCard(p, city, index, pad + index * (w + 22), top, w, cardHeight));
+    }
+    const size = tall ? 26 : 21;
+    const line = tall ? 36 : 29;
+    const base = height - (tall ? 92 : 48);
+    const max = width - pad * 2;
+    if (tall) {
+      p.text(`${meta.trip_basis} · 자료 기준일 ${meta.data_date}`, pad, base, size, 600, TONE.ink, max);
+      p.text('예상 경비는 참고용 추정치예요(항공·환율·시기에 따라 변동). 테마 점수는 5점 만점', pad, base + line, size, 500, TONE.sub, max);
+      p.text(SITE, pad, base + line * 2, size, 600, TONE.deep, max);
+    } else {
+      p.text(`${meta.trip_basis} · 자료 기준일 ${meta.data_date}`, pad, base, size, 600, TONE.ink, max);
+      const used = p.text(SITE, width - pad, base + line, size, 600, TONE.deep, 560, 'right');
+      p.text('참고용 추정치(항공·환율·시기에 따라 변동) · 테마 점수 5점 만점', pad, base + line, size, 500, TONE.sub, max - used - 24);
+    }
+    return p.board;
+  }
+  const SITE = 'hanyongsu42-ui.github.io/trip-compare-hub';
+  const shareName = () => `trip-compare-${country}-${list.map((city) => city.id).join('-')}.png`;
+
+  function showShare(next) {
+    if (!list.length) return;
+    format = next || format || (window.matchMedia('(min-width: 720px)').matches ? 'wide' : 'tall');
+    canvas = drawShareCard();
+    const image = $('hub-share-img');
+    image.src = canvas.toDataURL('image/png');
+    image.width = canvas.width;
+    image.height = canvas.height;
+    image.classList.toggle('tall', format === 'tall');
+    image.alt = `공유 카드 미리보기. ${list.map((city) =>
+      `${city.name} 가성비형 ${city.budget.saver}만 원, 표준형 ${city.budget.standard}만 원, ${directText(city)}, ${city.flight.time}`).join('. ')}`;
+    document.querySelectorAll('[data-hub-format]').forEach((button) => {
+      button.setAttribute('aria-pressed', button.dataset.hubFormat === format);
+    });
+    $('hub-share-view').hidden = false;
+    $('hub-share-make').textContent = '공유 카드 다시 만들기';
+  }
+  function saveShare() {
+    if (!canvas) return;
+    canvas.toBlob((blob) => {
+      if (!blob) { hooks.toast('저장하지 못했어요. 이미지를 길게 눌러 저장해 주세요'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = shareName();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      hooks.toast('공유 카드를 PNG로 저장했어요');
+    }, 'image/png');
+  }
+  // 비교 화면을 다시 그릴 때 부른다. 미리보기가 열려 있으면 바뀐 도시로 다시 그린다.
+  function syncCompare(next) {
+    list = next;
+    $('hub-compare-cost').innerHTML = list.length ? compareCostHTML(list) : '';
+    if (!list.length) $('hub-share-view').hidden = true;
+    else if (!$('hub-share-view').hidden) showShare();
+  }
+
+  /* ---------- 6) 예약 버튼 ---------- */
+  // affiliate-config.js 의 detailExtras 는 중국·일본 블로그 버튼을 함께 그린다. 동남아 여행 글은 아직 없으므로
+  // 같은 설정에서 제휴(승인 전에는 검색) 링크만 가져와 그린다. 승인 뒤 설정 파일만 고치면 여기도 함께 바뀐다.
+  function bookingHTML(city) {
+    const hub = window.TripHub;
+    if (!hub) return '';
+    const { affiliateOrder, affiliates } = hub.config;
+    const links = affiliateOrder
+      .map((key) => ({ key, link: hub.buildAffiliateUrl(key, city, { placement: 'detail' }) }))
+      .filter(({ link }) => link);
+    const isPaid = links.some(({ link }) => link.mode === 'affiliate');
+    const buttons = links.map(({ key, link }) => `<a class="hub-aff-btn" href="${esc(link.url)}" target="_blank"
+      rel="${link.mode === 'affiliate' ? 'noopener sponsored' : 'noopener'}" data-hub-event="affiliate_click" data-provider="${key}"
+      data-mode="${link.mode}" data-country="${country}" data-city="${city.id}" data-placement="detail">
+      <b>${esc(affiliates[key].label)}</b><small>${esc(affiliates[key].kind)}</small><span aria-hidden="true">↗</span></a>`);
+    return `<div class="hub-extras"><h3>예약</h3>
+      <section class="hub-aff" aria-labelledby="hub-aff-title"><h4 id="hub-aff-title">항공권 · 숙소 · 액티비티 확인</h4>
+        <p class="hub-aff-note">${isPaid
+          ? '이 링크는 제휴 링크예요. 링크를 통해 예약하면 운영자에게 일부 수수료가 지급될 수 있으며, 예약 가격은 같아요.'
+          : '예약 전 최신 요금을 확인하세요. 지금은 각 사이트의 검색 화면으로 이동해요.'}</p>
+        <div class="hub-aff-grid">${buttons.join('')}</div></section>
+      <div class="hub-ad" data-ad-slot="detail-bottom" hidden></div></div>`;
+  }
+  const trackDetail = (city) => { if (window.TripHub) window.TripHub.onCityDetail(country, city); };
+
+  document.addEventListener('click', (event) => {
+    const hit = (selector) => event.target.closest && event.target.closest(selector);
+    const chip = hit('[data-hub-filter]');
+    if (chip) toggle(...chip.dataset.hubFilter.split(':'));
+    else if (hit('[data-hub-reset]')) reset();
+    else if (hit('#hub-share-make')) {
+      showShare();
+      $('hub-share-view').scrollIntoView({ block: 'nearest' });
+    } else if (hit('[data-hub-format]')) showShare(hit('[data-hub-format]').dataset.hubFormat);
+    else if (hit('#hub-share-save')) saveShare();
+  });
+
+  return {
+    pass, emptyHTML, sync, tagsHTML, fridayTag, fridayHTML, airportText, costHTML, syncCompare,
+    MONTH, seasonNow, seasonName, seasonBadge, seasonHTML, bookingHTML, trackDetail,
+    connect(next) { Object.assign(hooks, next); renderFilter(); }
+  };
+})();
+</script>
+<script>const { meta, cities } = SEA_CITIES;
+const MAX_COMPARE = 3;
+const MEMO_LENGTH = 200;
+const byId = (id) => document.getElementById(id);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const findCity = (id) => cities.find((city) => city.id === id);
+// 저장소: 키 하나에 값 하나, 사용할 수 없으면 메모리에 보관
+const memory = {};
+const store = {
+get(key) {
+if (key in memory) return memory[key];
+try {
+return localStorage.getItem(key);
+} catch (error) {
+return null;
+}
+},
+set(key, value) {
+try {
+localStorage.setItem(key, value);
+delete memory[key];
+} catch (error) {
+memory[key] = value;
+}
+},
+remove(key) {
+delete memory[key];
+try {
+localStorage.removeItem(key);
+} catch (error) {
+memory[key] = null;
+}
+}
+};
+function readList(key, isValid) {
+try {
+const list = JSON.parse(store.get(key));
+return Array.isArray(list) ? [...new Set(list)].filter(isValid) : [];
+} catch (error) {
+return [];
+}
+}
+function readChoice(key, options, fallback) {
+const value = store.get(key);
+return options.some((option) => option.key === value) ? value : fallback;
+}
+const state = {
+styles: readList('style_prefs', (key) => meta.axes.some((axis) => axis.key === key)),
+budget: readChoice('budget_pref', meta.budget_bands, 'any'),
+leave: readChoice('leave_pref', meta.leave_options, 'any'),
+region: 'all',
+compare: readList('compare_ids', findCity).slice(0, MAX_COMPARE),
+ranked: false,
+view: 'home',
+detailId: null
+};
+const isFav = (id) => store.get('fav_' + id) === '1';
+const memoOf = (id) => store.get('memo_' + id) || '';
+// 매칭률: 고른 조건만 가중 평균
+function matchRate(city) {
+const { saver, standard } = city.budget;
+const weights = meta.matching_weights;
+const parts = [];
+if (state.styles.length) {
+const total = state.styles.reduce((sum, key) => sum + city.scores[key], 0);
+parts.push([weights.style, total / state.styles.length / 5]);
+}
+if (state.budget !== 'any') {
+const band = meta.budget_bands.find((item) => item.key === state.budget);
+const gap = band.upper ? saver - band.upper : band.lower - standard;
+parts.push([weights.budget, gap <= 0 ? 1 : Math.max(0, 1 - gap * 0.05)]);
+}
+if (state.leave !== 'any') {
+const option = meta.leave_options.find((item) => item.key === state.leave);
+const extra = city.flight.leave_days - option.max_days;
+parts.push([weights.leave, extra <= 0 ? 1 : Math.max(0, 1 - extra * 0.5)]);
+}
+if (!parts.length) return null;
+const weightSum = parts.reduce((sum, [weight]) => sum + weight, 0);
+const scoreSum = parts.reduce((sum, [weight, score]) => sum + weight * score, 0);
+return Math.round(Number((scoreSum / weightSum * 100).toFixed(6)));
+}
+const passFilters = HubPlus.pass;
+function rankedCities() {
+return cities
+.filter(passFilters)
+.map((city) => ({ city, rate: matchRate(city) }))
+.sort((a, b) => b.rate - a.rate
+|| a.city.budget.saver - b.city.budget.saver
+|| (a.city.id < b.city.id ? -1 : 1));
+}
+// 화면 조각
+const escapeText = (text) => text
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/"/g, '&quot;');
+const num = (value) => `<b class="num">${value}</b>`;
+const money = (value) => `${num(value)}만 원`;
+const point = (score) => score.toFixed(1);
+const directText = (city) => (city.flight.direct ? '직항' : '환승');
+const listItems = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
+const bar = (score, tone) => `
+<svg class="bar ${tone}" aria-hidden="true"><rect width="${score * 20}%" height="100%"/></svg>`;
+const scoreTone = (score) => (score >= 4.5 ? 'best' : score >= 4 ? 'good' : '');
+const costLine = ({ budget }) => `
+<p class="cost"><span class="saver">가성비 ${num(budget.saver)}만</span> · <span>표준 ${num(budget.standard)}만</span></p>`;
+const flightLine = (city) => `
+<div class="flight">
+<span>${city.flight.time} · ${city.flight.direct ? '직항' : '<span class="tag transfer">환승</span>'} · ${city.flight.leave}</span>
+${HubPlus.seasonBadge(city)}
+</div>
+${city.flight.direct ? '' : `<p class="meta">${city.flight.route}</p>`}`;
+const favButton = ({ id, name }) => `
+<button type="button" class="plain fav-btn" data-fav-id="${id}" aria-label="${name} 관심 도시">★</button>`;
+const compareButton = ({ id }) => `
+<button type="button" class="plain compare-btn" data-compare-id="${id}">비교 담기</button>`;
+const detailButton = ({ id }) => `
+<button type="button" class="plain detail-btn" data-detail-id="${id}">상세 보기</button>`;
+function reasonLines(city, limit) {
+const chosen = meta.axes.filter((axis) => !state.styles.length || state.styles.includes(axis.key));
+const lines = chosen
+.sort((a, b) => city.scores[b.key] - city.scores[a.key])
+.slice(0, limit)
+.map((axis) => `<li><b>${axis.label} ${point(city.scores[axis.key])}</b> ${city.score_notes[axis.key]}</li>`);
+return `<ul class="reasons">${lines.join('')}</ul>`;
+}
+function miniBars(city) {
+const cells = meta.axes.map((axis) => {
+const score = city.scores[axis.key];
+return `<li>${axis.label.split('·')[0]} <b>${point(score)}</b>${bar(score, scoreTone(score))}</li>`;
+});
+return `<ul class="mini">${cells.join('')}</ul>`;
+}
+const cardHead = (city, before = '', after = '') => `
+<div class="card-head">
+${before}
+<h3>${city.name}</h3>
+<span class="tag">${city.region}</span>
+${after}
+</div>`;
+// 순위 카드와 도시 카드를 함께 그리는 함수
+function cityCard(city, rank, rate) {
+const kind = rank ? `rank-card${rank <= 3 ? ' top-rank' : ''}` : 'city-card';
+const rankBadge = rank ? `<span class="rank num rank-${rank}" aria-label="${rank}위">${rank}</span>` : '';
+const match = rank && rate !== null ? `<span class="match">매칭률 ${num(rate)}%</span>` : '';
+return `
+<article class="card ${kind}" data-city-id="${city.id}">
+${cardHead(city, rankBadge, match)}
+<p class="one-liner">${city.one_liner}</p>
+${costLine(city)}
+${flightLine(city)}
+${HubPlus.tagsHTML(city)}
+${rank ? '' : miniBars(city)}
+${reasonLines(city, rank ? state.styles.length || 1 : 1)}
+<div class="actions">
+${favButton(city)}
+${compareButton(city)}
+${detailButton(city)}
+</div>
+</article>`;
+}
+const chip = (kind, key, label) => `
+<button type="button" class="chip ${kind}-chip" data-${kind}="${key}">${label}</button>`;
+function renderChips() {
+const groups = {
+style: meta.axes,
+budget: meta.budget_bands,
+leave: meta.leave_options,
+region: [
+{ key: 'all', label: '전체' },
+...meta.regions.map(({ key, label, count }) => ({ key, label: `${label}&nbsp;${count}` }))
+]
+};
+Object.entries(groups).forEach(([kind, options]) => {
+byId(`${kind}-chips`).innerHTML = options.map(({ key, label }) => chip(kind, key, label)).join('');
+});
+}
+function renderCityList() {
+const list = cities
+.filter(passFilters)
+.filter((city) => state.region === 'all' || city.region === state.region);
+byId('list-count').textContent = `${list.length}개 도시`;
+byId('city-list').innerHTML = list.map((city) => cityCard(city)).join('') || HubPlus.emptyHTML();
+HubPlus.sync(state.ranked ? cities.filter(passFilters).length : list.length);
+}
+function renderRank() {
+byId('rank-list').hidden = !state.ranked;
+if (!state.ranked) return;
+const labelOf = (options, key) => options.find((option) => option.key === key).label;
+const conditions = state.styles.map((key) => labelOf(meta.axes, key));
+if (state.budget !== 'any') conditions.push(labelOf(meta.budget_bands, state.budget));
+if (state.leave !== 'any') conditions.push(labelOf(meta.leave_options, state.leave));
+const list = rankedCities();
+const count = `${list.length}곳`;
+byId('rank-summary').textContent = conditions.length
+? `${conditions.join(', ')} 기준 ${count}`
+: `취향을 고르면 매칭률이 나와요. 지금은 가성비형 경비가 낮은 순 ${count}이에요.`;
+byId('rank-cards').innerHTML = list
+.map(({ city, rate }, index) => cityCard(city, index + 1, rate))
+.join('') || HubPlus.emptyHTML();
+}
+// 비교 탭: value가 작을수록 유리, null은 강조하지 않음
+const flightMinutes = (city) => {
+const [, hours, minutes] = city.flight.time.match(/(\d+)시간(?: (\d+)분)?/);
+return Number(hours) * 60 + Number(minutes || 0);
+};
+const compareRows = [
+{ label: '가성비형 경비', text: (city) => money(city.budget.saver), value: (city) => city.budget.saver },
+{ label: '표준형 경비', text: (city) => money(city.budget.standard), value: (city) => city.budget.standard },
+{ label: '비행시간', text: (city) => city.flight.time, value: flightMinutes },
+{ label: '직항·환승', text: directText, value: (city) => (city.flight.direct ? 0 : null) },
+{ label: '연차', text: (city) => city.flight.leave, value: (city) => city.flight.leave_days },
+{ label: `이번 달(${HubPlus.MONTH}월)`, text: (city) => HubPlus.seasonName(HubPlus.seasonNow(city)), value: (city) => (HubPlus.seasonNow(city) === 'd' ? 0 : null) },
+{ label: '출발 공항', text: HubPlus.airportText, value: () => null },
+{ label: '금요일 밤', text: HubPlus.fridayTag, value: () => null },
+{ label: '권역', text: (city) => city.region, value: () => null }
+];
+function compareRow(row, list) {
+const values = list.map(row.value);
+const known = values.filter((value) => value !== null);
+const best = list.length > 1 && known.length ? Math.min(...known) : undefined;
+const cells = list.map((city, index) =>
+`<td${values[index] === best ? ' class="win"' : ''}>${row.text(city)}</td>`);
+return `<tr><th scope="row">${row.label}</th>${cells.join('')}</tr>`;
+}
+const emptyBox = (message) => `
+<div class="empty">
+<p>${message}</p>
+<button type="button" class="primary" data-view="home">홈에서 도시 고르기</button>
+</div>`;
+function renderCompare() {
+const list = state.compare.map(findCity);
+byId('compare-empty').innerHTML = list.length
+? ''
+: emptyBox('아직 담은 도시가 없어요 — 홈에서 비교할 도시를 담아 보세요');
+byId('compare-body').hidden = !list.length;
+byId('compare-hint').textContent = list.length > 1
+? `${meta.trip_basis}. 초록 칸이 더 유리한 값이고, 같으면 함께 표시해요.`
+: '도시를 하나 더 담으면 유리한 값을 초록 칸으로 표시해요.';
+const heads = list.map((city, index) => `
+<th scope="col">
+<span class="dot city-${index + 1}"></span>${city.name}
+<button type="button" data-compare-id="${city.id}" aria-label="${city.name} 비교에서 빼기">빼기</button>
+</th>`);
+byId('compare-table').innerHTML = `
+<table>
+<thead><tr><th scope="col">항목</th>${heads.join('')}</tr></thead>
+<tbody>${compareRows.map((row) => compareRow(row, list)).join('')}</tbody>
+</table>`;
+byId('compare-bars').innerHTML = meta.axes.map((axis) => `
+<div>
+<h3>${axis.label}</h3>
+${list.map((city, index) => `
+<div class="bar-row">
+<span>${city.name}</span>
+${bar(city.scores[axis.key], `city-${index + 1}`)}
+<b>${point(city.scores[axis.key])}</b>
+</div>`).join('')}
+</div>`).join('');
+byId('compare-notes').innerHTML = list.map((city, index) => `
+<article class="card">
+<span class="dot city-${index + 1}"></span>
+<h3>${city.name}</h3>
+<dl class="facts">
+<dt class="pro">장점</dt><dd>${city.pros[0]}</dd>
+<dt class="con">주의</dt><dd>${city.cons[0]}</dd>
+<dt>가는 길</dt><dd>${city.flight.route}</dd>
+<dt>먹거리</dt><dd>${city.foods.join(', ')}</dd>
+<dt>놀거리</dt><dd>${city.activities.join(', ')}</dd>
+<dt>날씨</dt><dd>${city.season.sn}</dd>
+</dl>
+</article>`).join('');
+HubPlus.syncCompare(list);
+}
+const memoField = (id, inputId, buttonId) => `
+<div class="memo-row">
+<input type="text" ${inputId} data-memo-id="${id}" value="${escapeText(memoOf(id))}"
+maxlength="${MEMO_LENGTH}" placeholder="예: 가고 싶은 곳, 먹고 싶은 것" aria-label="한 줄 메모">
+<button type="button" class="primary" ${buttonId} data-save-id="${id}">저장</button>
+</div>`;
+function renderSaved() {
+const saved = cities.filter((city) => isFav(city.id));
+byId('saved-list').innerHTML = saved.map((city) => `
+<article class="card" data-city-id="${city.id}">
+${cardHead(city)}
+${costLine(city)}
+${flightLine(city)}
+<p class="memo-text" data-memo-text="${city.id}">${escapeText(memoOf(city.id)) || '메모 없음'}</p>
+<details class="memo-edit">
+<summary>메모 수정</summary>
+${memoField(city.id, '', '')}
+</details>
+<div class="actions">
+<button type="button" class="plain" data-fav-id="${city.id}">관심 해제</button>
+${detailButton(city)}
+</div>
+</article>`).join('') || emptyBox('아직 저장한 도시가 없어요 — 마음에 드는 도시의 ★를 눌러 보세요');
+const list = state.compare.map(findCity);
+byId('saved-compare').hidden = !list.length;
+byId('saved-compare').innerHTML = `
+<div class="section-head">
+<h2>마지막 비교 ${list.length}곳</h2>
+<button type="button" class="plain" data-view="compare">비교 탭으로</button>
+</div>
+<div class="scroll">
+<table>
+<tbody>${list.map((city) => `
+<tr>
+<th scope="row">${city.name}</th>
+<td>가성비 ${money(city.budget.saver)}</td>
+<td>표준 ${money(city.budget.standard)}</td>
+</tr>`).join('')}
+</tbody>
+</table>
+</div>`;
+}
+// 상세 시트
+const block = (title, body) => `<section><h3>${title}</h3>${body}</section>`;
+const RM_M={s:'지하철',t:'택시',w:'도보',h:'고속철',r:'전철',b:'버스',c:'케이블카',f:'배',a:'공항철도'},r1=v=>v.toFixed(1);
+const rmF=m=>m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분';
+function rmW(s){let w=3;for(const c of s)w+=c.charCodeAt(0)>0x2e80?9.8:5.6;return w}
+function rmP(c,pr,z){let d='',p;for(let i=0;i<c.length;i+=2){p=pr(c[i]/1e3,c[i+1]/1e3);d+=(i?'L':'M')+r1(p[0])+' '+r1(p[1])}return d+(z?'Z':'')}
+// 바다 칠하기: 해안선을 지도 끝까지 늘리고, 들르는 곳이 적은 쪽을 바다로 봐요
+function seaPath(line, stops) {
+const first = line[0];
+const last = line[line.length - 1];
+const size = Math.hypot(last[0] - first[0], last[1] - first[1]) || 1;
+const ux = (last[0] - first[0]) / size * 900;
+const uy = (last[1] - first[1]) / size * 900;
+let votes = 0;
+stops.forEach(([x, y]) => {
+let near = Infinity;
+let side = 0;
+line.slice(1).forEach(([bx, by], index) => {
+const [ax, ay] = line[index];
+const dx = bx - ax;
+const dy = by - ay;
+const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+const gap = Math.hypot(x - ax - t * dx, y - ay - t * dy);
+if (gap < near) [near, side] = [gap, dx * (y - ay) - dy * (x - ax)];
+});
+votes += Math.sign(side);
+});
+const s = votes > 0 ? -1 : 1;
+const start = [first[0] - ux, first[1] - uy];
+const end = [last[0] + ux, last[1] + uy];
+const area = [start, ...line, end, [end[0] - uy * s, end[1] + ux * s], [start[0] - uy * s, start[1] + ux * s]];
+return `M${area.map((p) => `${r1(p[0])} ${r1(p[1])}`).join('L')}Z`;
+}
+function rmT(city,pr){
+const g=city.g;if(!g)return'';
+let h='';
+for(const f of g){
+const n=f.slice(1),t=f[0];
+if(t==1){const p=pr(n[0]/1e3,n[1]/1e3);h+=`<ellipse class="rm-p" cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${n[2]}" ry="${n[3]}"/>`}
+else if(t==3)h+=`<path class="rm-w" d="${rmP(n,pr,1)}"/>`;
+else if(t==2)h+=`<path class="rm-v" stroke-width="${n[n.length-1]}" d="${rmP(n.slice(0,-1),pr,0)}"/>`;
+else{
+const line = [];
+for (let i = 0; i < n.length - 1; i += 2) line.push(pr(n[i] / 1e3, n[i + 1] / 1e3));
+const stops = city.route.map((stop) => pr(stop[1] / 1e3, stop[2] / 1e3));
+// 비엔티안의 물가는 바다가 아니라 메콩강이라 강줄기로 그려요
+h += city.id === 'vientiane'
+? `<path class="rm-v" stroke-width="9" d="${rmP(n.slice(0, -1), pr, 0)}"/>`
+: `<path class="rm-w" d="${seaPath(line, stops)}"/>`;
+}
+}
+return h;
+}
+function routeMapHTML(city){
+const sp=city.route;
+if(!sp||sp.length<2)return'';
+const W=320,H=202,PX=32,PY=30,PB=42,MIN=30;
+const raw=sp.map(s=>[s[1]/1e3,s[2]/1e3]);
+const mLat=raw.slice(1).reduce((a,b)=>a+b[0],0)/(sp.length-1),mLng=raw.slice(1).reduce((a,b)=>a+b[1],0)/(sp.length-1),kx=Math.cos(mLat*Math.PI/180);
+const dist=c=>Math.hypot((c[1]-mLng)*kx,c[0]-mLat),ds=raw.slice(1).map(dist);
+const near=ds.filter(d=>d<=.14).length,far=ds.map(d=>near>1&&d>.14);
+const core=raw.slice(1).filter((c,i)=>!far[i]);
+const la=core.map(c=>c[0]),ln=core.map(c=>c[1]),rad=Math.max(...core.map(dist))||1e-3;
+for(const f of (city.g||[])){const n=f.slice(1),ty=f[0],cnt=ty==1?1:(ty==2||ty==4?(n.length-1)/2:n.length/2);
+for(let i=0;i<cnt;i++){const a=n[i*2]/1e3,b=n[i*2+1]/1e3,d=Math.hypot((b-mLng)*kx,a-mLat);
+if(d<=rad*1.7&&d>=rad*.12){la.push(a);ln.push(b)}}}
+const dLa=Math.max(...la)-Math.min(...la),dLn=(Math.max(...ln)-Math.min(...ln))*kx;
+const ux=(W-PX*2)*.9/Math.max(dLn,1e-3),uy=(H-PY-PB)*.9/Math.max(dLa,1e-3),mm=Math.min(ux,uy);
+const sx=Math.min(ux,mm*2.2)/kx,sy=Math.min(uy,mm*2.2);
+const cL=(Math.max(...ln)+Math.min(...ln))/2,cA=(Math.max(...la)+Math.min(...la))/2;
+const ns=city.id==='bali'?-1:1; // 발리는 남위라 북쪽이 위로 오게 뒤집어요
+const pr=(a,b)=>[W/2+(b-cL)*sx,H/2+(cA-a)*sy*ns+8];
+const cx0=W/2,cy0=(H-PB+8)/2;
+const pts=sp.map((s,i)=>{const p=pr(raw[i][0],raw[i][1]);
+if(i===0||far[i-1]){const dx=p[0]-cx0,dy=p[1]-cy0,dd=Math.hypot(dx,dy)||1,a=(i?0.4:0.47)*(H-PB);
+if(dd>a){p[0]=cx0+dx/dd*a;p[1]=cy0+dy/dd*a}}
+return{x:Math.min(W-17,Math.max(17,p[0])),y:Math.min(H-PB,Math.max(19,p[1]))}});
+for(let k=0;k<70;k++){
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+let dx=pts[j].x-pts[i].x,dy=pts[j].y-pts[i].y,d=Math.hypot(dx,dy);
+if(d<.6){dx=1+(j-i)*.7;dy=1+(i+j)*.5;d=Math.hypot(dx,dy)}
+if(d>=MIN)continue;
+const f=(MIN-d)/2/d;
+pts[i].x-=dx*f;pts[i].y-=dy*f;pts[j].x+=dx*f;pts[j].y+=dy*f;
+}
+for(const p of pts){p.x=Math.min(W-17,Math.max(17,p.x));p.y=Math.min(H-PB,Math.max(19,p.y))}
+}
+let gr='',rd='';
+for(let i=24;i<W;i+=32)gr+=`M${i} 0V${H}`;
+for(let j=24;j<H;j+=32)gr+=`M0 ${j}H${W}`;
+let hsh=0;for(const ch of city.id)hsh=(hsh*31+ch.charCodeAt(0))%997;
+for(let i=0;i<3;i++){const o=30+(hsh>>(i*2))%5*26,y=20+i*56+hsh%17;rd+=`M-10 ${y}Q${o} ${y-24+hsh%23} 160 ${y+6}T${W+10} ${y-12+hsh%11}`}
+const boxes=[{x:286,y:1,w:31,h:21},{x:8,y:H-21,w:W-16,h:19}],free=r=>r.x>=3&&r.y>=3&&r.x+r.w<=W-3&&r.y+r.h<=H-22&&!boxes.some(o=>r.x<o.x+o.w&&o.x<r.x+r.w&&r.y<o.y+o.h&&o.y<r.y+r.h);
+let legsSvg='',badges='',legs=[];
+for(let i=0;i+1<sp.length;i++){
+const a=pts[i],b=pts[i+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,u=[dx/d,dy/d];
+const p0=[a.x+u[0]*10,a.y+u[1]*10],p1=[b.x-u[0]*10.5,b.y-u[1]*10.5];
+const far=i===0||Math.hypot((sp[i+1][2]-sp[i][2])*kx,sp[i+1][1]-sp[i][1])>180;
+legs.push({p0,p1,u,far,dx,dy,a});
+legsSvg+=`<path class="rm-l${far?' rm-h':''}" d="M${r1(p0[0])} ${r1(p0[1])}L${r1(p1[0])} ${r1(p1[1])}"/>`;
+const bx=p1[0]-u[0]*6.6,by=p1[1]-u[1]*6.6;
+legsSvg+=`<polygon class="rm-a" points="${r1(p1[0])},${r1(p1[1])} ${r1(bx-u[1]*3.2)},${r1(by+u[0]*3.2)} ${r1(bx+u[1]*3.2)},${r1(by-u[0]*3.2)}"/>`;
+}
+for(const p of pts)boxes.push({x:p.x-11,y:p.y-11,w:22,h:22});
+legs.forEach((g,i)=>{
+if(!sp[i][3])return;
+const t=rmF(sp[i][3]),w=rmW(t)+7,bh=13.4;
+const mx=g.p0[0]+(g.p1[0]-g.p0[0])*.5,my=g.p0[1]+(g.p1[1]-g.p0[1])*.5;
+let slot=null;
+for(const k of [0,.14,-.14,.28,-.28]){
+for(const o of [0,13,-13,26]){
+const x=mx+(g.p1[0]-g.p0[0])*k-g.u[1]*o,y=my+(g.p1[1]-g.p0[1])*k+g.u[0]*o,r={x:x-w/2,y:y-bh/2,w,h:bh};
+if(free(r)){slot={r,x,y};break}
+}
+if(slot)break;
+}
+if(!slot){let best=null;
+for(let gy=6;gy<=H-30;gy+=6)for(let gx=4;gx<=W-4-w;gx+=6){const r={x:gx,y:gy,w,h:bh};
+if(!free(r))continue;
+const d=Math.hypot(gx+w/2-mx,gy+bh/2-my);
+if(d<48&&(!best||d<best.d))best={r,d}}
+if(best)slot={r:best.r,x:best.r.x+w/2,y:best.r.y+bh/2}}
+if(!slot)return;
+boxes.push(slot.r);
+badges+=`<rect class="rm-b" x="${r1(slot.r.x)}" y="${r1(slot.r.y)}" width="${r1(w)}" height="${bh}" rx="6.7"/><text class="rm-i" x="${r1(slot.x)}" y="${r1(slot.y+3.1)}">${escapeText(t)}</text>`;
+});
+for(const g of legs)for(let k=.1;k<.96;k+=.08)boxes.push({x:g.a.x+g.dx*k-4,y:g.a.y+g.dy*k-4,w:8,h:8});
+const POS=[[12,4,'start'],[-12,4,'end'],[0,-13,'middle'],[0,19,'middle'],[11,-11,'start'],[-11,-11,'end']];
+let marks='',labels='';
+sp.forEach((s,i)=>{
+const p=pts[i],air=i===0;
+marks+=air?`<circle class="rm-x" cx="${r1(p.x)}" cy="${r1(p.y)}" r="9.5"/><text class="rm-e" x="${r1(p.x)}" y="${r1(p.y)}" dy="0.36em">✈</text>`
+:`<circle class="rm-d" cx="${r1(p.x)}" cy="${r1(p.y)}" r="9"/><text class="rm-n" x="${r1(p.x)}" y="${r1(p.y)}" dy="0.36em">${i}</text>`;
+let t=(air?'✈ ':'')+s[0].replace(/\(.*?\)/g,'').trim();
+if(t.replace(/\s/g,'').length>10)t=t.split(/[\s·]+/)[0].slice(0,9);
+const put=tx=>{
+const w=rmW(tx);
+for(const f of [1,1.55,2.1,2.8])for(const [dx,dy,an] of POS){
+const x=an==='start'?p.x+dx*f:an==='end'?p.x+dx*f-w:p.x+dx*f-w/2,r={x,y:p.y+dy*f-9.5,w,h:11.5};
+if(!free(r))continue;
+boxes.push(r);
+return `<text class="${air?'rm-u':'rm-t'}" x="${r1(an==='start'?x:an==='end'?x+w:x+w/2)}" y="${r1(r.y+9)}" text-anchor="${an}">${escapeText(tx)}</text>`;
+}
+let best=null;
+for(let gy=4;gy<=H-PB-10;gy+=7)for(let gx=4;gx+w<=W-4;gx+=7){
+const r={x:gx,y:gy,w,h:11.5};
+if(!free(r))continue;
+const d=Math.hypot(gx+w/2-p.x,gy+6-p.y);
+if(!best||d<best.d)best={r,d};
+}
+if(!best)return'';
+boxes.push(best.r);
+return `<text class="${air?'rm-u':'rm-t'}" x="${r1(best.r.x)}" y="${r1(best.r.y+9)}">${escapeText(tx)}</text>`;
+};
+labels+=put(t)||put(t.split(/[\s·]+/)[0].slice(0,7));
+});
+const seq=[];
+sp.forEach((s,i)=>{
+seq.push(`<span class="rm-nd${i?'':' air'}"><i>${i||'✈'}</i>${escapeText(s[0])}</span>`);
+if(sp[i+1])seq.push(`<span class="rm-le">${RM_M[s[4]]||''} <b>${rmF(s[3])}</b></span>`);
+});
+return `<div class="routemap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeText(city.name)} 추천 루트 지도"><defs><clipPath id="rmcp"><rect x="1" y="1" width="318" height="200" rx="14"/></clipPath></defs><rect class="rm-bg" x=".5" y=".5" width="319" height="201" rx="14"/><g clip-path="url(#rmcp)"><path class="rm-g" d="${gr}"/><path class="rm-k" d="M-20 ${H-70}Q70 ${H-110} 150 ${H-60}M-20 ${H-40}Q90 ${H-86} 180 ${H-30}"/><path class="rm-o" d="${rd}"/>${rmT(city,pr)}${legsSvg}</g>${marks}${badges}${labels}<text class="rm-s" x="304" y="18" text-anchor="end">N↑</text><text class="rm-s" x="12" y="${H-11}">개략 도식 · 점선은 공항·장거리 구간</text></svg><div class="rm-gd">${seq.join('')}</div></div>`;
+}
+function renderDetail(city) {
+const { flight, budget } = city;
+const axes = meta.axes.map(({ key, label }) => `
+<li class="axis">
+<b>${label}</b>
+${bar(city.scores[key], scoreTone(city.scores[key]))}
+<b>${point(city.scores[key])}</b>
+<p>${city.score_notes[key]}</p>
+</li>`);
+byId('detail-sheet').innerHTML = `
+<div class="sheet" tabindex="-1">
+<div class="sheet-head">
+<h2 id="detail-title">${city.name}</h2>
+<span class="tag">${city.region}</span>
+<button type="button" id="detail-close" aria-label="상세 닫기">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
+</button>
+</div>
+<div class="sheet-body">
+<p>${city.one_liner}</p>
+${block('1인 총경비', `
+<div class="price-pair">
+<div class="saver"><span>가성비형</span>${money(budget.saver)}</div>
+<div><span>표준형</span>${money(budget.standard)}</div>
+</div>
+<p class="meta">${meta.fx_note}</p>
+<p class="meta">${meta.trip_basis}</p>
+${HubPlus.costHTML(city)}`)}
+${block('비행', `
+<div class="flight">
+<span>${flight.time} · <span class="tag${flight.direct ? '' : ' transfer'}">${directText(city)}</span> · ${flight.leave}</span>
+</div>
+<p class="meta">${flight.route}</p>
+${HubPlus.fridayHTML(city)}`)}
+${block('월별 건기/우기', HubPlus.seasonHTML(city))}
+${block('추천 루트 지도', routeMapHTML(city))}
+${block('테마 적합도와 근거', `<ul>${axes.join('')}</ul>`)}
+${block('여행지', listItems(city.sights.map((sight) => `<b>${sight.name}</b> ${sight.note}`)))}
+${block('먹거리', `<p>${city.foods.join(', ')}</p>`)}
+${block('놀거리', listItems(city.activities))}
+${block('장점', listItems(city.pros))}
+${block('주의', listItems(city.cons))}
+${HubPlus.bookingHTML(city)}
+${block('한 줄 메모', memoField(city.id, 'id="memo-input"', 'id="memo-save-btn"'))}
+</div>
+<div class="actions">
+${favButton(city)}
+${compareButton(city)}
+</div>
+</div>`;
+}
+let lastFocus = null;
+function setSheetOpen(isOpen) {
+byId('detail-sheet').hidden = !isOpen;
+document.documentElement.classList.toggle('locked', isOpen);
+all('.top, main, .dock').forEach((element) => {
+element.inert = isOpen;
+});
+}
+function openDetail(id) {
+lastFocus = document.activeElement;
+state.detailId = id;
+const openedCity = findCity(id);
+renderDetail(openedCity);
+HubPlus.trackDetail(openedCity);
+setSheetOpen(true);
+syncButtons();
+byId('detail-sheet').firstElementChild.focus({ preventScroll: true });
+}
+function closeDetail() {
+if (!state.detailId) return;
+state.detailId = null;
+setSheetOpen(false);
+if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+}
+// 선택 표시를 화면 전체에 맞춤
+function syncChips() {
+const isOn = {
+style: (key) => state.styles.includes(key),
+budget: (key) => state.budget === key,
+leave: (key) => state.leave === key,
+region: (key) => state.region === key
+};
+Object.keys(isOn).forEach((kind) => {
+all(`.${kind}-chip`).forEach((button) => {
+button.setAttribute('aria-pressed', isOn[kind](button.dataset[kind]));
+});
+});
+}
+function syncButtons() {
+all('.fav-btn').forEach((button) => {
+button.setAttribute('aria-pressed', isFav(button.dataset.favId));
+});
+all('.compare-btn').forEach((button) => {
+const picked = state.compare.includes(button.dataset.compareId);
+button.setAttribute('aria-pressed', picked);
+button.textContent = picked ? '비교 담김' : '비교 담기';
+});
+all('.city-card, .rank-card').forEach((card) => {
+card.classList.toggle('picked', state.compare.includes(card.dataset.cityId));
+});
+byId('compare-bar').hidden = !state.compare.length || state.view === 'compare';
+byId('compare-count').textContent = `${state.compare.length}곳 선택됨`;
+byId('compare-names').textContent = state.compare.map((id) => findCity(id).name).join(', ');
+}
+function renderHome() {
+renderRank();
+renderCityList();
+syncChips();
+syncButtons();
+}
+function showView(name) {
+state.view = name;
+['home', 'compare', 'saved'].forEach((view) => {
+byId(`view-${view}`).hidden = view !== name;
+byId(`tab-${view}`).setAttribute('aria-current', view === name ? 'page' : 'false');
+});
+syncButtons();
+window.scrollTo(0, 0);
+}
+let toastTimer = 0;
+function showToast(message) {
+byId('toast').textContent = message;
+byId('toast').hidden = false;
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => {
+byId('toast').hidden = true;
+}, 2400);
+}
+// 사용자 조작
+function toggleStyle(key) {
+state.styles = state.styles.includes(key)
+? state.styles.filter((item) => item !== key)
+: [...state.styles, key];
+store.set('style_prefs', JSON.stringify(state.styles));
+renderHome();
+}
+function choose(kind, key) {
+state[kind] = key;
+if (kind !== 'region') store.set(`${kind}_pref`, key);
+renderHome();
+}
+function toggleFav(id) {
+const { name } = findCity(id);
+if (isFav(id)) {
+store.remove('fav_' + id);
+showToast(`${name} 관심을 해제했어요`);
+} else {
+store.set('fav_' + id, '1');
+showToast(`${name} 관심 도시에 저장했어요`);
+}
+renderSaved();
+syncButtons();
+}
+function setCompare(list) {
+state.compare = list;
+store.set('compare_ids', JSON.stringify(list));
+renderCompare();
+renderSaved();
+syncButtons();
+}
+function toggleCompare(id) {
+const { name } = findCity(id);
+if (state.compare.includes(id)) {
+setCompare(state.compare.filter((item) => item !== id));
+showToast(`${name} 비교에서 뺐어요`);
+return;
+}
+const isFull = state.compare.length >= MAX_COMPARE;
+const oldest = findCity(state.compare[0]);
+setCompare([...(isFull ? state.compare.slice(1) : state.compare), id]);
+showToast(isFull
+? `비교는 3곳까지라 ${oldest.name} 대신 ${name} 담았어요`
+: `${name} 비교에 담았어요`);
+}
+function saveMemo(id, text) {
+const memo = text.trim().slice(0, MEMO_LENGTH);
+if (memo) store.set('memo_' + id, memo);
+else store.remove('memo_' + id);
+all(`[data-memo-text="${id}"]`).forEach((element) => {
+element.textContent = memo || '메모 없음';
+});
+all(`[data-memo-id="${id}"]`).forEach((input) => {
+input.value = memo;
+});
+}
+function runRecommend() {
+state.ranked = true;
+renderHome();
+byId('rank-title').focus({ preventScroll: true });
+byId('rank-list').scrollIntoView({ block: 'start' });
+}
+function closeRank() {
+state.ranked = false;
+renderHome();
+byId('wizard').scrollIntoView({ block: 'start' });
+}
+const buttonActions = {
+'recommend-btn': runRecommend,
+'rank-close': closeRank,
+'detail-close': closeDetail
+};
+const dataActions = {
+style: toggleStyle,
+budget: (key) => choose('budget', key),
+leave: (key) => choose('leave', key),
+region: (key) => choose('region', key),
+view: showView,
+favId: toggleFav,
+compareId: toggleCompare,
+detailId: openDetail
+};
+document.addEventListener('click', (event) => {
+if (event.target.id === 'detail-sheet') closeDetail();
+const button = event.target.closest('button');
+if (!button) return;
+if (buttonActions[button.id]) buttonActions[button.id]();
+Object.entries(button.dataset).forEach(([name, value]) => {
+if (dataActions[name]) dataActions[name](value);
+});
+const { saveId } = button.dataset;
+if (saveId) {
+saveMemo(saveId, button.previousElementSibling.value);
+showToast(isFav(saveId) ? '메모를 저장했어요' : '메모를 저장했어요. ★를 누르면 관심 탭에 모여요');
+}
+});
+document.addEventListener('change', (event) => {
+if (event.target.dataset.memoId) saveMemo(event.target.dataset.memoId, event.target.value);
+});
+document.addEventListener('keydown', (event) => {
+if (event.key === 'Escape') closeDetail();
+if (event.key === 'Enter' && !event.isComposing && event.target.dataset?.memoId) {
+event.target.nextElementSibling.click();
+}
+});
+const wideScreen = window.matchMedia('(min-width: 720px)');
+const syncWide = () => document.documentElement.toggleAttribute('data-wide', wideScreen.matches);
+wideScreen.addEventListener('change', syncWide);
+syncWide();
+byId('trip-basis').textContent = meta.trip_basis;
+byId('data-note').textContent = `자료 기준일 ${meta.data_date}. ${meta.cost_note} ${meta.fx_note} ${meta.direct_note}`;
+HubPlus.connect({ render: renderHome, toast: showToast });
+renderChips();
+renderHome();
+renderCompare();
+renderSaved();
+showView('home');</script>
+</body>
+</html>

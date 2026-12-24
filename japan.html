@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://hanyongsu42-ui.github.io/trip-compare-hub/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%231e2a33'/%3E%3Ccircle cx='32' cy='15' r='6' fill='%23e0a13a'/%3E%3Cpath d='M5 35 L18 15 L26 27 L31 21 L43 35 Z' fill='%23c2603f'/%3E%3Cpath d='M5 37 C13 31 19 39 27 35 S38 31 43 34 V39 Q24 45 5 39 Z' fill='%23f2c46d'/%3E%3C/svg%3E">
 <script src="affiliate-config.js"></script>
+<script src="fx-hub.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"일본 여행 경비 비교","url":"https://hanyongsu42-ui.github.io/trip-compare-hub/japan.html","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"데일리 이슈 노트","url":"https://daily-issue-note-kr.tistory.com"}}</script>
 <title>일본 여행 경비 비교 — 23개 도시 주말 3박 4일 경비·테마 추천</title>
 <style>
@@ -966,6 +967,32 @@ td .hub-fri{display:inline-block}
 .hub-row>b small{display:block;margin-left:0}
 }
 </style>
+<style id="fx-gm-css">
+/* 환율 바 · 환율 반영 참고 경비 · 구글 지도 코스 버튼 (무료 · API 키 0) */
+.fx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 12px;padding:9px 12px;border:1px solid #e6d9bc;border-radius:12px;background:#fbf6ea;font-size:12.5px;line-height:1.4;color:#5a6771}
+.fx-bar[hidden]{display:none}
+.fx-bar .fx-date{font-weight:700;color:#1e2a33;white-space:nowrap}
+.fx-bar .fx-chip{white-space:nowrap}
+.fx-bar .fx-chip b{font-weight:700;color:#1e2a33;font-variant-numeric:tabular-nums}
+.fx-bar .fx-src{font-size:11px;color:#7b8790;white-space:nowrap}
+.fx-ref{margin:8px 0 2px;padding:9px 11px;border:1px solid #e6d9bc;border-radius:10px;background:#fdf9ef;font-size:13px;line-height:1.5;color:#1e2a33}
+.fx-ref .fx-t{color:#a84f33}
+.fx-ref b{font-variant-numeric:tabular-nums}
+.fx-ref small{display:block;margin-top:3px;font-size:11.5px;line-height:1.45;color:#5a6771}
+.fx-delta{display:inline-block;margin-left:2px;padding:0 6px;border-radius:999px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;background:#eef1f4;color:#40505c;white-space:nowrap}
+.fx-delta.up{background:#fbe9df;color:#b04f2e}
+.fx-delta.down{background:#e4f0e9;color:#2f6b50}
+.fx-ref-card{margin:4px 0 0;font-size:11.5px;line-height:1.4;color:#5a6771}
+.fx-ref-card:empty{display:none}
+.fx-ref-card b{color:#1e2a33;font-variant-numeric:tabular-nums}
+.fx-ref-card .fx-delta{font-size:11px}
+.gm-wrap{max-width:100%;margin:10px 0 4px}
+.gm-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:100%;box-sizing:border-box;margin:0;padding:11px 12px;border-radius:12px;background:#1e7a4b;color:#fff !important;font-size:14px;font-weight:700;line-height:1.3;text-align:center;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.14);word-break:keep-all}
+.gm-btn:hover,.gm-btn:focus-visible{background:#17603a}
+.gm-btn:active{transform:translateY(1px)}
+.gm-note{margin:5px 0 0;font-size:11.5px;line-height:1.4;color:#5a6771}
+@media (max-width:420px){.fx-bar{gap:2px 10px;padding:8px 10px;font-size:12px}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -991,6 +1018,7 @@ td .hub-fri{display:inline-block}
 </header>
 
 <main>
+	<div class="fx-bar" id="fx-bar" role="status" aria-live="polite" hidden></div>
 	<div id="view-home">
 		<p class="notice">예상 경비는 2027년 1월 비수기 기준 참고용 추정치입니다(항공·환율·시기에 따라 변동). 실제 예매 전 최신 요금을 확인하세요.</p>
 		<p class="meta" id="trip-basis"></p>
@@ -1617,6 +1645,103 @@ const HubPlus = (() => {
   };
 })();
 </script>
+<script>
+/* 환율 참고 경비(무료 환율 자동 갱신) · 구글 지도 멀티스탑 코스 버튼 */
+const escAttr = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const fxMan = (v) => (Math.round(v * 10) / 10).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+const fxDeltaClass = (d) => (d > 0.0005 ? 'up' : d < -0.0005 ? 'down' : 'flat');
+
+/* 구글 지도 멀티스탑 딥링크: API 키 0 · 카드 0 — 공식 Google Maps Directions URL */
+const GmapsCourse = {
+  MAX_WAYPOINTS: 9,
+  point(name, latRaw, lngRaw, cityName) {
+    const lat = Number(latRaw) / 1000;
+    const lng = Number(lngRaw) / 1000;
+    if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && (lat !== 0 || lng !== 0)) {
+      return lat.toFixed(3) + ',' + lng.toFixed(3);
+    }
+    // 좌표가 없으면 스팟 이름 + 도시명 검색어로 안전하게 폴백
+    return (String(name || '').trim() + ', ' + String(cityName || '').trim()).replace(/^, |, $/g, '');
+  },
+  url(origin, waypoints, destination, mode) {
+    if (!origin || !destination) return '';
+    const mids = waypoints.filter(Boolean).slice(0, this.MAX_WAYPOINTS);
+    const parts = ['api=1', 'origin=' + encodeURIComponent(origin), 'destination=' + encodeURIComponent(destination)];
+    if (mids.length) parts.push('waypoints=' + mids.map(encodeURIComponent).join('%7C'));
+    parts.push('travelmode=' + encodeURIComponent(mode || 'transit'), 'hl=ko');
+    return 'https://www.google.com/maps/dir/?' + parts.join('&');
+  },
+  // route: [[이름, 위도*1000, 경도*1000, ...], ...] — 첫 점은 공항, 마지막 점이 도착지
+  buttonHTML(route, cityName, mode) {
+    const sp = route || [];
+    if (sp.length < 2) return '';
+    const pts = sp.map((s) => this.point(s[0], s[1], s[2], cityName));
+    const mids = pts.slice(1, -1).slice(0, this.MAX_WAYPOINTS);
+    const url = this.url(pts[0], mids, pts[pts.length - 1], mode || 'transit');
+    if (!url) return '';
+    const stops = mids.length + 2;
+    return `<div class="gm-wrap"><a class="gm-btn" id="gm-route-btn" data-gmaps="route" href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer" aria-label="${escAttr(cityName)} 추천 코스 ${stops}곳을 구글 지도로 열기">🗺️ 구글 지도로 코스 열기</a><p class="gm-note">구글 지도에서 공항 → 경유지 → 도착지 순서대로 ${mode === 'driving' ? '자동차' : '대중교통'} 길찾기가 열려요 · 새 탭 · 무료</p></div>`;
+  }
+};
+
+const JP_FX = {
+  // 원고 도시별 기준 환율(budget.fx: 100엔≈828원, 2026-12-23 조회) — 없으면 828원
+  SHARE: 0.30, // 항목별 현지비 구성이 없어 현지비 비중 30% 가정(항공·숙소 제외)
+  base100(city) {
+    const m = /^100엔≈(\d+(?:\.\d+)?)원$/.exec((city.budget && city.budget.fx) || '');
+    return m ? Number(m[1]) : 828;
+  },
+  info(city) {
+    if (!window.FxHub) return null;
+    const now = FxHub.krwPer('JPY');
+    if (!now) return null;
+    const base100 = this.base100(city);
+    const now100 = now * 100;
+    const fxChange = now100 / base100 - 1;
+    const delta = fxChange * this.SHARE;
+    return { base100, now100, fxChange, delta, share: this.SHARE,
+      saver: city.budget.saver * (1 + delta), standard: city.budget.standard * (1 + delta) };
+  },
+  bar() {
+    if (!window.FxHub) return '';
+    const st = FxHub.state();
+    const items = [['100엔', 'JPY', 100], ['1달러', 'USD', 1], ['1위안', 'CNY', 1]];
+    const chips = items.map(([label, code, per]) => {
+      const v = FxHub.krwPer(code);
+      return v ? `<span class="fx-chip">${label} ≈ <b>${FxHub.fmtKrw(v * per)}원</b></span>` : '';
+    }).join('');
+    if (!chips) return '';
+    return `<span class="fx-date">환율 기준 ${escAttr(st.date)}</span>${chips}<span class="fx-src">${st.source === 'live' ? '방금 조회' : '자동 갱신'} · open.er-api.com</span>`;
+  },
+  cardHTML(city) {
+    const i = this.info(city);
+    if (!i) return '';
+    return `환율 반영 시 가성비 <b>${fxMan(i.saver)}만</b> · 표준 <b>${fxMan(i.standard)}만</b> <span class="fx-delta ${fxDeltaClass(i.delta)}">${FxHub.pct(i.delta)}</span>`;
+  },
+  detailHTML(city) {
+    const i = this.info(city);
+    if (!i) return '';
+    const now100 = (Math.round(i.now100 * 10) / 10).toFixed(1);
+    return `<div class="fx-ref"><b class="fx-t">환율 반영 참고 경비</b> 가성비 <b>${fxMan(i.saver)}만 원</b> · 표준 <b>${fxMan(i.standard)}만 원</b> <span class="fx-delta ${fxDeltaClass(i.delta)}">${FxHub.pct(i.delta)}</span><small>원고 기준 총액(${city.budget.saver}만/${city.budget.standard}만)은 그대로 · 100엔 ${i.base100}→${now100}원(${FxHub.pct(i.fxChange)}) · 현지비 ${Math.round(i.share * 100)}%(가정)만 환율 연동(항공·숙소 제외)</small></div>`;
+  },
+  paint() {
+    const bar = document.getElementById('fx-bar');
+    if (bar) { const html = this.bar(); bar.innerHTML = html; bar.hidden = !html; }
+    document.querySelectorAll('[data-fx-card]').forEach((el) => {
+      const city = findCity(el.dataset.fxCard);
+      if (city) el.innerHTML = this.cardHTML(city);
+    });
+    document.querySelectorAll('[data-fx-detail]').forEach((el) => {
+      const city = findCity(el.dataset.fxDetail);
+      if (city) el.innerHTML = this.detailHTML(city);
+    });
+  }
+};
+
+function jpGmapsHTML(city) { return GmapsCourse.buttonHTML(city.route, city.name, 'transit'); }
+
+if (window.FxHub) FxHub.onUpdate(() => JP_FX.paint());
+</script>
 <script>const { meta, cities } = JAPAN_CITIES;
 const MAX_COMPARE = 3;
 const MEMO_LENGTH = 200;
@@ -1770,6 +1895,7 @@ return `
 ${cardHead(city, rankBadge, match)}
 <p class="one-liner">${city.one_liner}</p>
 ${costLine(city)}
+<div class="fx-ref-card" data-fx-card="${city.id}">${JP_FX.cardHTML(city)}</div>
 ${flightLine(city)}
 ${HubPlus.tagsHTML(city)}
 ${rank ? '' : miniBars(city)}
@@ -1907,6 +2033,7 @@ byId('saved-list').innerHTML = saved.map((city) => `
 <article class="card" data-city-id="${city.id}">
 ${cardHead(city)}
 ${costLine(city)}
+<div class="fx-ref-card" data-fx-card="${city.id}">${JP_FX.cardHTML(city)}</div>
 ${flightLine(city)}
 <p class="memo-text" data-memo-text="${city.id}">${escapeText(memoOf(city.id)) || '메모 없음'}</p>
 <details class="memo-edit">
@@ -2096,6 +2223,7 @@ ${block('1인 총경비', `
 </div>
 <p class="meta">${budget.fx}, ${budget.basis}</p>
 <p class="meta">${meta.trip_basis}</p>
+<div data-fx-detail="${city.id}">${JP_FX.detailHTML(city)}</div>
 ${HubPlus.costHTML(city)}`)}
 ${block('비행', `
 <div class="flight">
@@ -2103,7 +2231,7 @@ ${block('비행', `
 </div>
 <p class="meta">${flight.route}</p>
 ${HubPlus.fridayHTML(city)}`)}
-${block('추천 루트 지도', routeMapHTML(city))}
+${block('추천 루트 지도', routeMapHTML(city) + jpGmapsHTML(city))}
 ${block('테마 적합도와 근거', `<ul>${axes.join('')}</ul>`)}
 ${block('근교 1일 연계', `${nearbyBadge(city)}<p class="meta">${nearby.note}</p>`)}
 ${block('여행지', listItems(city.sights.map((sight) => `<b>${sight.name}</b> ${sight.note}`)))}

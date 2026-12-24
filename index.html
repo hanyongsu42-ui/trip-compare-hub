@@ -116,12 +116,11 @@ main { max-width: 1040px; margin: 0 auto; padding: 14px 16px 40px; }
 footer { max-width: 1040px; margin: 0 auto; padding: 0 16px 44px; color: var(--sub); font-size: 12.5px; }
 footer .links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 8px; }
 footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
-[data-wide] .countries { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+[data-wide] .countries { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
 @media (min-width: 720px) {
-  .countries { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .countries { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
   .country { padding: 22px 22px 20px; }
 }
-@media (min-width: 720px) and (max-width: 959px) { .country:last-child { grid-column: 1 / -1; } }
 @media (min-width: 960px) {
   .country { padding: 20px 16px 18px; }
   .stats { gap: 6px; }
@@ -143,7 +142,7 @@ footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
     </svg>
     <div>
       <h1>여행 경비 비교 허브</h1>
-      <p>중국 28개 도시 · 일본 23개 도시 · 동남아·대만·괌·사이판 25개 도시 주말여행 경비 한눈에</p>
+      <p>중국 28 · 일본 23 · 동남아 25 · 국내 30 = 106개 도시 여행 경비 한눈에</p>
     </div>
   </div>
   <nav class="nav" aria-label="사이트 이동">
@@ -151,6 +150,7 @@ footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
     <a href="china.html">중국 28개 도시</a>
     <a href="japan.html">일본 23개 도시</a>
     <a href="sea.html">동남아·대만·괌·사이판 25개 도시</a>
+    <a href="korea.html">국내 30개 도시</a>
     <a href="https://daily-issue-note-kr.tistory.com/category/%EC%A4%91%EA%B5%AD%20%EC%97%AC%ED%96%89" target="_blank" rel="noopener" data-hub-event="blog_click" data-country="china" data-city="" data-placement="nav">중국 여행 글</a>
     <a href="https://daily-issue-note-kr.tistory.com/category/%EC%9D%BC%EB%B3%B8%20%EC%97%AC%ED%96%89" target="_blank" rel="noopener" data-hub-event="blog_click" data-country="japan" data-city="" data-placement="nav">일본 여행 글</a>
   </nav>
@@ -163,7 +163,7 @@ footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
 </header>
 
 <main>
-  <p class="lead">여행 스타일과 예산을 고르면 <b>51개 도시</b>를 내 조건에 맞는 순위로 보여 드려요. 도시를 누르면 추천 루트 지도·먹거리·비행 시간까지 한 번에 볼 수 있어요. 예상 경비는 참고용 추정치입니다. <b>동남아·대만·괌·사이판 25개 도시</b>가 더해져 이제 모두 76개 도시를 비교할 수 있어요.</p>
+  <p class="lead">여행 스타일과 예산을 고르면 중국 28 · 일본 23 · 동남아 25 · 국내 30 = <b>106개 도시</b>를 내 조건에 맞는 순위로 보여 드려요. 도시를 누르면 추천 루트 지도·먹거리·이동 시간까지 한 번에 볼 수 있어요. 예상 경비는 참고용 추정치입니다. 이번에 <b>국내 인기 여행지 30개 도시</b>가 새로 더해졌어요.</p>
 
   <div class="countries">
     <section class="country" aria-labelledby="c-china">
@@ -234,6 +234,29 @@ footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
       </div>
       <div class="cta-row">
         <a class="btn" href="sea.html" aria-label="동남아·대만·괌·사이판 25개 도시 비교하기">25개 도시 비교하기 →</a>
+      </div>
+    </section>
+
+    <section class="country" aria-labelledby="c-korea">
+      <div class="country-head">
+        <h2 id="c-korea">국내 인기 여행지 30개 도시</h2>
+        <span class="badge">1박 2일 · 2박 3일</span>
+      </div>
+      <p class="basis">서울 출발 · 주말 · 1인 기준 · 아래 숫자는 1박 2일 추정치</p>
+      <div class="stats">
+        <div><b>19~33</b>가성비형 (만 원)</div>
+        <div><b>34~60</b>표준형 (만 원)</div>
+        <div><b>14</b>KTX 도시</div>
+      </div>
+      <div class="top-list" aria-label="가성비 상위 도시">
+        <span>수원<b>19</b></span>
+        <span>춘천<b>19</b></span>
+        <span>인천<b>19</b></span>
+        <span>파주<b>20</b></span>
+        <span>서울<b>20</b></span>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="korea.html" aria-label="국내 인기 여행지 30개 도시 비교하기">국내 30개 도시 비교하기 →</a>
       </div>
     </section>
   </div>

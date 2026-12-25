@@ -120,6 +120,7 @@ footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
 @media (min-width: 720px) {
   .countries { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
   .country { padding: 22px 22px 20px; }
+  .country:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (min-width: 960px) {
   .country { padding: 20px 16px 18px; }
@@ -142,7 +143,7 @@ footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
     </svg>
     <div>
       <h1>여행 경비 비교 허브</h1>
-      <p>중국 28 · 일본 23 · 동남아 25 · 국내 30 = 106개 도시 여행 경비 한눈에</p>
+      <p>중국 28 · 일본 23 · 동남아 25 · 국내 30 · 유럽 20 = 126개 도시·코스 여행 경비 한눈에</p>
     </div>
   </div>
   <nav class="nav" aria-label="사이트 이동">
@@ -151,6 +152,7 @@ footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
     <a href="japan.html">일본 23개 도시</a>
     <a href="sea.html">동남아·대만·괌·사이판 25개 도시</a>
     <a href="korea.html">국내 30개 도시</a>
+    <a href="europe.html">유럽 20개 코스</a>
     <a href="https://daily-issue-note-kr.tistory.com/category/%EC%A4%91%EA%B5%AD%20%EC%97%AC%ED%96%89" target="_blank" rel="noopener" data-hub-event="blog_click" data-country="china" data-city="" data-placement="nav">중국 여행 글</a>
     <a href="https://daily-issue-note-kr.tistory.com/category/%EC%9D%BC%EB%B3%B8%20%EC%97%AC%ED%96%89" target="_blank" rel="noopener" data-hub-event="blog_click" data-country="japan" data-city="" data-placement="nav">일본 여행 글</a>
   </nav>
@@ -163,7 +165,7 @@ footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
 </header>
 
 <main>
-  <p class="lead">여행 스타일과 예산을 고르면 중국 28 · 일본 23 · 동남아 25 · 국내 30 = <b>106개 도시</b>를 내 조건에 맞는 순위로 보여 드려요. 도시를 누르면 추천 루트 지도·먹거리·이동 시간까지 한 번에 볼 수 있어요. 예상 경비는 참고용 추정치입니다. 이번에 <b>국내 인기 여행지 30개 도시</b>가 새로 더해졌어요.</p>
+  <p class="lead">여행 스타일과 예산을 고르면 중국 28 · 일본 23 · 동남아 25 · 국내 30 · 유럽 20 = <b>126개 도시·코스</b>를 내 조건에 맞는 순위로 보여 드려요. 도시를 누르면 추천 루트 지도·먹거리·이동 시간까지 한 번에 볼 수 있어요. 예상 경비는 참고용 추정치입니다. 이번에 <b>유럽 인기 여행지 20개 코스</b>가 새로 더해졌어요.</p>
 
   <div class="countries">
     <section class="country" aria-labelledby="c-china">
@@ -257,6 +259,28 @@ footer a { color: var(--slate); font-weight: 600; text-underline-offset: 2px; }
       </div>
       <div class="cta-row">
         <a class="btn" href="korea.html" aria-label="국내 인기 여행지 30개 도시 비교하기">국내 30개 도시 비교하기 →</a>
+      </div>
+    </section>
+
+    <section class="country" aria-labelledby="c-europe">
+      <div class="country-head">
+        <h2 id="c-europe">유럽 인기 여행지 20개 코스</h2>
+        <span class="badge">20개 코스</span>
+      </div>
+      <p class="basis">인천 출발 · 3박 4일 · 4박 5일 · 5박 6일 · 1인 기준 · 아래 코스별 숫자는 3박 4일 가성비형 추정치(만 원)</p>
+      <div class="stats">
+        <div><b>13</b>직항 코스</div>
+        <div><b>7</b>1회 경유 (기차&nbsp;연계&nbsp;3)</div>
+        <div><b>9</b>소도시 묶음</div>
+      </div>
+      <div class="top-list" aria-label="가성비 상위 코스">
+        <span>이스탄불<b>115</b></span>
+        <span>아테네·산토리니<b>149</b></span>
+        <span>프라하<b>153</b></span>
+        <span>비엔나·부다페스트<b>165</b></span>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="europe.html" aria-label="유럽 인기 여행지 20개 코스 비교하기">유럽 20개 코스 비교하기 →</a>
       </div>
     </section>
   </div>

@@ -18,6 +18,11 @@ GitHub Pages로 배포되며, 원본은 스토어 미니앱(`work/mini-apps/chin
 | `index.html` | 허브 랜딩(국가 카드 2개, 최근 중국 여행기 13편, 안내·푸터) |
 | `china.html` | 중국 28개 도시 앱 + 허브 확장(상단 내비, 상세 하단 `여행기 · 예약` 블록) |
 | `japan.html` | 일본 23개 도시 앱 + 허브 확장 |
+| `sea.html` | 동남아·대만·괌·사이판 25개 도시 앱 + 허브 확장 |
+| `korea.html` | 국내 30개 도시 앱 + 허브 확장 |
+| `gmaps-step.js` | **공통 모듈**: 상세 시트의 구간별 구글 지도 길찾기(② 스텝퍼형 UI) + CSS 주입. china·japan·sea·korea가 함께 쓴다. |
+| `fx-hub.js` | 환율 자동 갱신(무료 API + `fx-rates.json` 스냅샷 폴백) |
+| `fx-rates.json` | 환율 스냅샷(매일 07:00 KST GitHub Actions가 갱신) |
 | `affiliate-config.js` | **운영 설정 한 곳**: 제휴 링크, 도시별 블로그 글, GA4, AdSense, `TripHub` 렌더러 |
 | `og.png` | OG/Twitter 카드 이미지 1200×630 |
 
@@ -97,6 +102,22 @@ adsense: {
   slots: { 'detail-bottom': '1111111111', 'hub-bottom': '2222222222' }
 }
 ```
+
+## 구간별 구글 지도 길찾기 (② 스텝퍼형 · `gmaps-step.js`)
+
+상세 시트의 `추천 루트 지도` 아래에 번호(`✈`, ①~) 스텝퍼가 있고, 번호를 누르면 그 구간(`출발 → 도착`, 이동수단·소요시간 배지)의 카드가 `🗺️ 구글 지도로 길찾기`(구간 1개: `origin`/`destination`, `waypoints` 없음) + `📍 도착지 보기`(`/maps/search`) 버튼으로 바뀝니다. 고른 구간은 위 SVG 지도에서도 진하게 표시됩니다(`.routemap.is-leg` · 국내는 `svg.course-map.is-leg`).
+
+**지역별 `travelmode`** (2026-12-25 구글 지도 웹 실측 기준)
+
+| 지역 | 도시 | 규칙 | 안내 문구 |
+|---|---|---|---|
+| `cn` | 중국 본토 26개 도시 | 도보(`w`)만 `walking`, 나머지(지하철·전철·버스·택시·기차 등) `driving` | 중국 본토는 구글 지도에 지하철·버스 경로가 없어 자동차 경로로 열려요. 실제 이동은 고덕지도(Amap)로 확인하세요. |
+| `intl` | 홍콩·마카오 · 일본 23 · 동남아 25개 도시 | 택시·차량(`t`) `driving`, 도보(`w`) `walking`, 나머지 `transit` | 고른 구간만 구글 지도 새 탭으로 열려요 · 무료 |
+| `kr` | 국내 30개 도시 | 전부 `transit` (1박 2일·2박 3일 탭 바꾸면 즉시 갱신, 둘째 날 이후 "숙소 → 첫 장소"는 `origin` 생략 = 현재 위치 출발) | 국내는 구글 지도에 자동차·도보 길찾기가 아직 없어 대중교통으로 열려요 · 새 탭 · 무료 |
+
+- 호출: `GmapsCourse.buttonHTML(city.route, city.name, 'cn'|'intl')` (china·japan·sea), 국내는 `krGmapsHTML(city)`가 `GmapsCourse.stepsHTML(days, { region: 'kr' })` 호출.
+- 긴 장소명 줄바꿈: `gmaps-step.js`의 `fitName()`이 실제 글자 폭을 재서 390px에서 한 글자만 떨어지는 줄이 생기지 않도록 균형 잡힌 지점에 `<wbr>`를 넣거나(자연 경계 우선) 글자를 조금 줄입니다(최소 0.85배). 스팟 7곳 도시는 `.gs-row[data-n="7"]` 칸을 넓혀 가로 스크롤 + 오른쪽 페이드(`is-scroll`).
+- 스타일은 `gmaps-step.js`가 `<style id="gmaps-step-css">`로 한 번만 넣습니다(HTML `<head>`에는 `<script src="gmaps-step.js"></script>` 한 줄만).
 
 ## 다시 배포하기
 

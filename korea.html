@@ -22,6 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%231e2a33'/%3E%3Ccircle cx='32' cy='15' r='6' fill='%23e0a13a'/%3E%3Cpath d='M5 35 L18 15 L26 27 L31 21 L43 35 Z' fill='%23c2603f'/%3E%3Cpath d='M5 37 C13 31 19 39 27 35 S38 31 43 34 V39 Q24 45 5 39 Z' fill='%23f2c46d'/%3E%3C/svg%3E">
 <script src="affiliate-config.js"></script>
 <script src="fx-hub.js"></script>
+<script src="gmaps-step.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"국내 인기 여행지 30개 도시 여행 경비 비교","url":"https://hanyongsu42-ui.github.io/trip-compare-hub/korea.html","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"데일리 이슈 노트","url":"https://daily-issue-note-kr.tistory.com"}}</script>
 <title>국내 인기 여행지 30개 도시 여행 경비 비교</title>
 <style>
@@ -2105,47 +2106,22 @@ function saveShare() {
 		showToast('공유 카드를 PNG로 저장했어요');
 	}, 'image/png');
 }
-/* 구글 지도 멀티스탑 코스 버튼 — 지금 선택된 기간(1박 2일·2박 3일) 코스의 스팟 순서로 URL을 만든다 (API 키 0 · 카드 0) */
-const KR_GMAPS = {
-  MAX_WAYPOINTS: 9,
-  point(name, latRaw, lngRaw, cityName) {
-    const lat = Number(latRaw) / 1000;
-    const lng = Number(lngRaw) / 1000;
-    if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && (lat !== 0 || lng !== 0)) {
-      return lat.toFixed(3) + ',' + lng.toFixed(3);
-    }
-    // 좌표가 없으면 스팟 이름 + 도시명 검색어로 안전하게 폴백
-    return (String(name || '').trim() + ', ' + String(cityName || '').trim()).replace(/^, |, $/g, '');
-  },
-  url(origin, waypoints, destination, mode) {
-    if (!origin || !destination) return '';
-    const mids = waypoints.filter(Boolean).slice(0, this.MAX_WAYPOINTS);
-    const parts = ['api=1', 'origin=' + encodeURIComponent(origin), 'destination=' + encodeURIComponent(destination)];
-    if (mids.length) parts.push('waypoints=' + mids.map(encodeURIComponent).join('%7C'));
-    parts.push('travelmode=' + encodeURIComponent(mode || 'transit'), 'hl=ko');
-    return 'https://www.google.com/maps/dir/?' + parts.join('&');
-  },
-  mode(city) {
-    return (city.tr && city.tr.how && city.tr.how.indexOf('car') >= 0) ? 'driving' : 'transit';
-  }
-};
-function krGmapsParts(city) {
-  const course = readCourse(city);
-  const pts = course.order.map((i) => {
-    const s = city.stops[i];
-    return KR_GMAPS.point(s[0], s[1], s[2], city.name);
-  });
-  if (pts.length < 2) return null;
-  const mids = pts.slice(1, -1).slice(0, KR_GMAPS.MAX_WAYPOINTS);
-  const url = KR_GMAPS.url(pts[0], mids, pts[pts.length - 1], KR_GMAPS.mode(city));
-  return url ? { url, stops: mids.length + 2 } : null;
-}
-function krGmapsURL(city) { const p = krGmapsParts(city); return p ? p.url : ''; }
+/* 구글 지도 구간별 길찾기 — 지금 고른 기간(1박 2일·2박 3일) 코스의 날짜별 스텝퍼 (공통 모듈 gmaps-step.js)
+   국내는 구글 지도에 자동차·도보 길찾기가 아직 없어 전 구간 transit으로 연다.
+   둘째 날 이후 첫 구간(숙소 → 첫 장소)은 숙소 좌표가 없어 origin을 빼고 현재 위치에서 출발한다. */
 function krGmapsHTML(city) {
-  const p = krGmapsParts(city);
-  if (!p) return '';
-  const modeLabel = KR_GMAPS.mode(city) === 'driving' ? '자동차' : '대중교통';
-  return `<div class="gm-wrap"><a class="gm-btn" id="gm-route-btn" data-gmaps="route" data-trip="${state.trip}" href="${p.url.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer" aria-label="${escapeText(city.name)} ${escapeText(tripNow().label)} 코스 ${p.stops}곳을 구글 지도로 열기">🗺️ 구글 지도로 코스 열기</a><p class="gm-note">${escapeText(tripNow().label)} 코스 순서대로 ${modeLabel} 길찾기 · 새 탭 · 무료</p></div>`;
+  const days = readCourse(city).days.map((visits, d) => ({
+    label: `Day ${d + 1}`,
+    stops: [
+      ...(d ? [{ mark: '숙', name: '숙소', at: '' }] : []),
+      ...visits.map(({ stop, minutes, mode, number }) => {
+        const [name, lat, lng] = city.stops[stop];
+        return { mark: number, name, at: GmapsCourse.point(name, lat, lng, city.name),
+          min: minutes, way: modeName(city, mode), mode };
+      })
+    ]
+  }));
+  return GmapsCourse.stepsHTML(days, { region: 'kr', title: `${city.name} ${tripNow().label} 코스` });
 }
 // 상세 시트
 const block = (title, body) => `<section><h3>${title}</h3>${body}</section>`;
@@ -2213,6 +2189,7 @@ function openDetail(id) {
 				${compareButton(city)}
 			</div>
 		</div>`;
+	GmapsCourse.paintMap(byId('detail-sheet').querySelector('.gs'));
 	if (window.TripHub) window.TripHub.onCityDetail(COUNTRY, city);
 	setSheetOpen(true);
 	syncButtons();
@@ -2293,6 +2270,7 @@ function setTrip(key) {
 		const isOpen = byId('detail-body').querySelector('.hub-cost').open;
 		byId('detail-body').innerHTML = detailBody(findCity(state.detailId));
 		byId('detail-body').querySelector('.hub-cost').open = isOpen;
+		GmapsCourse.paintMap(byId('detail-sheet').querySelector('.gs'));
 	}
 	renderChips();
 	renderAll();

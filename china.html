@@ -22,6 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%231e2a33'/%3E%3Ccircle cx='32' cy='15' r='6' fill='%23e0a13a'/%3E%3Cpath d='M5 35 L18 15 L26 27 L31 21 L43 35 Z' fill='%23c2603f'/%3E%3Cpath d='M5 37 C13 31 19 39 27 35 S38 31 43 34 V39 Q24 45 5 39 Z' fill='%23f2c46d'/%3E%3C/svg%3E">
 <script src="affiliate-config.js"></script>
 <script src="fx-hub.js"></script>
+<script src="gmaps-step.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"중국 여행 경비 비교","url":"https://hanyongsu42-ui.github.io/trip-compare-hub/china.html","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"데일리 이슈 노트","url":"https://daily-issue-note-kr.tistory.com"}}</script>
 <title>중국 여행 경비 비교 — 28개 도시 주말여행 경비·테마 추천</title>
 <style>
@@ -1297,38 +1298,6 @@ const escAttr = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace
 const fxMan = (v) => (Math.round(v * 10) / 10).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
 const fxDeltaClass = (d) => (d > 0.0005 ? 'up' : d < -0.0005 ? 'down' : 'flat');
 
-/* 구글 지도 멀티스탑 딥링크: API 키 0 · 카드 0 — 공식 Google Maps Directions URL */
-const GmapsCourse = {
-  MAX_WAYPOINTS: 9,
-  point(name, latRaw, lngRaw, cityName) {
-    const lat = Number(latRaw) / 1000;
-    const lng = Number(lngRaw) / 1000;
-    if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && (lat !== 0 || lng !== 0)) {
-      return lat.toFixed(3) + ',' + lng.toFixed(3);
-    }
-    // 좌표가 없으면 스팟 이름 + 도시명 검색어로 안전하게 폴백
-    return (String(name || '').trim() + ', ' + String(cityName || '').trim()).replace(/^, |, $/g, '');
-  },
-  url(origin, waypoints, destination, mode) {
-    if (!origin || !destination) return '';
-    const mids = waypoints.filter(Boolean).slice(0, this.MAX_WAYPOINTS);
-    const parts = ['api=1', 'origin=' + encodeURIComponent(origin), 'destination=' + encodeURIComponent(destination)];
-    if (mids.length) parts.push('waypoints=' + mids.map(encodeURIComponent).join('%7C'));
-    parts.push('travelmode=' + encodeURIComponent(mode || 'transit'), 'hl=ko');
-    return 'https://www.google.com/maps/dir/?' + parts.join('&');
-  },
-  // route: [[이름, 위도*1000, 경도*1000, ...], ...] — 첫 점은 공항, 마지막 점이 도착지
-  buttonHTML(route, cityName, mode) {
-    const sp = route || [];
-    if (sp.length < 2) return '';
-    const pts = sp.map((s) => this.point(s[0], s[1], s[2], cityName));
-    const mids = pts.slice(1, -1).slice(0, this.MAX_WAYPOINTS);
-    const url = this.url(pts[0], mids, pts[pts.length - 1], mode || 'transit');
-    if (!url) return '';
-    const stops = mids.length + 2;
-    return `<div class="gm-wrap"><a class="gm-btn" id="gm-route-btn" data-gmaps="route" href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer" aria-label="${escAttr(cityName)} 추천 코스 ${stops}곳을 구글 지도로 열기">🗺️ 구글 지도로 코스 열기</a><p class="gm-note">구글 지도에서 공항 → 경유지 → 도착지 순서대로 ${mode === 'driving' ? '자동차' : '대중교통'} 길찾기가 열려요 · 새 탭 · 무료</p></div>`;
-  }
-};
 
 const CN_FX = {
   // 원고 도시별 기준 환율(budget.fx 예: "1위안≈198원")을 그대로 기준으로 사용
@@ -1398,7 +1367,11 @@ const CN_FX = {
   }
 };
 
-function cnGmapsHTML(city) { return GmapsCourse.buttonHTML(city.route, city.name, 'transit'); }
+function cnGmapsHTML(city) {
+  // 중국 본토는 구글 지도에 대중교통 경로가 없어 자동차(driving)로 연다. 홍콩·마카오는 intl 규칙.
+  const region = city.id === 'hongkong' || city.id === 'macau' ? 'intl' : 'cn';
+  return GmapsCourse.buttonHTML(city.route, city.name, region);
+}
 
 if (window.FxHub) FxHub.onUpdate(() => CN_FX.paint());
 </script>
@@ -1906,6 +1879,7 @@ ${listHTML('놀거리', city.activities)}
 ${listHTML('장점', city.pros)}
 ${listHTML('주의', city.cons)}
 ${TripHub.detailExtras('china', city)}`;
+GmapsCourse.paintMap(byId('detail-sheet').querySelector('.gs'));
 byId('memo-input').value = readMemo(id);
 byId('detail-actions').innerHTML = actionsHTML(city, false);
 syncToggles();

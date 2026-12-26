@@ -23,6 +23,7 @@
 <script src="affiliate-config.js"></script>
 <script src="fx-hub.js"></script>
 <script src="gmaps-step.js"></script>
+<script src="course-timeline.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"일본 여행 경비 비교","url":"https://hanyongsu42-ui.github.io/trip-compare-hub/japan.html","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"데일리 이슈 노트","url":"https://daily-issue-note-kr.tistory.com"}}</script>
 <title>일본 여행 경비 비교 — 23개 도시 주말 3박 4일 경비·테마 추천</title>
 <style>
@@ -885,6 +886,7 @@ thead button {
 .hub-aff{margin-top:12px;padding:12px 12px 11px;border:1px solid #efe6d4;border-radius:14px;background:#fffdf8}
 .hub-aff h4{margin:0 0 2px;font-size:14.5px;font-weight:700}
 .hub-aff-note{margin:0 0 9px;color:#4e5a61;font-size:11.5px;line-height:1.5}
+.hub-aff-meta{margin:8px 0 0;color:#5f6a71;font-size:11.5px;line-height:1.5}
 .hub-aff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .hub-aff-btn{position:relative;display:flex;flex-direction:column;gap:1px;min-height:56px;padding:9px 10px;border:1px solid #e3d7c1;border-radius:11px;background:#faf5ea;color:#1c252c;text-decoration:none;line-height:1.25}
 .hub-aff-btn:hover{border-color:#c2603f;background:#f7ead9}
@@ -2163,7 +2165,7 @@ sp.forEach((s,i)=>{
 seq.push(`<span class="rm-nd${i?'':' air'}"><i>${i||'✈'}</i>${escapeText(s[0])}</span>`);
 if(sp[i+1])seq.push(`<span class="rm-le">${RM_M[s[4]]||''} <b>${rmF(s[3])}</b></span>`);
 });
-return `<div class="routemap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeText(city.name)} 추천 루트 지도"><defs><clipPath id="rmcp"><rect x="1" y="1" width="318" height="200" rx="14"/></clipPath></defs><rect class="rm-bg" x=".5" y=".5" width="319" height="201" rx="14"/><g clip-path="url(#rmcp)"><path class="rm-g" d="${gr}"/><path class="rm-k" d="M-20 ${H-70}Q70 ${H-110} 150 ${H-60}M-20 ${H-40}Q90 ${H-86} 180 ${H-30}"/><path class="rm-o" d="${rd}"/>${rmT(city,pr)}${legsSvg}</g>${marks}${badges}${labels}<text class="rm-s" x="304" y="18" text-anchor="end">N↑</text><text class="rm-s" x="12" y="${H-11}">개략 도식 · 점선 25km+ · 코스 A 기준</text></svg><div class="rm-gd">${seq.join('')}</div></div>`;
+return `<div class="routemap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeText(city.name)} 추천 루트 지도"><defs><clipPath id="rmcp"><rect x="1" y="1" width="318" height="200" rx="14"/></clipPath></defs><rect class="rm-bg" x=".5" y=".5" width="319" height="201" rx="14"/><g clip-path="url(#rmcp)"><path class="rm-g" d="${gr}"/><path class="rm-k" d="M-20 ${H-70}Q70 ${H-110} 150 ${H-60}M-20 ${H-40}Q90 ${H-86} 180 ${H-30}"/><path class="rm-o" d="${rd}"/>${rmT(city,pr)}${legsSvg}</g>${marks}${badges}${labels}<text class="rm-s" x="304" y="18" text-anchor="end">N↑</text><text class="rm-s" x="12" y="${H-11}">개략 도식 · 점선 25km+ · 코스 A 기준</text></svg></div>`;
 }
 function renderDetail(city) {
 const { flight, budget, nearby } = city;
@@ -2200,7 +2202,7 @@ ${block('비행', `
 </div>
 <p class="meta">${flight.route}</p>
 ${HubPlus.fridayHTML(city)}`)}
-${block('추천 루트 지도', routeMapHTML(city) + jpGmapsHTML(city))}
+${block('추천 코스', routeMapHTML(city) + jpGmapsHTML(city) + CourseTimeline.html(city))}
 ${block('테마 적합도와 근거', `<ul>${axes.join('')}</ul>`)}
 ${block('근교 1일 연계', `${nearbyBadge(city)}<p class="meta">${nearby.note}</p>`)}
 ${block('여행지', listItems(city.sights.map((sight) => `<b>${sight.name}</b> ${sight.note}`)))}

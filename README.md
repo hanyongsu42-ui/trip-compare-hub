@@ -21,6 +21,7 @@ GitHub Pages로 배포되며, 원본은 스토어 미니앱(`work/mini-apps/chin
 | `sea.html` | 동남아·대만·괌·사이판 25개 도시 앱 + 허브 확장 |
 | `korea.html` | 국내 30개 도시 앱 + 허브 확장 |
 | `gmaps-step.js` | **공통 모듈**: 상세 시트의 구간별 구글 지도 길찾기(② 스텝퍼형 UI) + CSS 주입. china·japan·sea·korea가 함께 쓴다. |
+| `course-timeline.js` | **공통 모듈**: 상세 시트의 `추천 코스` 타임라인(중국·일본·동남아, korea.html의 `추천 코스`와 같은 모양) + CSS 주입. china·japan·sea가 함께 쓴다. |
 | `fx-hub.js` | 환율 자동 갱신(무료 API + `fx-rates.json` 스냅샷 폴백) |
 | `fx-rates.json` | 환율 스냅샷(매일 07:00 KST GitHub Actions가 갱신) |
 | `affiliate-config.js` | **운영 설정 한 곳**: 제휴 링크, 도시별 블로그 글, GA4, AdSense, `TripHub` 렌더러 |
@@ -37,7 +38,12 @@ GitHub Pages로 배포되며, 원본은 스토어 미니앱(`work/mini-apps/chin
    - 아직 글이 없는 도시 → `중국 여행`/`일본 여행` 카테고리로 이동(문구: "이 도시의 여행기는 아직 없어요").
    - 일본은 아직 발행 글이 없어 23개 도시 모두 카테고리로 연결됩니다.
 2. **`항공권 · 숙소 · 액티비티 확인` 카드** — 트립닷컴 / 아고다 / 마이리얼트립 / 클룩 4버튼.
-   - 제휴 승인 전: `enabled:false` → 검증된 검색 링크(마이리얼트립 `/search?q=도시명`, 클룩 `/ko/search/result/?query=도시명`) 또는 각 사이트 첫 화면(트립닷컴·아고다).
+   - 제휴 승인 전(2026-12-26~): `enabled:false` → **선택한 도시의 검색 결과 화면**으로 바로 간다. 공항·아고다 코드는 `affiliate-config.js`의 `airports` 표.
+     - 트립닷컴 → 왕복 항공권 `kr.trip.com/flights/showfarefirst?dcity=icn&acity={tc}&ddate=…&rdate=…&triptype=rt` (인천 출발)
+     - 마이리얼트립 → 왕복 항공권 `air-web.myrealtrip.com/results?trip=A.ICN.{mrt}.{ddate}/{mrt}.A.ICN.{rdate}&…&tripType=ROUND_TRIP`
+     - 아고다 → 숙소 `agoda.com/ko-kr/search?city={agoda}&checkIn={ddate}&los={nights}`
+     - 클룩 → `/ko/search/result/?query=도시명`
+   - 날짜는 **다가오는 금요일 출발** 기준 자동 계산(한국 시각). 중국 2박(금~일), 일본·동남아·유럽 3박(금~월), 국내는 그 페이지의 1박 2일·2박 3일 선택. 카드 아래 한 줄(`.hub-aff-meta`)에 인천 ↔ 공항·날짜가 표시된다. 76개 해외 도시(중국 28·일본 23·동남아 25)와 유럽 20코스는 공항 코드가 있고, 국내 30도시는 왕복 항공권 링크 없이 아고다 도시 ID만 둔다(트립닷컴은 첫 화면, 마이리얼트립은 도시 검색).
    - 제휴 승인 후: `affiliate-config.js`에 `affiliateId`와 `linkTemplate`을 넣고 `enabled:true`로 바꾸면 51개 도시 버튼이 한 번에 제휴 링크로 전환됩니다(HTML 수정 없음). 그때 카드 안내 문구도 대가성 고지로 자동 전환됩니다.
 3. **AdSense 슬롯** — `.hub-ad[data-ad-slot="detail-bottom"]`(허브는 `hub-bottom`). `adsense.enabled:false`인 동안에는 `hidden`이라 빈 박스가 보이지 않습니다.
 
@@ -103,6 +109,15 @@ adsense: {
 }
 ```
 
+## 추천 코스 타임라인 (`course-timeline.js` · 2026-12-26)
+
+중국·일본·동남아 76개 도시 상세 시트의 `추천 코스` 블록은 `루트 지도(routeMapHTML)` → `구글 지도 스텝퍼(GmapsCourse)` → `추천 코스 타임라인(CourseTimeline.html)` 순서다. korea.html 상세의 `추천 코스`(코스 지도 → 스텝퍼 → Day 타임라인)와 같은 모양이고, 데이터는 기존 `city.route`([[이름, 위도*1000, 경도*1000, 다음 구간 분, 이동수단], …])를 그대로 쓴다 — 지도·스텝퍼와 번호·이름·이동 시간이 모두 일치한다.
+
+- 첫 장소(공항)는 `✈`, 나머지는 1, 2, 3 … 번호(지도·스텝퍼와 같은 번호). 누적 시간은 `+35분`처럼 공항 도착부터 이동 시간만 더한 값.
+- 이동 줄은 `공항에서 지하철 35분` / `택시 20분`처럼 gmaps-step.js와 같은 이동수단 이름.
+- 2026-12-26 이전 지도 아래에 있던 한 줄 요약(`.rm-gd`)은 타임라인으로 대신해 뺐다.
+- 스타일은 `course-timeline.js`가 `<style id="course-timeline-css">`로 한 번만 넣는다(HTML `<head>`에는 `<script src="course-timeline.js"></script>` 한 줄만).
+
 ## 구간별 구글 지도 길찾기 (② 스텝퍼형 · `gmaps-step.js`)
 
 상세 시트의 `추천 루트 지도` 아래에 번호(`✈`, ①~) 스텝퍼가 있고, 번호를 누르면 그 구간(`출발 → 도착`, 이동수단·소요시간 배지)의 카드가 `🗺️ 구글 지도로 길찾기`(구간 1개: `origin`/`destination`, `waypoints` 없음) + `📍 도착지 보기`(`/maps/search`) 버튼으로 바뀝니다. 고른 구간은 위 SVG 지도에서도 진하게 표시됩니다(`.routemap.is-leg` · 국내는 `svg.course-map.is-leg`).
@@ -142,6 +157,6 @@ adsense: {
 ## 한계
 
 - 예상 경비는 2026-12-23(중국)·2026-12-24(일본) 원고 기준 참고용 추정치이며 실제 항공·숙소 요금을 연동하지 않습니다.
-- 트립닷컴·아고다의 도시별 검색 URL 형식은 확인하지 못해 승인 전에는 첫 화면으로 연결합니다.
+- 트립닷컴(왕복 항공권)·마이리얼트립(왕복 항공권)·아고다(도시 숙소)·클룩(도시 검색) 딥링크는 2026-12-26 브라우저에서 대표 도시로 확인했습니다. 다만 사이트가 자동화 접속을 막아(트립닷컴 432 whalegate · 클룩 403) 헤드리스 일괄 자동 확인은 트립닷컴·클룩에서 못 했고, URL 형식은 126개 도시 전부 코드 단위로 점검했습니다.
 - 일본 여행 글은 아직 0편이라 모든 일본 도시가 카테고리로 연결됩니다.
 - 실제 아이폰·갤럭시 기기와 사파리·파이어폭스에서는 확인하지 못했습니다(Chromium 헤드리스 기준).

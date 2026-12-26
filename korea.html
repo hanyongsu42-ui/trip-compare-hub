@@ -953,6 +953,7 @@ thead button {
 .hub-aff{margin-top:12px;padding:12px 12px 11px;border:1px solid #efe6d4;border-radius:14px;background:#fffdf8}
 .hub-aff h4{margin:0 0 2px;font-size:14.5px;font-weight:700}
 .hub-aff-note{margin:0 0 9px;color:#4e5a61;font-size:11.5px;line-height:1.5}
+.hub-aff-meta{margin:8px 0 0;color:#5f6a71;font-size:11.5px;line-height:1.5}
 .hub-aff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .hub-aff-btn{position:relative;display:flex;flex-direction:column;gap:1px;min-height:56px;padding:9px 10px;border:1px solid #e3d7c1;border-radius:11px;background:#faf5ea;color:#1c252c;text-decoration:none;line-height:1.25}
 .hub-aff-btn:hover{border-color:#c2603f;background:#f7ead9}
@@ -1860,16 +1861,18 @@ function bookingHTML(city) {
 	const hub = window.TripHub;
 	if (!hub) return '';
 	const { affiliateOrder, affiliates } = hub.config;
+	const opts = { placement: 'detail', country: COUNTRY, nights: tripNow().nights };
 	const links = affiliateOrder
-		.map((key) => ({ key, link: hub.buildAffiliateUrl(key, city, { placement: 'detail' }) }))
+		.map((key) => ({ key, link: hub.buildAffiliateUrl(key, city, opts) }))
 		.filter(({ link }) => link);
 	const isPaid = links.some(({ link }) => link.mode === 'affiliate');
 	const buttons = links.map(({ key, link }) => `
 		<a class="hub-aff-btn" href="${safe(link.url)}" target="_blank" rel="${link.mode === 'affiliate' ? 'noopener sponsored' : 'noopener'}"
-			data-hub-event="affiliate_click" data-provider="${key}" data-mode="${link.mode}"
+			data-hub-event="affiliate_click" data-provider="${key}" data-mode="${link.mode}" data-link="${link.kind}"
 			data-country="${COUNTRY}" data-city="${city.id}" data-placement="detail">
-			<b>${safe(affiliates[key].label)}</b><small>${safe(affiliates[key].kind)}</small><span aria-hidden="true">↗</span>
+			<b>${safe(affiliates[key].label)}</b><small>${safe(hub.kindLabel(key, city, opts))}</small><span aria-hidden="true">↗</span>
 		</a>`);
+	const meta = hub.bookingMeta(city, opts);
 	return `
 		<div class="hub-extras">
 			<h3>예약</h3>
@@ -1879,6 +1882,7 @@ function bookingHTML(city) {
 					? '이 링크는 제휴 링크예요. 링크를 통해 예약하면 운영자에게 일부 수수료가 지급될 수 있으며, 예약 가격은 같아요.'
 					: '예약 전 최신 요금을 확인하세요. 지금은 각 사이트의 검색 화면으로 이동해요.'}</p>
 				<div class="hub-aff-grid">${buttons.join('')}</div>
+				${meta ? `<p class="hub-aff-meta">${safe(meta)}</p>` : ''}
 			</section>
 			<div class="hub-ad" data-ad-slot="detail-bottom" hidden></div>
 		</div>`;
